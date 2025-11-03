@@ -8,8 +8,7 @@ namespace Stage0
 {
     partial class Program
     {
-        static partial void Welcome5411();
-         static partial void Welcome5411()
+         private void Welcome5411()
         {
             Console.WriteLine("i love etay ben ami");
         }
