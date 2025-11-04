@@ -7,4 +7,6 @@ namespace DO;
 /// </summary>
 public class Courier
 {
+    int id;
+
 }

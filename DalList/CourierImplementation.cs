@@ -8,6 +8,7 @@ public class CourierImplementation : ICourier
 {
     public void Create(ICourier item)
     {
+        //bool courierExists = DataSource.Couriers.Any(courier => courier. == item.Id);
         throw new NotImplementedException();
     }
 
@@ -21,17 +22,18 @@ public class CourierImplementation : ICourier
         throw new NotImplementedException();
     }
 
-    public IOrder? Read(int id)
+    public ICourier? Read(int id)
+    {
+        DO.Courier? foundCourier = DataSource.Couriers.FirstOrDefault(courier => courier.id == id);
+        throw new NotImplementedException();
+    }
+
+    public List<ICourier> ReadAll()
     {
         throw new NotImplementedException();
     }
 
-    public List<IOrder> ReadAll()
-    {
-        throw new NotImplementedException();
-    }
-
-    public void Update(IOrder item)
+    public void Update(ICourier item)
     {
         throw new NotImplementedException();
     }
