@@ -1,6 +1,10 @@
 ﻿
 namespace DO;
 
-internal class Delivery
+
+/// <summary>
+/// remainder to change it to "internal"
+/// </summary>
+public class Delivery
 {
 }

@@ -3,7 +3,10 @@ using System.Runtime.Serialization;
 
 namespace DO;
 
-internal class Order
+/// <summary>
+/// remainder to change it to "internal"
+/// </summary>
+public class Order
 {
     internal const int IdStart = 100;
     internal static int ids = IdStart;
