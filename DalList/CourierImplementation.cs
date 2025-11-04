@@ -21,17 +21,17 @@ public class CourierImplementation : ICourier
         throw new NotImplementedException();
     }
 
-    public IOrder? Read(int id)
+    public ICourier? Read(int id)
     {
         throw new NotImplementedException();
     }
 
-    public List<IOrder> ReadAll()
+    public List<ICourier> ReadAll()
     {
         throw new NotImplementedException();
     }
 
-    public void Update(IOrder item)
+    public void Update(ICourier item)
     {
         throw new NotImplementedException();
     }
