@@ -1,10 +1,10 @@
 ﻿
 namespace Dal;
+using DalFacade;
 
-static internal class DataSource
+internal static class DataSource
 {
-    internal static List<DO.Courier> Students { get; } = new();
-
-
-
+    internal static List<DO.Courier> Couriers { get; } = new();
+    internal static List<DO.Order> Orders { get; } = new();
+    internal static List<DO.Delivery> Deliverys { get; } = new();
 }
