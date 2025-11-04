@@ -8,6 +8,7 @@ public class DeliveryImplementation : IDelivery
 {
     public void Create(IDelivery item)
     {
+
         throw new NotImplementedException();
     }
 
@@ -21,17 +22,18 @@ public class DeliveryImplementation : IDelivery
         throw new NotImplementedException();
     }
 
-    public IOrder? Read(int id)
+    public IDelivery? Read(int id)
+    {
+        
+        throw new NotImplementedException();
+    }
+
+    public List<IDelivery> ReadAll()
     {
         throw new NotImplementedException();
     }
 
-    public List<IOrder> ReadAll()
-    {
-        throw new NotImplementedException();
-    }
-
-    public void Update(IOrder item)
+    public void Update(IDelivery item)
     {
         throw new NotImplementedException();
     }
