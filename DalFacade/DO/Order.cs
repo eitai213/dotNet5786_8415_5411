@@ -21,8 +21,4 @@ public record Order
     bool isFragile { get; set; }=false;
 
     DateTime OrderTimeStart { get; set; }= DateTime.Now;
-
-
-
-
 }
