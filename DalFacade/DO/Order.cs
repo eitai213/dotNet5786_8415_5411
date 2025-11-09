@@ -1,28 +1,32 @@
-﻿
-using System.Runtime.Serialization;
+﻿using System.Runtime.Serialization;
 
 namespace DO;
 /// <summary>
-
+/// 
+/// </summary>
 public record Order
 {
-    int Id { get; } = 000000000;
-    Enum OrderType;
-    string? OrderVerbalDscription { get; set; } = null;
-    string address { get; set; } = "";
-    double Latitude { get; } = 0;
-    double Longitude { get; } = 0;
+    public int Id { get; } = 0;
 
-    string OrdererFullName { get; set; } = "";
-    string OrdererPhoneNumber { get; set; } = "0000000000";
-    int? OrderVolue { get; set; } = null;
-    int? OrderWeight { get; set; } = null;
+    public Enum OrderType { get; set; }
 
-    bool isFragile { get; set; }=false;
+    public string? OrderVerbalDscription { get; set; } = null;
+    public string address { get; set; } = "";
+    public double Latitude { get; set; } = 0;
+    public double Longitude { get; set; } = 0;
 
-    DateTime OrderTimeStart { get; set; }= DateTime.Now;
+    public string OrdererFullName { get; set; } = "";
+    public string OrdererPhoneNumber { get; set; } = "0000000000";
 
+    public int? OrderVolume { get; set; } = null;
+    public int? OrderWeight { get; set; } = null;
 
+    public bool isFragile { get; set; } = false;
 
-
+    public DateTime OrderTimeStart { get; set; } = DateTime.Now;
+    public Order(int id)
+    {
+        this.Id = id;
+    }
 }
+
