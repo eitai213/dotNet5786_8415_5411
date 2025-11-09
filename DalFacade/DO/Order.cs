@@ -7,7 +7,7 @@ namespace DO;
 public record Order
 {
     int Id { get; } = 000000000;
-    enum OrderType;
+    Enum OrderType;
     string? OrderVerbalDscription { get; set; } = null;
     string address { get; set; } = "";
     double Latitude { get; } = 0;
