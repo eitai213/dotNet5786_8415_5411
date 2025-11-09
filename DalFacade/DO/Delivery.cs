@@ -7,4 +7,5 @@ namespace DO;
 /// </summary>
 public class Delivery
 {
+
 }

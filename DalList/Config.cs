@@ -7,7 +7,6 @@ namespace Dal;
 /// </summary>
 internal static class Config
 {
-    internal static int CourierID { get; set; }
     internal const int startOrderId = 1000;
     internal static int nextOrderId = startOrderId;
     internal static int NextOrderId { get => nextOrderId++; }
@@ -45,8 +44,6 @@ internal static class Config
         bossPassword = "";
 
         // מזהי לא רץ|
-        CourierID = 0;
-
 
     // כתובת/מיקום חברה
     companyAdress = null;
