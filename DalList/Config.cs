@@ -5,7 +5,7 @@ namespace Dal;
 /// <summary>
 /// 
 /// </summary>
-internal static class Config
+public static class Config
 {
     internal const int startOrderId = 1000;
     internal static int nextOrderId = startOrderId;
