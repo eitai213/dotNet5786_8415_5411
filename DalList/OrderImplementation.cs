@@ -7,7 +7,7 @@ using System.Collections.Generic;
 
 public class OrderImplementation : IOrder
 {
-    public void Create(IOrder item)
+    public void Create(Order item)
     {
         throw new NotImplementedException();
     }
@@ -22,19 +22,19 @@ public class OrderImplementation : IOrder
         throw new NotImplementedException();
     }
 
-    public IOrder? Read(int id)
+    public Order? Read(int id)
     {
         
         return null;
         throw new NotImplementedException();
     }
 
-    public List<IOrder> ReadAll()
+    public List<Order> ReadAll()
     {
         throw new NotImplementedException();
     }
 
-    public void Update(IOrder item)
+    public void Update(Order item)
     {
         throw new NotImplementedException();
     }
