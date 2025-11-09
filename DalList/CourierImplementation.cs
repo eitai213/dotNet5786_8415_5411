@@ -11,7 +11,7 @@ public class CourierImplementation : ICourier
         bool courierExists = DataSource.Couriers.Any(courier => courier.Id == item.Id);
         if (courierExists)
         {
-            throw new Exception($"this Courier Object id: {item.Id} is already exist");
+            throw new Exception($"Courier with ID={item.Id} already exists");
         }
         else {
             DataSource.Couriers.Add(item);
@@ -25,7 +25,7 @@ public class CourierImplementation : ICourier
         bool courierExists = DataSource.Couriers.Any(courier => courier.Id == id);
         if (!courierExists)
         {
-            throw new Exception($"this Courier Object id: {id} is NOT exist");
+            throw new Exception($"Courier with ID={id} does Not exist");
         }
         for (int i = 0; i < DataSource.Couriers.Count-1; i++)
         {
@@ -60,7 +60,7 @@ public class CourierImplementation : ICourier
         bool courierExists = DataSource.Couriers.Any(courier => courier.Id == item.Id);
         if (!courierExists)
         {
-            throw new Exception($"this Courier Object id: {item.Id} is NOT exist");
+            throw new Exception($"Courier with ID={item.Id} does Not exist");
         }
         for (int i = 0; i < DataSource.Couriers.Count - 1; i++)
         {
