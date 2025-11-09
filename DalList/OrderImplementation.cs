@@ -24,6 +24,8 @@ public class OrderImplementation : IOrder
 
     public IOrder? Read(int id)
     {
+        
+        return null;
         throw new NotImplementedException();
     }
 
