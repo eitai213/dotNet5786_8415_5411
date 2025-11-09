@@ -9,8 +9,12 @@ public class CourierImplementation : ICourier
     public void Create(Courier item)
     {
         bool courierExists = DataSource.Couriers.Any(courier => courier.Id == item.Id);
-        if (courierExists) {
-            throw new Exception("cccc");
+        if (courierExists)
+        {
+            throw new Exception($"this Courier Object id: {item.Id} is already exist");
+        }
+        else {
+            DataSource.Couriers.Add(item);
         }
 
         
@@ -18,12 +22,27 @@ public class CourierImplementation : ICourier
 
     public void Delete(int id)
     {
-        throw new NotImplementedException();
+        bool courierExists = DataSource.Couriers.Any(courier => courier.Id == id);
+        if (!courierExists)
+        {
+            throw new Exception($"this Courier Object id: {id} is NOT exist");
+        }
+        for (int i = 0; i < DataSource.Couriers.Count-1; i++)
+        {
+            if (DataSource.Couriers[i].Id == id)
+            {
+                DataSource.Couriers.RemoveAt(i);
+                break;
+            }
+        }
     }
 
     public void DeleteAll()
     {
-        throw new NotImplementedException();
+        for (int i = 0; i < DataSource.Couriers.Count - 1; i++)
+            {
+                DataSource.Couriers.RemoveAt(i);
+            }
     }
 
     public Courier? Read(int id)
@@ -33,11 +52,24 @@ public class CourierImplementation : ICourier
 
     public List<Courier> ReadAll()
     {
-        throw new NotImplementedException();
+        return new List<Courier>(DataSource.Couriers);
     }
 
     public void Update(Courier item)
     {
-        throw new NotImplementedException();
+        bool courierExists = DataSource.Couriers.Any(courier => courier.Id == item.Id);
+        if (!courierExists)
+        {
+            throw new Exception($"this Courier Object id: {item.Id} is NOT exist");
+        }
+        for (int i = 0; i < DataSource.Couriers.Count - 1; i++)
+        {
+            if (DataSource.Couriers[i].Id == item.Id)
+            {
+                DataSource.Couriers[i] = item;
+                break;
+            }
+        }
+
     }
 }
