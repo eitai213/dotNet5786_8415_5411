@@ -6,10 +6,13 @@ using System.Collections.Generic;
 
 public class CourierImplementation : ICourier
 {
-    public void Create(ICourier item)
+    public void Create(Courier item)
     {
-        //bool courierExists = DataSource.Couriers.Any(courier => courier. == item.Id);
-        throw new NotImplementedException();
+        bool courierExists = DataSource.Couriers.Any(courier => courier.Id == item.Id);
+        if (courierExists) {
+            throw new Exception("cccc");
+        }
+        
     }
 
     public void Delete(int id)
@@ -22,18 +25,17 @@ public class CourierImplementation : ICourier
         throw new NotImplementedException();
     }
 
-    public ICourier? Read(int id)
+    public Courier? Read(int id)
     {
-        DO.Courier? foundCourier = DataSource.Couriers.FirstOrDefault(courier => courier.id == id);
+        return DataSource.Couriers.Find(o => o.Id == id);
+    }
+
+    public List<Courier> ReadAll()
+    {
         throw new NotImplementedException();
     }
 
-    public List<ICourier> ReadAll()
-    {
-        throw new NotImplementedException();
-    }
-
-    public void Update(ICourier item)
+    public void Update(Courier item)
     {
         throw new NotImplementedException();
     }

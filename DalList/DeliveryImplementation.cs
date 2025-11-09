@@ -6,7 +6,7 @@ using System.Collections.Generic;
 
 public class DeliveryImplementation : IDelivery
 {
-    public void Create(IDelivery item)
+    public void Create(Delivery item)
     {
 
         throw new NotImplementedException();
@@ -22,18 +22,18 @@ public class DeliveryImplementation : IDelivery
         throw new NotImplementedException();
     }
 
-    public IDelivery? Read(int id)
+    public Delivery? Read(int id)
     {
         
         throw new NotImplementedException();
     }
 
-    public List<IDelivery> ReadAll()
+    public List<Delivery> ReadAll()
     {
         throw new NotImplementedException();
     }
 
-    public void Update(IDelivery item)
+    public void Update(Delivery item)
     {
         throw new NotImplementedException();
     }
