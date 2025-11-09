@@ -10,8 +10,21 @@ public class OrderImplementation : IOrder
     public void Create(Order item)
     {
         int newId = Config.NextOrderId;
-       Order newOrder = new Order(newId,
-           )
+
+        Order newOrder = new Order(newId,
+        item.OrderType,
+            item.OrderVerbalDscription,
+            item.address,
+            item.Latitude,
+            item.Longitude,
+            item.OrdererFullName,
+            item.OrdererPhoneNumber,
+            item.OrderVolue,
+            item.OrderWeight,
+            item.isFragile,
+            item.OrderTimeStart
+        );
+
         DataSource.Orders.Add(newOrder);
     }
 
@@ -26,7 +39,7 @@ public class OrderImplementation : IOrder
 
     public void DeleteAll()
     {
-        throw new NotImplementedException();
+        DataSource.Orders.Clear();
     }
 
     public Order? Read(int id)
@@ -44,10 +57,16 @@ public class OrderImplementation : IOrder
 
     public void Update(Order item)
     {
-        int OrderIdToUpdate = item.Id;
-        Delete(OrderIdToUpdate);
+        int index = DataSource.Orders.FindIndex(order => order.Id == item.Id);
 
-        DataSource.Orders.Add(item);
+        if (index == -1) // FindIndex מחזיר -1 אם שום דבר לא נמצא
+        {
+            throw new Exception($"Order with ID {item.Id} not found, cannot update.");
+        }
+        else
+        {
+            DataSource.Orders[index] = item;
+        }
     }
 
 
