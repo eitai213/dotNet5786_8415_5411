@@ -19,10 +19,10 @@ public static class Config
     internal static int bossId { get; set; } = 111111111;
     internal static string bossPassword { get; set; } = "";
 
-    internal static string? companyAdress { get; set; } = null;
+    internal static string? companyAdress { get; set; } = "jerusalem, 21 havad halumi street";
     internal static double? Latitude { get; set; } = null;
     internal static double? Longtitude { get; set; } = null;
-    internal static double? MaxAirDistance { get; set; } = null;
+    internal static double? MaxAirDistance { get; set; } = 8;
     internal static double AvrageCarSpeed { get; set; } = 50; 
     internal static double AvrageMCSpeed { get; set; } = 45; 
     internal static double AvrageBCSpeed { get; set; } = 20; 

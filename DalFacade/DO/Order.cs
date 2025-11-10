@@ -3,10 +3,9 @@
 namespace DO;
 public record Order
 {
-    public Order(int id,Enum orderType, string? orderVerbalDscription,
+    public Order(int id, BurgerOrderType orderType, string? orderVerbalDscription,
                  string address, double latitude, double longitude,
-                 string ordererFullName, string ordererPhoneNumber,
-                 int? orderVolue, int? orderWeight, bool isFragile,
+                 string ordererFullName, string ordererPhoneNumber, double? orderWeight, 
                  DateTime orderTimeStart)
     {
         Id = id;
@@ -17,14 +16,12 @@ public record Order
         Longitude = longitude;
         OrdererFullName = ordererFullName;
         OrdererPhoneNumber = ordererPhoneNumber;
-        OrderVolue = orderVolue;
         OrderWeight = orderWeight;
-        this.isFragile = isFragile;
         OrderTimeStart = orderTimeStart;
     }
     public int Id { get;  } = 0; // לא ניתן לשינוי
 
-    public Enum OrderType { get; set; }
+    public BurgerOrderType OrderType { get; set; }  
 
     public string? OrderVerbalDscription { get; set; } = null;
 
@@ -40,14 +37,7 @@ public record Order
 
     public string OrdererPhoneNumber { get; set; } = "0000000000";
 
-
-    public int? OrderVolue { get; set; } = null;
-
-
-    public int? OrderWeight { get; set; } = null;
-
-
-    public bool isFragile { get; set; } = false;
+    public double? OrderWeight { get; set; } = null;
 
     public DateTime OrderTimeStart { get; set; } = DateTime.Now;
 }

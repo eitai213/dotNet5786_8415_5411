@@ -1,4 +1,6 @@
 ﻿
+using System.Numerics;
+
 namespace DO;
 
 /// <summary>
@@ -14,6 +16,20 @@ public record Courier : IEquatable<Courier>
     public string Password { get; set; } = "";
     public bool IsActive { get; set; } =false;
     public double? MaximumDistanceToDelivery { get; set; } = null;
-    public Enum OrderType;
+    public TransportType OrderType;
     public DateTime StartTimeOfWork;
+    public Courier(int id, string name, string phone, string email, string password,
+                   bool isActive, double? maxDistance,
+                    DateTime startTime, TransportType OrderTypeVehcile)
+    {
+        Id = id;
+        Name = name;
+        PhoneNumber = phone;
+        Email = email;
+        Password = password;
+        IsActive = isActive;
+        MaximumDistanceToDelivery = maxDistance;
+        StartTimeOfWork = startTime;
+        OrderType = OrderTypeVehcile;
+    }
 }
