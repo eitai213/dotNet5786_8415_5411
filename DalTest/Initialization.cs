@@ -1,10 +1,12 @@
 ﻿using DalApi;
 using DO;
 using System;
+using System.Collections.Generic;
 public static class Initialization
 {
 
 
+    private static readonly Random s_rand = new();
     private static IOrder? s_dalOrder;
     private static ICourier? s_dalCourier;
     private static IDelivery? s_dalDelivery;
@@ -70,9 +72,8 @@ public static class Initialization
     }
 
 
-    private static readonly Random s_rand = new();
 
-    private static void createCouriers()              // צריך להוסיף סוג הזמנה ואינאם
+    private static void createCouriers()              // צריך להוסיף סוג הזמנה ואינעם
     {
         string[] firstNames = new string[] { "Michael", "Sarah", "David", "Emily", "James", "Jessica", "John", "Jennifer", "Robert", "Mary", "William", "Lisa", "Richard", "Patricia", "Joseph", "Linda", "Thomas", "Elizabeth", "Daniel", "Susan" };
         string[] lastNames = new string[] { "Smith", "Johnson", "Williams", "Brown", "Jones", "Garcia", "Miller", "Davis", "Rodriguez", "Martinez", "Hernandez", "Lopez", "Gonzalez", "Wilson", "Anderson", "Thomas", "Taylor", "Moore", "Jackson", "Martin" };
@@ -149,7 +150,66 @@ public static class Initialization
     }
 
 
+    private static void createDelivery()
+    {
+        List<Order>   OrdersClone = s_dalOrder.ReadAll();
+        List<Courier>   CouriersClone = s_dalCourier.ReadAll();
 
+        for (int i = 0; i < 10; i++)
+        {
+            int orderNumber = s_rand.Next(OrdersClone.Count());
+            Order randomOrder = OrdersClone[orderNumber];
+            OrdersClone.RemoveAt(orderNumber);
+            Courier randomCourier;
+            bool AirDistanceBetweenOrderLocationAndShop;
+            do
+            {
+                randomCourier = CouriersClone[s_rand.Next(CouriersClone.Count())];
+                AirDistanceBetweenOrderLocationAndShop = randomCourier.MaximumDistanceToDelivery >= CalculateAirDistance(0, 0, randomOrder.Latitude, randomOrder.Longitude);
+            } while (!randomCourier.IsActive || !AirDistanceBetweenOrderLocationAndShop);
+            TransportType RandomTransportType = (TransportType)(i % 4);
+            OrderState RandomOrderState = (OrderState)(i % 3);
+            Delivery newDelivery = new Delivery(id: 0,
+                orderId: randomOrder.Id,
+                courierId: randomCourier.Id,
+                deliveryType: RandomTransportType,
+                deliveryStartTime: randomCourier.StartTimeOfWork,
+                actualDistance: CalculateAirDistance(0, 0, randomOrder.Latitude, randomOrder.Longitude),
+                deliveryFinalState: RandomOrderState,
+                deliveryEndTime: null
+                );
+    
+            s_dalDelivery.Create(newDelivery);
 
+        }
 
+    }
+
+    private static double CalculateAirDistance(double latitude1 , double longitude1,
+                                           double latitude2 , double longitude2)
+    {
+        return Math.Sqrt(Math.Pow(latitude1 - latitude2, 2) + Math.Pow(longitude1 - longitude2, 2));
+    }
+
+    public static void Do(ICourier? dalCourier ,IOrder? dalOrder, IDelivery? dalDelivery, IConfig? dalConfig)
+    {
+        s_dalCourier = dalCourier ?? throw new NullReferenceException("DAL object can not be null!");
+        s_dalOrder = dalOrder ?? throw new NullReferenceException("DAL object can not be null!");
+        s_dalDelivery = dalDelivery ?? throw new NullReferenceException("DAL object can not be null!");
+        s_dalConfig = dalConfig ?? throw new NullReferenceException("DAL object can not be null!");
+
+        Console.WriteLine("Reset Configuration values and List values...");
+        dalCourier.DeleteAll();
+        dalOrder.DeleteAll();
+        dalDelivery.DeleteAll();
+        dalConfig.Reset();
+
+        Console.WriteLine("Initializing Courier list....");
+        createCouriers();
+        Console.WriteLine("Initializing Order list......");
+        createOrders();
+        Console.WriteLine("Initializing Delivery list...");
+        createDelivery();
+
+    }
 }
