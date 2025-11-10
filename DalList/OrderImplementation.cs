@@ -19,9 +19,7 @@ public class OrderImplementation : IOrder
             item.Longitude,
             item.OrdererFullName,
             item.OrdererPhoneNumber,
-            item.OrderVolue,
             item.OrderWeight,
-            item.isFragile,
             item.OrderTimeStart
         );
 
@@ -32,7 +30,7 @@ public class OrderImplementation : IOrder
     {
         Order? OrderAdress = Read(id);
         if (OrderAdress == null)
-            throw new Exception("Order with this id does not exsit");
+            throw new Exception($"Order with ID {id} not found, cannot delete.");
         else
            DataSource.Orders.Remove(OrderAdress);
     }
