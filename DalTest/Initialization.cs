@@ -191,12 +191,12 @@ public static class Initialization
         return Math.Sqrt(Math.Pow(latitude1 - latitude2, 2) + Math.Pow(longitude1 - longitude2, 2));
     }
 
-    public static void Do(ICourier? dalCourier ,IOrder? dalOrder, IDelivery? dalDelivery, IConfig? dalConfig)
+    public static void Do(IOrder dalOrder, ICourier dalCourier, IDelivery dalDelivery, IConfig dalConfig)
     {
-        s_dalCourier = dalCourier ?? throw new NullReferenceException("DAL object can not be null!");
-        s_dalOrder = dalOrder ?? throw new NullReferenceException("DAL object can not be null!");
-        s_dalDelivery = dalDelivery ?? throw new NullReferenceException("DAL object can not be null!");
-        s_dalConfig = dalConfig ?? throw new NullReferenceException("DAL object can not be null!");
+        s_dalOrder = dalOrder;
+        s_dalCourier = dalCourier;
+        s_dalDelivery = dalDelivery;
+        s_dalConfig = dalConfig;
 
         Console.WriteLine("Reset Configuration values and List values...");
         dalCourier.DeleteAll();
@@ -210,6 +210,5 @@ public static class Initialization
         createOrders();
         Console.WriteLine("Initializing Delivery list...");
         createDelivery();
-
     }
 }

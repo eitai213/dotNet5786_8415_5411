@@ -33,3 +33,17 @@ public enum MainOptions
     DoInitialization = 4 , ShowDataSource = 5,
     Config = 6 , ResetAll = 7 
 }
+
+public enum DeliveryType
+{
+    City = 0,
+    Intercity = 1,
+    Express = 2
+}
+
+public enum FinalDeliveryState
+{
+    Open = 0,
+    Close = 1,
+    BeingHandlend = 2   // שומר את האיות כמו אצלך כדי להיות עקבי
+}
