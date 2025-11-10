@@ -174,9 +174,9 @@ public static class Initialization
                 courierId: randomCourier.Id,
                 deliveryType: RandomTransportType,
                 deliveryStartTime: randomCourier.StartTimeOfWork,
-                actualDistance: CalculateAirDistance(0, 0, randomOrder.Latitude, randomOrder.Longitude),
+                actualDistance: CalculateAirDistance(0,0, randomOrder.Latitude, randomOrder.Longitude),
                 deliveryFinalState: RandomOrderState,
-                deliveryEndTime: null
+                deliveryEndTime: null // need to fix
                 );
     
             s_dalDelivery.Create(newDelivery);

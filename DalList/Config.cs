@@ -20,8 +20,8 @@ public static class Config
     internal static string bossPassword { get; set; } = "";
 
     internal static string? companyAdress { get; set; } = "jerusalem, 21 havad halumi street";
-    internal static double? Latitude { get; set; } = null;
-    internal static double? Longtitude { get; set; } = null;
+    internal static double? Latitude { get; set; } = 31.76495100094258;
+    internal static double? Longtitude { get; set; } = 35.1901441;
     internal static double? MaxAirDistance { get; set; } = 8;
     internal static double AvrageCarSpeed { get; set; } = 50; 
     internal static double AvrageMCSpeed { get; set; } = 45; 
