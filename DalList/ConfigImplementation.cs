@@ -3,7 +3,7 @@ using System;  // נדרש עבור DateTime, TimeSpan, ו-string?
 
 namespace Dal;
 
-internal class ConfigImplementation : IConfig
+public class ConfigImplementation : IConfig
 {
     // שעון המערכת
     public DateTime Clock

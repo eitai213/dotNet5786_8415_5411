@@ -26,3 +26,10 @@ public enum BurgerOrderType
 {
     Fries=0,singlePatty=1,doublePatty=2,
 }
+
+public enum MainOptions
+{
+    Exit = 0 , Coureir =1 ,Order =2 , Delivery = 3,
+    DoInitialization = 4 , ShowDataSource = 5,
+    Config = 6 , ResetAll = 7 
+}
