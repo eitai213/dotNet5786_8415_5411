@@ -7,10 +7,8 @@ public static class Initialization
 
 
     private static readonly Random s_rand = new();
-    private static IOrder? s_dalOrder;
-    private static ICourier? s_dalCourier;
-    private static IDelivery? s_dalDelivery;
-    private static IConfig? s_dalConfig;
+    private static IDal? s_dal;
+    
 
     private static void createOrders()
     {
@@ -63,7 +61,8 @@ public static class Initialization
                 ordererPhoneNumber: OrdererPhone,
                 orderWeight: orderWeight,
                 orderTimeStart: randomStartTime);
-            s_dalOrder.Create(newOrder);
+
+            s_dal.Order.Create(newOrder);
 
 
         }
@@ -115,7 +114,7 @@ public static class Initialization
             startTime: randomStartTime,
             OrderTypeVehcile: transportTypeRandom);
 
-            s_dalCourier.Create(newCourier);
+            s_dal.Courier.Create(newCourier);
 
         }
     }
@@ -124,7 +123,7 @@ public static class Initialization
         try
         {
             // נסה לקרוא את השליח
-            s_dalCourier.Read(id);
+            s_dal.Courier.Read(id);
         }
         catch (Exception)
         {
@@ -136,24 +135,25 @@ public static class Initialization
     private static DateTime GetRandomStartOfWork()
     {
 
-        DateTime start = new DateTime(s_dalConfig.Clock.Year - 2, 1, 1);
-        int range = (s_dalConfig.Clock - start).Days;
+        DateTime start = new DateTime(s_dal.Config.Clock.Year - 2, 1, 1);
+        int range = (s_dal.Config.Clock - start).Days;
         return start.AddDays(s_rand.Next(range));
     }
 
     private static DateTime GetRandomOrderStart()
     {
 
-        DateTime start = new DateTime(s_dalConfig.Clock.Year, s_dalConfig.Clock.Month, s_dalConfig.Clock.Day, 0, 0, 0);  // מקבל זמן להזמנות רק מאותו יום כי בחרנו בהמבורגרים
-        int range = (s_dalConfig.Clock - start).Minutes;
+        DateTime start = new DateTime(s_dal.Config.Clock.Year, s_dal.Config.Clock.Month, s_dal.Config.Clock.Day, 0, 0, 0);  // מקבל זמן להזמנות רק מאותו יום כי בחרנו בהמבורגרים
+        int range = (s_dal.Config.Clock - start).Minutes;
         return start.AddMinutes(s_rand.Next(range));
     }
 
-
+  
     private static void createDelivery()
     {
-        List<Order>   OrdersClone = s_dalOrder.ReadAll();
-        List<Courier>   CouriersClone = s_dalCourier.ReadAll();
+
+        List<Order>   OrdersClone = (s_dal.Order.ReadAll()).ToList();
+        List<Courier>   CouriersClone = (s_dal.Courier.ReadAll()).ToList(); // הפונקציה READALL מחזירה IENUMERABLE  ולכן מוסיפים TOLIST
 
         for (int i = 0; i < 10; i++)
         {
@@ -179,7 +179,7 @@ public static class Initialization
                 deliveryEndTime: null // need to fix
                 );
     
-            s_dalDelivery.Create(newDelivery);
+            s_dal.Delivery.Create(newDelivery);
 
         }
 
@@ -191,18 +191,12 @@ public static class Initialization
         return Math.Sqrt(Math.Pow(latitude1 - latitude2, 2) + Math.Pow(longitude1 - longitude2, 2));
     }
 
-    public static void Do(IOrder dalOrder, ICourier dalCourier, IDelivery dalDelivery, IConfig dalConfig)
+    public static void Do(IDal dal)
     {
-        s_dalOrder = dalOrder;
-        s_dalCourier = dalCourier;
-        s_dalDelivery = dalDelivery;
-        s_dalConfig = dalConfig;
+        s_dal = dal ?? throw new NullReferenceException("DAL object can not be null!"); 
 
         Console.WriteLine("Reset Configuration values and List values...");
-        dalCourier.DeleteAll();
-        dalOrder.DeleteAll();
-        dalDelivery.DeleteAll();
-        dalConfig.Reset();
+        s_dal.ResetDB();
 
         Console.WriteLine("Initializing Courier list....");
         createCouriers();

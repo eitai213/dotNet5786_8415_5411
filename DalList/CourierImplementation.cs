@@ -4,7 +4,7 @@ using DalApi;
 using DO;
 using System.Collections.Generic;
 
-public class CourierImplementation : ICourier
+internal class CourierImplementation : ICourier
 {
     public void Create(Courier item)
     {
@@ -44,16 +44,31 @@ public class CourierImplementation : ICourier
                 DataSource.Couriers.RemoveAt(i);
             }
     }
+    
+    public Courier? Read(Func<Courier, bool> filter)
+    {
+        return DataSource.Couriers.FirstOrDefault(filter);   // מחזיר את האובייקט הראשון שמחזיר אמת בפונקציית הפילטר<. ואם אין כזה מחזיר נאל
+
+    }
+
 
     public Courier? Read(int id)
     {
-        return DataSource.Couriers.Find(o => o.Id == id);
+        return DataSource.Couriers.FirstOrDefault(o => o.Id == id);
     }
 
-    public List<Courier> ReadAll()
+    public IEnumerable<Courier> ReadAll(Func<Courier, bool>? filter = null) //stage 2
     {
-        return new List<Courier>(DataSource.Couriers);
+        if (filter == null)
+        {
+           return DataSource.Couriers.Select(item => item);
+        }
+        else
+        {
+           return DataSource.Couriers.Where(filter);
+        }
     }
+
 
     public void Update(Courier item)
     {

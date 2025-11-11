@@ -8,10 +8,7 @@ namespace DalTest;
 internal static class Program
 {
     // DAL handles (Stage 1)
-    private static ICourier? s_couriers = new CourierImplementation();
-    private static IOrder? s_orders = new OrderImplementation();
-    private static IDelivery? s_deliveries = new DeliveryImplementation();
-    private static IConfig? s_config = new ConfigImplementation();
+    static readonly IDal s_dal = new DalList();
 
     private enum CrudMenu { Back = 0, Create = 1, Read = 2, ReadAll = 3, Update = 4, Delete = 5, DeleteAll = 6 }
 
@@ -40,7 +37,7 @@ internal static class Program
                         break;
 
                     case MainOptions.DoInitialization:
-                        Initialization.Do(s_orders!, s_couriers!, s_deliveries!, s_config!);
+                        Initialization.Do(s_dal);
                         Console.WriteLine("Initialization done.");
                         break;
 
@@ -112,7 +109,7 @@ internal static class Program
                 case CrudMenu.Create:
                     {
                         var c = InputCourier();
-                        s_couriers!.Create(c);
+                        s_dal.Courier!.Create(c);
                         Console.WriteLine("Created.");
                         break;
                     }
@@ -120,19 +117,19 @@ internal static class Program
                     {
                         // Couriers - Read
                         int id = AskInt("Courier Id: ");
-                        var c = s_couriers!.Read(id);
+                        var c = s_dal.Courier!.Read(id);
                         Console.WriteLine(c is null ? "Not found." : c);
                         break;
                     }
                 case CrudMenu.ReadAll:
                     {
-                        foreach (var c in s_couriers!.ReadAll()) Console.WriteLine(c);
+                        foreach (var c in s_dal.Courier!.ReadAll()) Console.WriteLine(c);
                         break;
                     }
                 case CrudMenu.Update:
                     {
                         int id = AskInt("Existing Courier Id to update: ");
-                        var old = s_couriers!.Read(id) ?? throw new Exception($"Courier {id} not found");
+                        var old = s_dal.Courier!.Read(id) ?? throw new Exception($"Courier {id} not found");
                         Console.WriteLine("Current: " + old);
 
                         Console.Write("Name (empty=keep): ");
@@ -171,19 +168,19 @@ internal static class Program
                             OrderTypeVehcile: tt ?? old.OrderType
                         );
 
-                        s_couriers!.Update(updated);
+                        s_dal.Courier!.Update(updated);
                         Console.WriteLine("Updated.");
                         break;
                     }
                 case CrudMenu.Delete:
                     {
-                        s_couriers!.Delete(AskInt("Courier Id to delete: "));
+                        s_dal.Courier!.Delete(AskInt("Courier Id to delete: "));
                         Console.WriteLine("Deleted.");
                         break;
                     }
                 case CrudMenu.DeleteAll:
                     {
-                        s_couriers!.DeleteAll();
+                        s_dal.Courier!.DeleteAll();
                         Console.WriteLine("All couriers deleted.");
                         break;
                     }
@@ -203,7 +200,7 @@ internal static class Program
                 case CrudMenu.Create:
                     {
                         var o = InputOrder();
-                        s_orders!.Create(o);
+                        s_dal.Order!.Create(o);
                         Console.WriteLine("Created.");
                         break;
                     }
@@ -211,19 +208,19 @@ internal static class Program
                     {
                         // Orders - Read
                         int id = AskInt("Order Id: ");
-                        var o = s_orders!.Read(id);
+                        var o = s_dal.Order!.Read(id);
                         Console.WriteLine(o is null ? "Not found." : o);
                         break;
                     }
                 case CrudMenu.ReadAll:
                     {
-                        foreach (var o in s_orders!.ReadAll()) Console.WriteLine(o);
+                        foreach (var o in s_dal.Order!.ReadAll()) Console.WriteLine(o);
                         break;
                     }
                 case CrudMenu.Update:
                     {
                         int id = AskInt("Existing Order Id to update: ");
-                        var old = s_orders!.Read(id) ?? throw new Exception($"Order {id} not found");
+                        var old = s_dal.Order!.Read(id) ?? throw new Exception($"Order {id} not found");
                         Console.WriteLine("Current: " + old);
 
                         Console.Write("OrderVerbalDscription (empty=keep/null=blank): ");
@@ -266,19 +263,19 @@ internal static class Program
                             orderTimeStart: start ?? old.OrderTimeStart
                         );
 
-                        s_orders!.Update(updated);
+                        s_dal.Order!.Update(updated);
                         Console.WriteLine("Updated.");
                         break;
                     }
                 case CrudMenu.Delete:
                     {
-                        s_orders!.Delete(AskInt("Order Id to delete: "));
+                        s_dal.Order!.Delete(AskInt("Order Id to delete: "));
                         Console.WriteLine("Deleted.");
                         break;
                     }
                 case CrudMenu.DeleteAll:
                     {
-                        s_orders!.DeleteAll();
+                        s_dal.Order!.DeleteAll();
                         Console.WriteLine("All orders deleted.");
                         break;
                     }
@@ -298,7 +295,7 @@ internal static class Program
                 case CrudMenu.Create:
                     {
                         var d = InputDelivery();
-                        s_deliveries!.Create(d);
+                        s_dal.Delivery!.Create(d);
                         Console.WriteLine("Created.");
                         break;
                     }
@@ -306,19 +303,19 @@ internal static class Program
                     {
                         // Deliveries - Read
                         int id = AskInt("Delivery Id: ");
-                        var d = s_deliveries!.Read(id);
+                        var d = s_dal.Delivery!.Read(id);
                         Console.WriteLine(d is null ? "Not found." : d);
                         break;
                     }
                 case CrudMenu.ReadAll:
                     {
-                        foreach (var d in s_deliveries!.ReadAll()) Console.WriteLine(d);
+                        foreach (var d in s_dal.Delivery!.ReadAll()) Console.WriteLine(d);
                         break;
                     }
                 case CrudMenu.Update:
                     {
                         int id = AskInt("Existing Delivery Id to update: ");
-                        var old = s_deliveries!.Read(id) ?? throw new Exception($"Delivery {id} not found");
+                        var old = s_dal.Delivery!.Read(id) ?? throw new Exception($"Delivery {id} not found");
                         Console.WriteLine("Current: " + old);
 
                         int? oid = AskNullableInt("OrderId (empty=keep): ");
@@ -362,19 +359,19 @@ internal static class Program
                             deliveryEndTime: end ?? old.DeliveryEndTime
                         );
 
-                        s_deliveries!.Update(updated);
+                         s_dal.Delivery!.Update(updated);
                         Console.WriteLine("Updated.");
                         break;
                     }
                 case CrudMenu.Delete:
                     {
-                        s_deliveries!.Delete(AskInt("Delivery Id to delete: "));
+                        s_dal.Delivery!.Delete(AskInt("Delivery Id to delete: "));
                         Console.WriteLine("Deleted.");
                         break;
                     }
                 case CrudMenu.DeleteAll:
                     {
-                        s_deliveries!.DeleteAll();
+                        s_dal.Delivery!.DeleteAll();
                         Console.WriteLine("All deliveries deleted.");
                         break;
                     }
@@ -400,18 +397,18 @@ internal static class Program
             switch (ans)
             {
                 case 1:
-                    Console.WriteLine(s_config!.Clock);
+                    Console.WriteLine(s_dal.Config!.Clock);
                     break;
                 case 2:
-                    s_config!.Clock = s_config.Clock.AddMinutes(1);
-                    Console.WriteLine($"Clock: {s_config.Clock}");
+                    s_dal.Config!.Clock = s_dal.Config.Clock.AddMinutes(1);
+                    Console.WriteLine($"Clock: {s_dal.Config.Clock}");
                     break;
                 case 3:
-                    s_config!.Clock = s_config.Clock.AddHours(1);
-                    Console.WriteLine($"Clock: {s_config.Clock}");
+                    s_dal.Config!.Clock = s_dal.Config.Clock.AddHours(1);
+                    Console.WriteLine($"Clock: {s_dal.Config.Clock}");
                     break;
                 case 4:
-                    s_config!.Reset();
+                    s_dal.Config!.Reset();
                     Console.WriteLine("Config reset.");
                     break;
                 default:
@@ -425,19 +422,19 @@ internal static class Program
     private static void PrintAll()
     {
         Console.WriteLine("\n--- Couriers ---");
-        foreach (var c in s_couriers!.ReadAll()) Console.WriteLine(c);
+        foreach (var c in s_dal.Courier!.ReadAll()) Console.WriteLine(c);
         Console.WriteLine("\n--- Orders ---");
-        foreach (var o in s_orders!.ReadAll()) Console.WriteLine(o);
+        foreach (var o in s_dal.Order!.ReadAll()) Console.WriteLine(o);
         Console.WriteLine("\n--- Deliveries ---");
-        foreach (var d in s_deliveries!.ReadAll()) Console.WriteLine(d);
+        foreach (var d in s_dal.Delivery!.ReadAll()) Console.WriteLine(d);
     }
 
     private static void ResetAll()
     {
-        s_couriers!.DeleteAll();
-        s_orders!.DeleteAll();
-        s_deliveries!.DeleteAll();
-        s_config!.Reset();
+        s_dal.Courier!.DeleteAll();
+        s_dal.Order!.DeleteAll();
+        s_dal.Delivery!.DeleteAll();
+        s_dal.Config!.Reset();
     }
 
     private static int AskInt(string prompt)

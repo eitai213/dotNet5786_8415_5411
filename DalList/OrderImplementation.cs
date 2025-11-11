@@ -5,7 +5,7 @@ using DalApi;
 using DO;
 using System.Collections.Generic;
 
-public class OrderImplementation : IOrder
+internal class OrderImplementation : IOrder
 {
     public void Create(Order item)
     {
@@ -40,6 +40,11 @@ public class OrderImplementation : IOrder
         DataSource.Orders.Clear();
     }
 
+    public Order? Read(Func<Order, bool> filter)
+    {
+        return DataSource.Orders.FirstOrDefault(filter);   // מחזיר את האובייקט הראשון שמחזיר אמת בפונקציית הפילטר<. ואם אין כזה מחזיר נאל
+
+    }
     public Order? Read(int id)
     {
         Order? foundOrder = DataSource.Orders.FirstOrDefault(Order => Order.Id == id);
@@ -48,9 +53,18 @@ public class OrderImplementation : IOrder
         return foundOrder;
     }
 
-    public List<Order> ReadAll()
+    public IEnumerable<Order> ReadAll(Func<Order, bool>? filter = null)
     {
-        return new List<Order>(DataSource.Orders);
+        if (filter == null)
+        {
+            // החזר עותק בטוח של כל הרשימה
+            return DataSource.Orders.ToList();
+        }
+        else
+        {
+            // סנן, ואז החזר עותק בטוח של התוצאות
+            return DataSource.Orders.Where(filter).ToList();
+        }
     }
 
     public void Update(Order item)

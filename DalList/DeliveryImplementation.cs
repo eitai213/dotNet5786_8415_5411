@@ -3,7 +3,7 @@ using DalApi;
 using DO;
 using System.Collections.Generic;
 
-public class DeliveryImplementation : IDelivery
+internal class DeliveryImplementation : IDelivery
 {
     public void Create(Delivery item)
     {
@@ -44,15 +44,27 @@ public class DeliveryImplementation : IDelivery
         }
     }
 
+    public Delivery? Read(Func<Delivery, bool> filter)
+    {
+        return DataSource.Deliverys.FirstOrDefault(filter);   // מחזיר את האובייקט הראשון שמחזיר אמת בפונקציית הפילטר<. ואם אין כזה מחזיר נאל
+
+    }
     public Delivery? Read(int id)
     {
 
-        return DataSource.Deliverys.Find(o => o.Id == id);
+        return DataSource.Deliverys.FirstOrDefault(o => o.Id == id);
     }
 
-    public List<Delivery> ReadAll()
+    public IEnumerable<Delivery> ReadAll(Func<Delivery, bool>? filter = null) //stage 2
     {
-        return new List<Delivery>(DataSource.Deliverys);
+        if (filter == null)
+        {
+            return DataSource.Deliverys.Select(item => item).ToList();
+        }
+        else
+        {
+            return DataSource.Deliverys.Where(filter).ToList();  // הוספנו ToList() כדי שיחזור עותק של הרשימה השתמשנו משום שלא השתמשנו בלינק קיו
+        }
     }
 
     public void Update(Delivery item)
