@@ -11,7 +11,7 @@ internal class CourierImplementation : ICourier
         bool courierExists = DataSource.Couriers.Any(courier => courier.Id == item.Id);
         if (courierExists)
         {
-            throw new Exception($"Courier with ID={item.Id} already exists");
+            throw new DalAlreadyExistException($"Courier with ID={item.Id} already exists");
         }
         else {
             DataSource.Couriers.Add(item);
@@ -25,7 +25,7 @@ internal class CourierImplementation : ICourier
         bool courierExists = DataSource.Couriers.Any(courier => courier.Id == id);
         if (!courierExists)
         {
-            throw new Exception($"Courier with ID={id} does Not exist");
+            throw new DalDoesNotExistException($"Courier with ID={id} does Not exist");
         }
         for (int i = 0; i < DataSource.Couriers.Count-1; i++)
         {
@@ -75,7 +75,7 @@ internal class CourierImplementation : ICourier
         bool courierExists = DataSource.Couriers.Any(courier => courier.Id == item.Id);
         if (!courierExists)
         {
-            throw new Exception($"Courier with ID={item.Id} does Not exist");
+            throw new DalDoesNotExistException($"Courier with ID={item.Id} does Not exist");
         }
         for (int i = 0; i < DataSource.Couriers.Count - 1; i++)
         {

@@ -30,7 +30,7 @@ internal class OrderImplementation : IOrder
     {
         Order? OrderAdress = Read(id);
         if (OrderAdress == null)
-            throw new Exception($"Order with ID {id} not found, cannot delete.");
+            throw new DalDoesNotExistException($"Order with ID {id} not found, cannot delete.");
         else
            DataSource.Orders.Remove(OrderAdress);
     }
@@ -73,7 +73,7 @@ internal class OrderImplementation : IOrder
 
         if (index == -1) // FindIndex מחזיר -1 אם שום דבר לא נמצא
         {
-            throw new Exception($"Order with ID {item.Id} not found, cannot update.");
+            throw new DalDoesNotExistException($"Order with ID {item.Id} not found, cannot update.");
         }
         else
         {

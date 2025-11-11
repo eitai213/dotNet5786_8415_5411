@@ -129,7 +129,7 @@ internal static class Program
                 case CrudMenu.Update:
                     {
                         int id = AskInt("Existing Courier Id to update: ");
-                        var old = s_dal.Courier!.Read(id) ?? throw new Exception($"Courier {id} not found");
+                        var old = s_dal.Courier!.Read(id) ?? throw new DalDoesNotExistException($"Courier {id} not found");
                         Console.WriteLine("Current: " + old);
 
                         Console.Write("Name (empty=keep): ");
@@ -220,7 +220,7 @@ internal static class Program
                 case CrudMenu.Update:
                     {
                         int id = AskInt("Existing Order Id to update: ");
-                        var old = s_dal.Order!.Read(id) ?? throw new Exception($"Order {id} not found");
+                        var old = s_dal.Order!.Read(id) ?? throw new DalDoesNotExistException($"Order {id} not found");
                         Console.WriteLine("Current: " + old);
 
                         Console.Write("OrderVerbalDscription (empty=keep/null=blank): ");
@@ -315,7 +315,7 @@ internal static class Program
                 case CrudMenu.Update:
                     {
                         int id = AskInt("Existing Delivery Id to update: ");
-                        var old = s_dal.Delivery!.Read(id) ?? throw new Exception($"Delivery {id} not found");
+                        var old = s_dal.Delivery!.Read(id) ?? throw new DalDoesNotExistException($"Delivery {id} not found");
                         Console.WriteLine("Current: " + old);
 
                         int? oid = AskNullableInt("OrderId (empty=keep): ");
@@ -440,7 +440,7 @@ internal static class Program
     private static int AskInt(string prompt)
     {
         Console.Write(prompt);
-        if (!int.TryParse(Console.ReadLine(), out int v)) throw new FormatException("Invalid integer input.");
+        if (!int.TryParse(Console.ReadLine(), out int v)) throw new DalFormatException("Invalid integer input.");
         return v;
     }
 
@@ -449,7 +449,7 @@ internal static class Program
         Console.Write(prompt);
         var s = Console.ReadLine();
         if (string.IsNullOrWhiteSpace(s)) return null;
-        if (!int.TryParse(s, out int v)) throw new FormatException("Invalid integer input.");
+        if (!int.TryParse(s, out int v)) throw new DalFormatException("Invalid integer input.");
         return v;
     }
 
@@ -458,7 +458,7 @@ internal static class Program
         Console.Write(prompt);
         var s = Console.ReadLine();
         if (string.IsNullOrWhiteSpace(s)) return keep;
-        if (!bool.TryParse(s, out bool v)) throw new FormatException("Invalid bool input.");
+        if (!bool.TryParse(s, out bool v)) throw new DalFormatException("Invalid bool input.");
         return v;
     }
 
@@ -467,7 +467,7 @@ internal static class Program
         Console.Write(prompt);
         var s = Console.ReadLine();
         if (string.IsNullOrWhiteSpace(s)) return keep;
-        if (!double.TryParse(s, out double v)) throw new FormatException("Invalid double input.");
+        if (!double.TryParse(s, out double v)) throw new DalFormatException("Invalid double input.");
         return v;
     }
 
@@ -475,7 +475,7 @@ internal static class Program
     {
         Console.Write(prompt);
         var s = Console.ReadLine();
-        if (!DateTime.TryParse(s, out var dt)) throw new FormatException("Invalid date/time input.");
+        if (!DateTime.TryParse(s, out var dt)) throw new DalFormatException("Invalid date/time input.");
         return dt;
     }
 

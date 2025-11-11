@@ -26,7 +26,7 @@ internal class DeliveryImplementation : IDelivery
         bool deliveryExist = DataSource.Deliverys.Any(deliver => deliver.Id == id);
         if (!deliveryExist)
         {
-            throw new Exception($"Deliver with ID={id} does Not exist");
+            throw new DalDoesNotExistException($"Deliver with ID={id} does Not exist");
         }
         for ( int i=0; i < DataSource.Deliverys.Count -1; i++)
         {
@@ -72,7 +72,7 @@ internal class DeliveryImplementation : IDelivery
         bool deliveryExist = DataSource.Deliverys.Any(deliver => deliver.Id == item.Id);
         if (!deliveryExist)
         {
-            throw new Exception($"Deliver with ID={item.Id} does Not exist");
+            throw new DalDoesNotExistException($"Deliver with ID={item.Id} does Not exist");
         }
         for (int i = 0; i < DataSource.Deliverys.Count - 1; i++)
         {
