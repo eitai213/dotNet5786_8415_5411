@@ -1,42 +1,60 @@
-﻿
-namespace Dal;
-using DO;
+﻿namespace Dal;
+
+using System.Collections.Generic;
+using System.Linq;
 using DalApi;
+using DO;
 
 internal class OrderImplementation : IOrder
 {
     public void Create(Order item)
     {
-        throw new NotImplementedException();
+        var list = XMLTools.LoadListFromXMLSerializer<Order>(Config.s_orders_xml);
+        // מזהה רץ
+        var withId = new Order(Config.NextOrderId,
+            item.OrderType,
+            item.OrderVerbalDscription,
+            item.address,
+            item.Latitude,
+            item.Longitude,
+            item.OrdererFullName,
+            item.OrdererPhoneNumber,
+            item.OrderWeight,
+            item.OrderTimeStart
+        );
+        list.Add(withId);
+        XMLTools.SaveListToXMLSerializer(list, Config.s_orders_xml);
     }
 
-    public void Delete(int id)
-    {
-        throw new NotImplementedException();
-    }
+    public Order? Read(int id) =>
+        XMLTools.LoadListFromXMLSerializer<Order>(Config.s_orders_xml).FirstOrDefault(o => o.Id == id);
 
-    public void DeleteAll()
-    {
-        throw new NotImplementedException();
-    }
+    public Order? Read(System.Func<Order, bool> filter) =>
+        XMLTools.LoadListFromXMLSerializer<Order>(Config.s_orders_xml).FirstOrDefault(filter);
 
-    public Order? Read(int id)
+    public IEnumerable<Order> ReadAll(System.Func<Order, bool>? filter = null)
     {
-        throw new NotImplementedException();
-    }
-
-    public Order? Read(Func<Order, bool> filter)
-    {
-        throw new NotImplementedException();
-    }
-
-    public IEnumerable<Order> ReadAll(Func<Order, bool>? filter = null)
-    {
-        throw new NotImplementedException();
+        var list = XMLTools.LoadListFromXMLSerializer<Order>(Config.s_orders_xml);
+        return filter is null ? list : list.Where(filter);
     }
 
     public void Update(Order item)
     {
-        throw new NotImplementedException();
+        var list = XMLTools.LoadListFromXMLSerializer<Order>(Config.s_orders_xml);
+        if (list.RemoveAll(o => o.Id == item.Id) == 0)
+            throw new DalDoesNotExistException($"Order with ID={item.Id} does Not exist");
+        list.Add(item);
+        XMLTools.SaveListToXMLSerializer(list, Config.s_orders_xml);
     }
+
+    public void Delete(int id)
+    {
+        var list = XMLTools.LoadListFromXMLSerializer<Order>(Config.s_orders_xml);
+        if (list.RemoveAll(o => o.Id == id) == 0)
+            throw new DalDoesNotExistException($"Order with ID={id} does Not exist");
+        XMLTools.SaveListToXMLSerializer(list, Config.s_orders_xml);
+    }
+
+    public void DeleteAll() =>
+        XMLTools.SaveListToXMLSerializer(new List<Order>(), Config.s_orders_xml);
 }
