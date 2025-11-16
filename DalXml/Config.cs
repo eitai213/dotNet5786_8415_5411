@@ -114,7 +114,6 @@ internal static class Config
         get => XMLTools.GetConfigTimeSpanVal(s_data_config_xml, "UnActiveTimeRange");
         set => XMLTools.SetConfigTimeSpanVal(s_data_config_xml, "UnActiveTimeRange", value);
     }
-
     
     internal static void Reset()
     {
