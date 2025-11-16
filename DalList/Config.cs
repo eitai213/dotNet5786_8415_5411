@@ -28,7 +28,7 @@ public static class Config
     internal static double AvrageBCSpeed { get; set; } = 20; 
     internal static double AvrageWalkSpeed { get; set; } = 10;
     internal static TimeSpan MaxTimeSupllyRange { get; set; } =TimeSpan.FromMinutes(60);
-    internal static TimeSpan RiskRange { get; set; } = TimeSpan.FromMinutes(90);
+    internal static TimeSpan RiskRange { get; set; } = TimeSpan.FromMinutes(45);
     internal static TimeSpan UnActiveTimeRange { get; set; } = TimeSpan.FromMinutes(30);
     internal static void Reset()
     {

@@ -148,42 +148,51 @@ public static class Initialization
         return start.AddMinutes(s_rand.Next(range));
     }
 
-  
-    private static void createDelivery()
-    {
 
-        List<Order>   OrdersClone = (s_dal.Order.ReadAll()).ToList();
-        List<Courier>   CouriersClone = (s_dal.Courier.ReadAll()).ToList(); // הפונקציה READALL מחזירה IENUMERABLE  ולכן מוסיפים TOLIST
-
-        for (int i = 0; i < 10; i++)
+        private static void createDelivery()
         {
-            int orderNumber = s_rand.Next(OrdersClone.Count());
-            Order randomOrder = OrdersClone[orderNumber];
-            OrdersClone.RemoveAt(orderNumber);
-            Courier randomCourier;
-            bool AirDistanceBetweenOrderLocationAndShop;
-            do
-            {
-                randomCourier = CouriersClone[s_rand.Next(CouriersClone.Count())];
-                AirDistanceBetweenOrderLocationAndShop = randomCourier.MaximumDistanceToDelivery >= CalculateAirDistance(0, 0, randomOrder.Latitude, randomOrder.Longitude);
-            } while (!randomCourier.IsActive || !AirDistanceBetweenOrderLocationAndShop);
-            TransportType RandomTransportType = (TransportType)(i % 4);
-            OrderState RandomOrderState = (OrderState)(i % 3);
-            Delivery newDelivery = new Delivery(id: 0,
-                orderId: randomOrder.Id,
-                courierId: randomCourier.Id,
-                deliveryType: RandomTransportType,
-                deliveryStartTime: randomCourier.StartTimeOfWork,
-                actualDistance: CalculateAirDistance(0,0, randomOrder.Latitude, randomOrder.Longitude),
-                deliveryFinalState: RandomOrderState,
-                deliveryEndTime: null // need to fix
-                );
+        
+            IEnumerable<Order> allOrders = s_dal.Order.ReadAll();
+            IEnumerable<Courier> allCouriers = s_dal.Courier.ReadAll();
+
     
-            s_dal.Delivery.Create(newDelivery);
+            IEnumerable<Order> random10Orders = allOrders.OrderBy(o => s_rand.Next()).Take(10);
 
+            foreach (Order randomOrder in random10Orders)
+            {
+                Courier randomCourier;
+                double distance = CalculateAirDistance(0, 0, randomOrder.Latitude, randomOrder.Longitude); // (עדיין עם הבעיה הלוגית של 0,0)
+
+                IEnumerable<Courier> suitableCouriers = allCouriers.Where(c =>
+                    c.IsActive &&
+                    c.MaximumDistanceToDelivery >= distance
+                );
+
+           
+                int suitableCount = suitableCouriers.Count();
+                if (suitableCount == 0)
+                {
+                    continue;
+                }
+
+        
+                randomCourier = suitableCouriers.ElementAt(s_rand.Next(suitableCount));
+                TransportType RandomTransportType = (TransportType)(randomOrder.Id % 4);
+                OrderState RandomOrderState = (OrderState)(randomOrder.Id % 3);
+
+                Delivery newDelivery = new Delivery(id: 0,
+                    orderId: randomOrder.Id,
+                    courierId: randomCourier.Id,
+                    deliveryType: RandomTransportType,
+                    deliveryStartTime: randomCourier.StartTimeOfWork, 
+                    actualDistance: distance,
+                    deliveryFinalState: RandomOrderState,
+                    deliveryEndTime: null // need to fix
+                    );
+
+                s_dal.Delivery.Create(newDelivery);
+            }
         }
-
-    }
 
     private static double CalculateAirDistance(double latitude1 , double longitude1,
                                            double latitude2 , double longitude2)
