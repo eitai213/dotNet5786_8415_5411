@@ -16,7 +16,7 @@ internal class DeliveryImplementation : IDelivery
         new XElement("OrderId", d.OrderId),
         new XElement("CourierId", d.CourierId),
         new XElement("DeliveryType", d.DeliveryType?.ToString()), // נשמר כמחרוזת
-        d.DeliveryStartTime , new XElement("DeliveryStartTime", d.DeliveryStartTime),
+        d.DeliveryStartTime ,  new XElement("DeliveryStartTime", d.DeliveryStartTime),
         d.ActualDistance is null ? null : new XElement("ActualDistance", d.ActualDistance),
         d.DeliveryFinalState is null ? null : new XElement("DeliveryFinalState", d.DeliveryFinalState!.ToString()),
         d.DeliveryEndTime ,  new XElement("DeliveryEndTime", d.DeliveryEndTime)

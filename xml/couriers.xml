@@ -1,3 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ArrayOfCourier>
+<ArrayOfCourier xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Courier>
+    <OrderType>Car</OrderType>
+    <StartTimeOfWork>2025-10-30T00:00:00</StartTimeOfWork>
+    <Name>ido</Name>
+    <PhoneNumber>054941999</PhoneNumber>
+    <Email>email</Email>
+    <Password>more</Password>
+    <IsActive>true</IsActive>
+    <MaximumDistanceToDelivery>10</MaximumDistanceToDelivery>
+  </Courier>
+  <Courier>
+    <OrderType>Car</OrderType>
+    <StartTimeOfWork>2025-10-28T00:00:00</StartTimeOfWork>
+    <Name>Maor</Name>
+    <PhoneNumber>054-483-6935</PhoneNumber>
+    <Email>MaorK@gmail.com</Email>
+    <Password>1239</Password>
+    <IsActive>true</IsActive>
+    <MaximumDistanceToDelivery>10</MaximumDistanceToDelivery>
+  </Courier>
 </ArrayOfCourier>
