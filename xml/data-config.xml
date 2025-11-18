@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <config>
-  <NextOrderId>1000</NextOrderId>
+  <NextOrderId>1050</NextOrderId>
   <NextDeliveryId>10000</NextDeliveryId>
-  <Clock>11/18/2025 6:54:42 PM</Clock>
+  <Clock>11/18/2025 8:32:27 PM</Clock>
   <bossId>111111111</bossId>
   <bossPassword></bossPassword>
   <companyAdress></companyAdress>
