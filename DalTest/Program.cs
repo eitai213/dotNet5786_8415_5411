@@ -514,12 +514,12 @@ internal static class Program
         Console.Write("address: ");
         string address = Console.ReadLine() ?? "";
 
-        double lat = double.Parse(Console.ReadLine() ?? "0", System.Globalization.CultureInfo.InvariantCulture);
         Console.Write("Latitude: ");
-        lat = double.TryParse(Console.ReadLine(), out var latParsed) ? latParsed : 0;
+        double lat = double.TryParse(Console.ReadLine(), out var latParsed) ? latParsed : 0;
 
         Console.Write("Longitude: ");
         double lon = double.TryParse(Console.ReadLine(), out var lonParsed) ? lonParsed : 0;
+
 
         Console.Write("OrdererFullName: ");
         string full = Console.ReadLine() ?? "";

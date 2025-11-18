@@ -1,50 +1,87 @@
 ﻿namespace Dal;
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Xml.Linq;
 using DalApi;
 using DO;
 
 internal class CourierImplementation : ICourier
 {
+    static string FileName => Config.s_couriers_xml;
+
+    static XElement Root() => XMLTools.LoadListFromXMLElement(FileName);
+
+    static XElement CreateElem(Courier c) => new XElement("Courier",
+        new XElement("Id", c.Id),
+        new XElement("Name", c.Name),
+        new XElement("PhoneNumber", c.PhoneNumber),
+        new XElement("Email", c.Email),
+        new XElement("Password", c.Password),
+        new XElement("IsActive", c.IsActive),
+        c.MaximumDistanceToDelivery is null ? null : new XElement("MaximumDistanceToDelivery", c.MaximumDistanceToDelivery),
+        new XElement("StartTimeOfWork", c.StartTimeOfWork),
+        new XElement("OrderType", c.OrderType.ToString())
+    );
+
+    static Courier Parse(XElement e) => new Courier(
+        id: (int?)e.Element("Id") ?? 0,
+        name: (string?)e.Element("Name") ?? "",
+        phone: (string?)e.Element("PhoneNumber") ?? "",
+        email: (string?)e.Element("Email") ?? "",
+        password: (string?)e.Element("Password") ?? "",
+        isActive: (bool?)e.Element("IsActive") ?? false,
+        maxDistance: (double?)e.Element("MaximumDistanceToDelivery"),
+        startTime: (DateTime?)e.Element("StartTimeOfWork") ?? DateTime.MinValue,
+        OrderTypeVehcile: Enum.Parse<TransportType>((string?)e.Element("OrderType") ?? "Foot")
+    );
+
     public void Create(Courier item)
     {
-        var list = XMLTools.LoadListFromXMLSerializer<Courier>(Config.s_couriers_xml);
-        if (list.Any(c => c.Id == item.Id))
+        var root = Root();
+        if (root.Elements("Courier").Any(x => (int?)x.Element("Id") == item.Id))
             throw new DalAlreadyExistException($"Courier with ID={item.Id} already exists");
-        list.Add(item);
-        XMLTools.SaveListToXMLSerializer(list, Config.s_couriers_xml);
+        root.Add(CreateElem(item));
+        XMLTools.SaveListToXMLElement(root, FileName);
     }
 
-    public Courier? Read(int id) =>
-        XMLTools.LoadListFromXMLSerializer<Courier>(Config.s_couriers_xml).FirstOrDefault(c => c.Id == id);
-
-    public Courier? Read(System.Func<Courier, bool> filter) =>
-        XMLTools.LoadListFromXMLSerializer<Courier>(Config.s_couriers_xml).FirstOrDefault(filter);
-
-    public IEnumerable<Courier> ReadAll(System.Func<Courier, bool>? filter = null)
+    public Courier? Read(int id)
     {
-        var list = XMLTools.LoadListFromXMLSerializer<Courier>(Config.s_couriers_xml);
-        return filter is null ? list : list.Where(filter);
+        var e = Root().Elements("Courier").FirstOrDefault(x => (int?)x.Element("Id") == id);
+        return e is null ? null : Parse(e);
+    }
+
+    public Courier? Read(Func<Courier, bool> filter) =>
+        Root().Elements("Courier").Select(Parse).FirstOrDefault(filter);
+
+    public IEnumerable<Courier> ReadAll(Func<Courier, bool>? filter = null)
+    {
+        var all = Root().Elements("Courier").Select(Parse);
+        return filter is null ? all : all.Where(filter);
     }
 
     public void Update(Courier item)
     {
-        var list = XMLTools.LoadListFromXMLSerializer<Courier>(Config.s_couriers_xml);
-        if (list.RemoveAll(c => c.Id == item.Id) == 0)
-            throw new DalDoesNotExistException($"Courier with ID={item.Id} does Not exist");
-        list.Add(item);
-        XMLTools.SaveListToXMLSerializer(list, Config.s_couriers_xml);
+        var root = Root();
+        var e = root.Elements("Courier").FirstOrDefault(x => (int?)x.Element("Id") == item.Id)
+                ?? throw new DalDoesNotExistException($"Courier with ID={item.Id} does Not exist");
+        e.Remove();
+        root.Add(CreateElem(item));
+        XMLTools.SaveListToXMLElement(root, FileName);
     }
 
     public void Delete(int id)
     {
-        var list = XMLTools.LoadListFromXMLSerializer<Courier>(Config.s_couriers_xml);
-        if (list.RemoveAll(c => c.Id == id) == 0)
-            throw new DalDoesNotExistException($"Courier with ID={id} does Not exist");
-        XMLTools.SaveListToXMLSerializer(list, Config.s_couriers_xml);
+        var root = Root();
+        var e = root.Elements("Courier").FirstOrDefault(x => (int?)x.Element("Id") == id)
+                ?? throw new DalDoesNotExistException($"Courier with ID={id} does Not exist");
+        e.Remove();
+        XMLTools.SaveListToXMLElement(root, FileName);
     }
 
-    public void DeleteAll() =>
-        XMLTools.SaveListToXMLSerializer(new List<Courier>(), Config.s_couriers_xml);
+    public void DeleteAll()
+    {
+        XMLTools.SaveListToXMLElement(new XElement("ArrayOfCourier"), FileName);
+    }
 }
