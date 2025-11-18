@@ -1,13 +1,2 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ArrayOfCourier xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Courier>
-    <OrderType>Bicycle</OrderType>
-    <StartTimeOfWork>2019-02-01T18:32:00</StartTimeOfWork>
-    <Name>MAOR</Name>
-    <PhoneNumber>030120312</PhoneNumber>
-    <Email>EAAD32</Email>
-    <Password>1235</Password>
-    <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>3</MaximumDistanceToDelivery>
-  </Courier>
-</ArrayOfCourier>
+<ArrayOfCourier xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" />

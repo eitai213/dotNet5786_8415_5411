@@ -1,13 +1,2 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<deliveries.xml>
-  <Delivery>
-    <Id>10000</Id>
-    <OrderId>0</OrderId>
-    <CourierId>0</CourierId>
-    <DeliveryType>Express</DeliveryType>2019-01-02T18:39:00<DeliveryStartTime>2019-01-02T18:39:00</DeliveryStartTime><ActualDistance>5</ActualDistance><DeliveryFinalState>Open</DeliveryFinalState>2025-11-18T18:39:53.5456205+02:00<DeliveryEndTime>2025-11-18T18:39:53.5456205+02:00</DeliveryEndTime></Delivery>
-  <Delivery>
-    <Id>10001</Id>
-    <OrderId>0</OrderId>
-    <CourierId>0</CourierId>
-    <DeliveryType>Intercity</DeliveryType>2019-01-01T00:00:00<DeliveryStartTime>2019-01-01T00:00:00</DeliveryStartTime><ActualDistance>3</ActualDistance><DeliveryFinalState>Close</DeliveryFinalState>2025-11-18T18:41:06.070241+02:00<DeliveryEndTime>2025-11-18T18:41:06.070241+02:00</DeliveryEndTime></Delivery>
-</deliveries.xml>
+<ArrayOfDelivery />
