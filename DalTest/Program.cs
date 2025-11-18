@@ -9,7 +9,7 @@ internal static class Program
 {
     // DAL handles (Stage 1)
     //static readonly IDal s_dal = new DalList(); //stage 2
-    static readonly IDal s_dal = new DalXml(); //stage 3
+    static readonly IDal s_dal = new DalXml();// stage 3
 
 
     private enum CrudMenu { Back = 0, Create = 1, Read = 2, ReadAll = 3, Update = 4, Delete = 5, DeleteAll = 6 }

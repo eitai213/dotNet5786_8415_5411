@@ -11,7 +11,7 @@ internal class OrderImplementation : IOrder
     {
         var list = XMLTools.LoadListFromXMLSerializer<Order>(Config.s_orders_xml);
         // מזהה רץ
-        var withId = new Order(Config.NextOrderId,
+        var newItem = new Order(id:Config.NextOrderId,
             item.OrderType,
             item.OrderVerbalDscription,
             item.address,
@@ -22,7 +22,7 @@ internal class OrderImplementation : IOrder
             item.OrderWeight,
             item.OrderTimeStart
         );
-        list.Add(withId);
+        list.Add(newItem);
         XMLTools.SaveListToXMLSerializer(list, Config.s_orders_xml);
     }
 
