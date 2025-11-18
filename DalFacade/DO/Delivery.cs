@@ -56,7 +56,7 @@ public record Delivery
     /// <summary>
     /// The timestamp when the delivery ended. Mutable field.
     /// </summary>
-    public DateTime DeliveryEndTime = DateTime.Now;
+    public DateTime? DeliveryEndTime = DateTime.Now;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="Delivery"/> record with default values.
