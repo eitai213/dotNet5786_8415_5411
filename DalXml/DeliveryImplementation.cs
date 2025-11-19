@@ -2,45 +2,75 @@
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Xml.Linq;
 using DalApi;
 using DO;
 
 internal class DeliveryImplementation : IDelivery
 {
-    static XElement Root() => XMLTools.LoadListFromXMLElement(Config.s_deliverys_xml);
+    private static string FileName => Config.s_deliverys_xml;
 
-    static XElement CreateElem(Delivery d) => new XElement("Delivery",
+    private static XElement LoadRoot()
+    {
+        // מוודא שתמיד חוזרים עם root קיים
+        try
+        {
+            return XMLTools.LoadListFromXMLElement(FileName);
+        }
+        catch
+        {
+            var root = new XElement("ArrayOfDelivery");
+            XMLTools.SaveListToXMLElement(root, FileName);
+            return root;
+        }
+    }
+
+    private static void SaveRoot(XElement root) =>
+        XMLTools.SaveListToXMLElement(root, FileName);
+
+    private static XElement MakeElem(Delivery d) => new XElement("Delivery",
         new XElement("Id", d.Id),
         new XElement("OrderId", d.OrderId),
         new XElement("CourierId", d.CourierId),
-        new XElement("DeliveryType", d.DeliveryType?.ToString()), // נשמר כמחרוזת
-        d.DeliveryStartTime ,  new XElement("DeliveryStartTime", d.DeliveryStartTime),
+        new XElement("DeliveryType", d.DeliveryType?.ToString()),
+        new XElement("DeliveryStartTime", d.DeliveryStartTime),          // DateTime אצלך לא nullable – תמיד נכתב
         d.ActualDistance is null ? null : new XElement("ActualDistance", d.ActualDistance),
         d.DeliveryFinalState is null ? null : new XElement("DeliveryFinalState", d.DeliveryFinalState!.ToString()),
-        d.DeliveryEndTime ,  new XElement("DeliveryEndTime", d.DeliveryEndTime)
+        new XElement("DeliveryEndTime", d.DeliveryEndTime)               // גם זה לא nullable אצלך – תמיד נכתב
     );
 
-    static Delivery Parse(XElement e) => new Delivery(
-        id: (int?)e.Element("Id") ?? throw new FormatException("Id missing"),
-        orderId: (int?)e.Element("OrderId") ?? 0,
-        courierId: (int?)e.Element("CourierId") ?? 0,
-        deliveryType: e.Element("DeliveryType") is null ? null :
-                         (Enum)(object)Enum.Parse<DeliveryType>((string)e.Element("DeliveryType")!),
-        deliveryStartTime: (DateTime?)e.Element("DeliveryStartTime"),
-        actualDistance: (double?)e.Element("ActualDistance"),
-        deliveryFinalState: e.Element("DeliveryFinalState") is null ? null :
-                         (Enum)(object)Enum.Parse<FinalDeliveryState>((string)e.Element("DeliveryFinalState")!),
-        deliveryEndTime: (DateTime?)e.Element("DeliveryEndTime")
-    );
+    private static Delivery Parse(XElement e)
+    {
+        int id = (int?)e.Element("Id") ?? 0;
+        int orderId = (int?)e.Element("OrderId") ?? 0;
+        int courierId = (int?)e.Element("CourierId") ?? 0;
+
+        string? dtStr = (string?)e.Element("DeliveryType");
+        Enum? dType = string.IsNullOrEmpty(dtStr) ? null : (Enum)(object)Enum.Parse<DeliveryType>(dtStr);
+
+        string? fsStr = (string?)e.Element("DeliveryFinalState");
+        Enum? fState = string.IsNullOrEmpty(fsStr) ? null : (Enum)(object)Enum.Parse<FinalDeliveryState>(fsStr);
+
+        DateTime start = (DateTime?)e.Element("DeliveryStartTime") ?? DateTime.MinValue;
+        double? actual = (double?)e.Element("ActualDistance");
+        DateTime end = (DateTime?)e.Element("DeliveryEndTime") ?? DateTime.MinValue;
+
+        return new Delivery(id, orderId, courierId, dType, start, actual, fState, end);
+    }
 
     public void Create(Delivery item)
     {
-        var root = Root();
-        int id = Config.NextDeliveryId;
-        if (root.Elements("Delivery").Any(x => (int?)x.Element("Id") == id))
-            throw new DalAlreadyExistException($"Delivery with ID={id} already exists");
+        var root = LoadRoot();
+
+        // מזהה רץ אם נכנס 0
+        int id = item.Id == 0 ? Config.NextDeliveryId : item.Id;
+
+        // בדיקת כפילות ללא LINQ
+        foreach (var el in root.Elements("Delivery"))
+        {
+            if (((int?)el.Element("Id") ?? -1) == id)
+                throw new DalAlreadyExistException($"Delivery with ID={id} already exists");
+        }
 
         var withId = new Delivery(
             id,
@@ -52,46 +82,88 @@ internal class DeliveryImplementation : IDelivery
             item.DeliveryFinalState,
             item.DeliveryEndTime
         );
-        root.Add(CreateElem(withId));
-        XMLTools.SaveListToXMLElement(root, Config.s_deliverys_xml);
+
+        root.Add(MakeElem(withId));
+        SaveRoot(root);
     }
 
     public Delivery? Read(int id)
     {
-        var e = Root().Elements("Delivery").FirstOrDefault(x => (int?)x.Element("Id") == id);
-        return e is null ? null : Parse(e);
+        var root = LoadRoot();
+        foreach (var el in root.Elements("Delivery"))
+        {
+            if (((int?)el.Element("Id") ?? -1) == id)
+                return Parse(el);
+        }
+        return null;
     }
 
-    public Delivery? Read(Func<Delivery, bool> filter) =>
-        Root().Elements("Delivery").Select(Parse).FirstOrDefault(filter);
+    public Delivery? Read(Func<Delivery, bool> filter)
+    {
+        var root = LoadRoot();
+        foreach (var el in root.Elements("Delivery"))
+        {
+            var d = Parse(el);
+            if (filter(d))
+                return d;
+        }
+        return null;
+    }
 
     public IEnumerable<Delivery> ReadAll(Func<Delivery, bool>? filter = null)
     {
-        var all = Root().Elements("Delivery").Select(Parse);
-        return filter is null ? all : all.Where(filter);
+        var root = LoadRoot();
+        foreach (var el in root.Elements("Delivery"))
+        {
+            var d = Parse(el);
+            if (filter is null || filter(d))
+                yield return d;
+        }
     }
 
     public void Update(Delivery item)
     {
-        var root = Root();
-        var e = root.Elements("Delivery").FirstOrDefault(x => (int?)x.Element("Id") == item.Id)
-                ?? throw new DalDoesNotExistException($"Delivery with ID={item.Id} does Not exist");
-        e.Remove(); 
-        root.Add(CreateElem(item));
-        XMLTools.SaveListToXMLElement(root, Config.s_deliverys_xml);
+        var root = LoadRoot();
+        XElement? toRemove = null;
+
+        foreach (var el in root.Elements("Delivery"))
+        {
+            if (((int?)el.Element("Id") ?? -1) == item.Id)
+            {
+                toRemove = el;
+                break;
+            }
+        }
+        if (toRemove is null)
+            throw new DalDoesNotExistException($"Delivery with ID={item.Id} does Not exist");
+
+        toRemove.Remove();
+        root.Add(MakeElem(item));
+        SaveRoot(root);
     }
 
     public void Delete(int id)
     {
-        var root = Root();
-        var e = root.Elements("Delivery").FirstOrDefault(x => (int?)x.Element("Id") == id)
-                ?? throw new DalDoesNotExistException($"Delivery with ID={id} does Not exist");
-        e.Remove();
-        XMLTools.SaveListToXMLElement(root, Config.s_deliverys_xml);
+        var root = LoadRoot();
+        XElement? toRemove = null;
+
+        foreach (var el in root.Elements("Delivery"))
+        {
+            if (((int?)el.Element("Id") ?? -1) == id)
+            {
+                toRemove = el;
+                break;
+            }
+        }
+        if (toRemove is null)
+            throw new DalDoesNotExistException($"Delivery with ID={id} does Not exist");
+
+        toRemove.Remove();
+        SaveRoot(root);
     }
 
     public void DeleteAll()
     {
-        XMLTools.SaveListToXMLElement(new XElement("ArrayOfDelivery"), Config.s_deliverys_xml);
+        SaveRoot(new XElement("ArrayOfDelivery"));
     }
 }

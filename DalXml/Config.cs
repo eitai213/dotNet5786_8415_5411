@@ -9,6 +9,7 @@ internal static class Config
     internal const string s_data_config_xml = "data-config.xml";
     internal const string s_couriers_xml = "couriers.xml";
     internal const string s_orders_xml = "orders.xml";
+    // DalXml/Config.cs
     internal const string s_deliverys_xml = "deliverys.xml";
 
 

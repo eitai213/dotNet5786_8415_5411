@@ -97,7 +97,7 @@ public static class Initialization
             string phone = phoneNumbers[s_rand.Next(phoneNumbers.Length)];
             string email = emails[s_rand.Next(phoneNumbers.Length)];
             bool isActive = s_rand.Next(10) != 0;
-            double? maxDistance = isActive ? s_rand.Next(1, 8) : null;
+            double? maxDistance = isActive ? s_rand.Next(1, 10) : null;
             TransportType transportTypeRandom = (TransportType)(i % 4);
             DateTime randomStartTime = GetRandomStartOfWork();
 
@@ -160,10 +160,14 @@ public static class Initialization
 
             foreach (Order randomOrder in random10Orders)
             {
-                Courier randomCourier;
-                double distance = CalculateAirDistance(0, 0, randomOrder.Latitude, randomOrder.Longitude); // (עדיין עם הבעיה הלוגית של 0,0)
+            Courier randomCourier;
 
-                IEnumerable<Courier> suitableCouriers = allCouriers.Where(c =>
+            double companyLat = s_dal.Config.Latitude ?? 31.778;  // כיכר ספרא בערך
+            double companyLon = s_dal.Config.Longtitude ?? 35.235;
+            double distance = CalculateAirDistance(companyLat, companyLon, randomOrder.Latitude, randomOrder.Longitude);
+
+
+            IEnumerable<Courier> suitableCouriers = allCouriers.Where(c =>
                     c.IsActive &&
                     c.MaximumDistanceToDelivery >= distance
                 );
@@ -177,20 +181,20 @@ public static class Initialization
 
         
                 randomCourier = suitableCouriers.ElementAt(s_rand.Next(suitableCount));
-                TransportType RandomTransportType = (TransportType)(randomOrder.Id % 4);
-                OrderState RandomOrderState = (OrderState)(randomOrder.Id % 3);
 
+                OrderState RandomOrderState = (OrderState)(randomOrder.Id % 3);
+                DeliveryType RandomDeliveryType = (DeliveryType)(randomOrder.Id % 3); // 0..2
                 Delivery newDelivery = new Delivery(id: 0,
                     orderId: randomOrder.Id,
                     courierId: randomCourier.Id,
-                    deliveryType: RandomTransportType,
-                    deliveryStartTime: randomCourier.StartTimeOfWork, 
+                    deliveryType: RandomDeliveryType,    // ✅ Enum תואם למה שנקרא מה־XML
+                    deliveryStartTime: randomCourier.StartTimeOfWork,
                     actualDistance: distance,
                     deliveryFinalState: RandomOrderState,
-                    deliveryEndTime: null // need to fix
-                    );
+                    deliveryEndTime: null);
 
-                s_dal.Delivery.Create(newDelivery);
+
+            s_dal.Delivery.Create(newDelivery);
             }
         }
 
