@@ -3,584 +3,584 @@
   <Order>
     <Id>1000</Id>
     <OrderType>Fries</OrderType>
-    <address>28 Hanevi'im Street, Musrara, Jerusalem</address>
-    <Latitude>31.753497</Latitude>
-    <Longitude>35.220128</Longitude>
-    <OrdererFullName>Andrew Mitchell</OrdererFullName>
-    <OrdererPhoneNumber>0526620422</OrdererPhoneNumber>
+    <address>12 Nablus Road, Jerusalem</address>
+    <Latitude>31.771511</Latitude>
+    <Longitude>35.21338</Longitude>
+    <OrdererFullName>Donna Ramirez</OrdererFullName>
+    <OrdererPhoneNumber>0544886183</OrdererPhoneNumber>
     <OrderWeight>0.3</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:14:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:22:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1001</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Just cheese, nothing else</OrderVerbalDscription>
-    <address>34 Ben Yehuda Street, Jerusalem</address>
-    <Latitude>31.767726</Latitude>
-    <Longitude>35.215046</Longitude>
-    <OrdererFullName>Ashley Lewis</OrdererFullName>
-    <OrdererPhoneNumber>0506338175</OrdererPhoneNumber>
+    <OrderVerbalDscription>Spicy with jalapeños and hot sauce</OrderVerbalDscription>
+    <address>88 Derech Hebron, Talpiot, Jerusalem</address>
+    <Latitude>31.776934</Latitude>
+    <Longitude>35.207439</Longitude>
+    <OrdererFullName>Christopher Lee</OrdererFullName>
+    <OrdererPhoneNumber>0537720914</OrdererPhoneNumber>
     <OrderWeight>0.35</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:23:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:27:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1002</Id>
     <OrderType>doublePatty</OrderType>
     <OrderVerbalDscription>Gluten-free bun, no dairy</OrderVerbalDscription>
-    <address>14 Bezalel Street, Jerusalem</address>
-    <Latitude>31.776062</Latitude>
-    <Longitude>35.215046</Longitude>
-    <OrdererFullName>Patrick Morales</OrdererFullName>
-    <OrdererPhoneNumber>0538614620</OrdererPhoneNumber>
+    <address>58 Azza Street, Rehavia, Jerusalem</address>
+    <Latitude>31.750563</Latitude>
+    <Longitude>35.235854</Longitude>
+    <OrdererFullName>Christopher Lee</OrdererFullName>
+    <OrdererPhoneNumber>0546112984</OrdererPhoneNumber>
     <OrderWeight>0.6</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:19:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:13:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1003</Id>
     <OrderType>Fries</OrderType>
-    <address>25 Derech Beit Lechem, Baka, Jerusalem</address>
-    <Latitude>31.773281</Latitude>
-    <Longitude>35.207439</Longitude>
-    <OrdererFullName>Patrick Morales</OrdererFullName>
-    <OrdererPhoneNumber>0527395018</OrdererPhoneNumber>
+    <address>2 King George Street, Jerusalem</address>
+    <Latitude>31.798213</Latitude>
+    <Longitude>35.235854</Longitude>
+    <OrdererFullName>Gary Ortiz</OrdererFullName>
+    <OrdererPhoneNumber>0545851820</OrdererPhoneNumber>
     <OrderWeight>0.3</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:26:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:36:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1004</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Medium rare, American cheese</OrderVerbalDscription>
-    <address>22 Bar Ilan Street, Jerusalem</address>
-    <Latitude>31.753138</Latitude>
-    <Longitude>35.21338</Longitude>
+    <OrderVerbalDscription>Lettuce, onion, pickle, no sauce</OrderVerbalDscription>
+    <address>10 King David Street, Jerusalem</address>
+    <Latitude>31.753497</Latitude>
+    <Longitude>35.200827</Longitude>
     <OrdererFullName>Heather Green</OrdererFullName>
-    <OrdererPhoneNumber>0524387429</OrdererPhoneNumber>
+    <OrdererPhoneNumber>0553934447</OrdererPhoneNumber>
     <OrderWeight>0.35</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:14:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:24:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1005</Id>
     <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Onion rings inside, extra BBQ</OrderVerbalDscription>
-    <address>22 Ben Yehuda Street, Jerusalem</address>
-    <Latitude>31.753138</Latitude>
+    <OrderVerbalDscription>Ranch and bacon, no vegetables</OrderVerbalDscription>
+    <address>70 Shmuel HaNavi Street, Geula, Jerusalem</address>
+    <Latitude>31.760566</Latitude>
     <Longitude>35.226102</Longitude>
-    <OrdererFullName>Mark Scott</OrdererFullName>
-    <OrdererPhoneNumber>0543050980</OrdererPhoneNumber>
+    <OrdererFullName>Karen Rodriguez</OrdererFullName>
+    <OrdererPhoneNumber>0583198450</OrdererPhoneNumber>
     <OrderWeight>0.6</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:30:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:16:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1006</Id>
     <OrderType>Fries</OrderType>
     <address>100 Jaffa Road, Jerusalem</address>
-    <Latitude>31.771511</Latitude>
+    <Latitude>31.759744</Latitude>
     <Longitude>35.201899</Longitude>
-    <OrdererFullName>Mark Scott</OrdererFullName>
-    <OrdererPhoneNumber>0527395018</OrdererPhoneNumber>
+    <OrdererFullName>Jason Robinson</OrdererFullName>
+    <OrdererPhoneNumber>0557680201</OrdererPhoneNumber>
     <OrderWeight>0.3</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:04:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:36:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1007</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Just cheese, nothing else</OrderVerbalDscription>
-    <address>70 Shmuel HaNavi Street, Geula, Jerusalem</address>
-    <Latitude>31.771685</Latitude>
-    <Longitude>35.215046</Longitude>
-    <OrdererFullName>Andrew Mitchell</OrdererFullName>
-    <OrdererPhoneNumber>0535940795</OrdererPhoneNumber>
+    <OrderVerbalDscription>Double onion, raw and grilled</OrderVerbalDscription>
+    <address>25 Derech Beit Lechem, Baka, Jerusalem</address>
+    <Latitude>31.767726</Latitude>
+    <Longitude>35.21338</Longitude>
+    <OrdererFullName>Scott Hernandez</OrdererFullName>
+    <OrdererPhoneNumber>0506338175</OrdererPhoneNumber>
     <OrderWeight>0.35</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:13:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:16:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1008</Id>
     <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Tomatoes, onions, and lots of pepper</OrderVerbalDscription>
-    <address>8 Salah ad-Din Street, Jerusalem</address>
-    <Latitude>31.760566</Latitude>
-    <Longitude>35.188953</Longitude>
-    <OrdererFullName>Steven Nelson</OrdererFullName>
-    <OrdererPhoneNumber>0587843026</OrdererPhoneNumber>
+    <OrderVerbalDscription>No pickles, extra tomato</OrderVerbalDscription>
+    <address>40 Hanevi'im Street, Jerusalem</address>
+    <Latitude>31.754952</Latitude>
+    <Longitude>35.245576</Longitude>
+    <OrdererFullName>Paul Adams</OrdererFullName>
+    <OrdererPhoneNumber>0555023118</OrdererPhoneNumber>
     <OrderWeight>0.6</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:14:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:09:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1009</Id>
     <OrderType>Fries</OrderType>
-    <address>58 Azza Street, Rehavia, Jerusalem</address>
-    <Latitude>31.771604</Latitude>
-    <Longitude>35.215046</Longitude>
-    <OrdererFullName>Scott Hernandez</OrdererFullName>
-    <OrdererPhoneNumber>0588103390</OrdererPhoneNumber>
+    <address>4 King George Street, Jerusalem</address>
+    <Latitude>31.750563</Latitude>
+    <Longitude>35.222032</Longitude>
+    <OrdererFullName>Debra Cruz</OrdererFullName>
+    <OrdererPhoneNumber>0543050980</OrdererPhoneNumber>
     <OrderWeight>0.3</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:00:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:14:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1010</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Just ketchup and pickles</OrderVerbalDscription>
-    <address>1 Ein Kerem Road, Ein Kerem, Jerusalem</address>
-    <Latitude>31.776934</Latitude>
-    <Longitude>35.222387</Longitude>
-    <OrdererFullName>Ryan Roberts</OrdererFullName>
-    <OrdererPhoneNumber>0527395018</OrdererPhoneNumber>
+    <OrderVerbalDscription>Triple patty, extra cheese</OrderVerbalDscription>
+    <address>4 King George Street, Jerusalem</address>
+    <Latitude>31.773281</Latitude>
+    <Longitude>35.235854</Longitude>
+    <OrdererFullName>Amy Perez</OrdererFullName>
+    <OrdererPhoneNumber>0548126703</OrdererPhoneNumber>
     <OrderWeight>0.35</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:18:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:16:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1011</Id>
     <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Swiss cheese, hold the mushrooms</OrderVerbalDscription>
-    <address>9 Agrippas Street, Jerusalem</address>
-    <Latitude>31.771685</Latitude>
-    <Longitude>35.195662</Longitude>
-    <OrdererFullName>Sandra Jimenez</OrdererFullName>
-    <OrdererPhoneNumber>0587128468</OrdererPhoneNumber>
+    <OrderVerbalDscription>Mushroom and Swiss, well done</OrderVerbalDscription>
+    <address>11 HaPalmach Street, Katamon, Jerusalem</address>
+    <Latitude>31.759744</Latitude>
+    <Longitude>35.233993</Longitude>
+    <OrdererFullName>Gary Ortiz</OrdererFullName>
+    <OrdererPhoneNumber>0538614620</OrdererPhoneNumber>
     <OrderWeight>0.6</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:15:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1012</Id>
     <OrderType>Fries</OrderType>
-    <address>55 King David Street, Jerusalem</address>
-    <Latitude>31.750563</Latitude>
-    <Longitude>35.220128</Longitude>
-    <OrdererFullName>Edward Ruiz</OrdererFullName>
-    <OrdererPhoneNumber>0548126703</OrdererPhoneNumber>
+    <address>41 Azza Street, Rehavia, Jerusalem</address>
+    <Latitude>31.767726</Latitude>
+    <Longitude>35.222387</Longitude>
+    <OrdererFullName>Eric Gonzalez</OrdererFullName>
+    <OrdererPhoneNumber>0551831445</OrdererPhoneNumber>
     <OrderWeight>0.3</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:27:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:09:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1013</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Only lettuce and cheese</OrderVerbalDscription>
-    <address>22 Bar Ilan Street, Jerusalem</address>
-    <Latitude>31.793744</Latitude>
+    <OrderVerbalDscription>Only mustard and relish</OrderVerbalDscription>
+    <address>8 Salah ad-Din Street, Jerusalem</address>
+    <Latitude>31.771685</Latitude>
     <Longitude>35.215046</Longitude>
-    <OrdererFullName>Ashley Lewis</OrdererFullName>
-    <OrdererPhoneNumber>0508209681</OrdererPhoneNumber>
+    <OrdererFullName>Patrick Morales</OrdererFullName>
+    <OrdererPhoneNumber>0587128468</OrdererPhoneNumber>
     <OrderWeight>0.35</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:15:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:21:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1014</Id>
     <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Extra rare, just sear it</OrderVerbalDscription>
-    <address>19 Keren Hayesod Street, Jerusalem</address>
+    <OrderVerbalDscription>Mayo and mustard mix</OrderVerbalDscription>
+    <address>55 King David Street, Jerusalem</address>
     <Latitude>31.753138</Latitude>
-    <Longitude>35.200709</Longitude>
-    <OrdererFullName>Ryan Roberts</OrdererFullName>
-    <OrdererPhoneNumber>0Storage35</OrdererPhoneNumber>
+    <Longitude>35.201899</Longitude>
+    <OrdererFullName>Samuel Castillo</OrdererFullName>
+    <OrdererPhoneNumber>0587128468</OrdererPhoneNumber>
     <OrderWeight>0.6</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:08:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:13:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1015</Id>
     <OrderType>Fries</OrderType>
-    <address>23 King David Street, Jerusalem</address>
-    <Latitude>31.750563</Latitude>
-    <Longitude>35.21338</Longitude>
-    <OrdererFullName>Steven Nelson</OrdererFullName>
-    <OrdererPhoneNumber>0537720914</OrdererPhoneNumber>
+    <address>22 Ben Yehuda Street, Jerusalem</address>
+    <Latitude>31.767726</Latitude>
+    <Longitude>35.200827</Longitude>
+    <OrdererFullName>Sarah Davis</OrdererFullName>
+    <OrdererPhoneNumber>0589996938</OrdererPhoneNumber>
     <OrderWeight>0.3</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:16:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:03:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1016</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Mayo and mustard mix</OrderVerbalDscription>
-    <address>2 Keren Hayesod Street, Jerusalem</address>
-    <Latitude>31.753138</Latitude>
-    <Longitude>35.222032</Longitude>
-    <OrdererFullName>Patrick Morales</OrdererFullName>
-    <OrdererPhoneNumber>0524491038</OrdererPhoneNumber>
+    <OrderVerbalDscription>Only lettuce and cheese</OrderVerbalDscription>
+    <address>7 HaNevi'im Street, Jerusalem</address>
+    <Latitude>31.771604</Latitude>
+    <Longitude>35.245576</Longitude>
+    <OrdererFullName>Sandra Jimenez</OrdererFullName>
+    <OrdererPhoneNumber>0538805647</OrdererPhoneNumber>
     <OrderWeight>0.35</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:01:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:09:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1017</Id>
     <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>All sauces on the side</OrderVerbalDscription>
-    <address>100 Jaffa Road, Jerusalem</address>
-    <Latitude>31.773281</Latitude>
-    <Longitude>35.183442</Longitude>
-    <OrdererFullName>Joshua Martinez</OrdererFullName>
-    <OrdererPhoneNumber>0583198450</OrdererPhoneNumber>
+    <OrderVerbalDscription>Spicy mayo and pepper jack cheese</OrderVerbalDscription>
+    <address>22 Bar Ilan Street, Jerusalem</address>
+    <Latitude>31.798213</Latitude>
+    <Longitude>35.247347</Longitude>
+    <OrdererFullName>Sarah Davis</OrdererFullName>
+    <OrdererPhoneNumber>0501446948</OrdererPhoneNumber>
     <OrderWeight>0.6</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:12:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:22:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1018</Id>
     <OrderType>Fries</OrderType>
-    <address>9 Ussishkin Street, Rehavia, Jerusalem</address>
-    <Latitude>31.798213</Latitude>
-    <Longitude>35.226102</Longitude>
-    <OrdererFullName>Brandon Torres</OrdererFullName>
-    <OrdererPhoneNumber>0544886183</OrdererPhoneNumber>
+    <address>7 HaNevi'im Street, Jerusalem</address>
+    <Latitude>31.772587</Latitude>
+    <Longitude>35.188953</Longitude>
+    <OrdererFullName>Patrick Morales</OrdererFullName>
+    <OrdererPhoneNumber>0527395018</OrdererPhoneNumber>
     <OrderWeight>0.3</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:25:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:06:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1019</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Plain, just meat and cheese</OrderVerbalDscription>
-    <address>5 Mount Zion, Jerusalem</address>
-    <Latitude>31.753497</Latitude>
-    <Longitude>35.200709</Longitude>
-    <OrdererFullName>Kevin Young</OrdererFullName>
-    <OrdererPhoneNumber>0588103390</OrdererPhoneNumber>
+    <OrderVerbalDscription>All sauces on the side</OrderVerbalDscription>
+    <address>11 Bar Ilan Street, Jerusalem</address>
+    <Latitude>31.798213</Latitude>
+    <Longitude>35.194111</Longitude>
+    <OrdererFullName>Melissa Walker</OrdererFullName>
+    <OrdererPhoneNumber>0546112984</OrdererPhoneNumber>
     <OrderWeight>0.35</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:20:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:11:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1020</Id>
     <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Blue cheese and caramelized onions</OrderVerbalDscription>
-    <address>33 Shivtei Israel Street, Jerusalem</address>
-    <Latitude>31.752863</Latitude>
+    <OrderVerbalDscription>Guacamole and Swiss cheese</OrderVerbalDscription>
+    <address>15 Jaffa Road, Jerusalem</address>
+    <Latitude>31.770572</Latitude>
     <Longitude>35.201899</Longitude>
-    <OrdererFullName>Andrew Mitchell</OrdererFullName>
-    <OrdererPhoneNumber>0589996938</OrdererPhoneNumber>
+    <OrdererFullName>Amanda Harris</OrdererFullName>
+    <OrdererPhoneNumber>0524387429</OrdererPhoneNumber>
     <OrderWeight>0.6</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:14:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:35:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1021</Id>
     <OrderType>Fries</OrderType>
-    <address>50 Shmuel HaNavi Street, Jerusalem</address>
-    <Latitude>31.772587</Latitude>
-    <Longitude>35.215046</Longitude>
-    <OrdererFullName>Jason Robinson</OrdererFullName>
-    <OrdererPhoneNumber>0525588916</OrdererPhoneNumber>
+    <address>18 Ramban Street, Rehavia, Jerusalem</address>
+    <Latitude>31.776062</Latitude>
+    <Longitude>35.194051</Longitude>
+    <OrdererFullName>Samuel Castillo</OrdererFullName>
+    <OrdererPhoneNumber>0552107699</OrdererPhoneNumber>
     <OrderWeight>0.3</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:14:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:05:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1022</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Everything on it, no onions</OrderVerbalDscription>
-    <address>58 Azza Street, Rehavia, Jerusalem</address>
-    <Latitude>31.771511</Latitude>
-    <Longitude>35.200827</Longitude>
-    <OrdererFullName>Gary Ortiz</OrdererFullName>
-    <OrdererPhoneNumber>0506338175</OrdererPhoneNumber>
+    <OrderVerbalDscription>No cheese, add a fried egg</OrderVerbalDscription>
+    <address>7 HaNevi'im Street, Jerusalem</address>
+    <Latitude>31.760566</Latitude>
+    <Longitude>35.215046</Longitude>
+    <OrdererFullName>Paul Adams</OrdererFullName>
+    <OrdererPhoneNumber>0587128468</OrdererPhoneNumber>
     <OrderWeight>0.35</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:18:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:19:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1023</Id>
     <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Just ketchup and pickles</OrderVerbalDscription>
-    <address>11 Bar Ilan Street, Jerusalem</address>
-    <Latitude>31.772587</Latitude>
-    <Longitude>35.229699</Longitude>
-    <OrdererFullName>Donna Ramirez</OrdererFullName>
-    <OrdererPhoneNumber>0506338175</OrdererPhoneNumber>
+    <OrderVerbalDscription>All sauces on the side</OrderVerbalDscription>
+    <address>19 Keren Hayesod Street, Jerusalem</address>
+    <Latitude>31.773281</Latitude>
+    <Longitude>35.200827</Longitude>
+    <OrdererFullName>Matthew Clark</OrdererFullName>
+    <OrdererPhoneNumber>0539651120</OrdererPhoneNumber>
     <OrderWeight>0.6</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:09:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:24:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1024</Id>
     <OrderType>Fries</OrderType>
-    <address>61 Derech Hebron, Jerusalem</address>
-    <Latitude>31.766704</Latitude>
-    <Longitude>35.21338</Longitude>
-    <OrdererFullName>Daniel Hall</OrdererFullName>
-    <OrdererPhoneNumber>0555023118</OrdererPhoneNumber>
+    <address>8 Salah ad-Din Street, Jerusalem</address>
+    <Latitude>31.759744</Latitude>
+    <Longitude>35.220128</Longitude>
+    <OrdererFullName>Jose Miller</OrdererFullName>
+    <OrdererPhoneNumber>0546112984</OrdererPhoneNumber>
     <OrderWeight>0.3</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:13:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:03:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1025</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Mushroom and Swiss, well done</OrderVerbalDscription>
-    <address>8 Salah ad-Din Street, Jerusalem</address>
-    <Latitude>31.771685</Latitude>
-    <Longitude>35.207439</Longitude>
-    <OrdererFullName>Mark Scott</OrdererFullName>
-    <OrdererPhoneNumber>0544886183</OrdererPhoneNumber>
+    <OrderVerbalDscription>Extra ketchup, no mustard</OrderVerbalDscription>
+    <address>1 Ein Kerem Road, Ein Kerem, Jerusalem</address>
+    <Latitude>31.793744</Latitude>
+    <Longitude>35.21338</Longitude>
+    <OrdererFullName>Kevin Young</OrdererFullName>
+    <OrdererPhoneNumber>0588103390</OrdererPhoneNumber>
     <OrderWeight>0.35</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:11:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:31:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1026</Id>
     <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Double onion, raw and grilled</OrderVerbalDscription>
-    <address>8 Salah ad-Din Street, Jerusalem</address>
-    <Latitude>31.760566</Latitude>
-    <Longitude>35.245576</Longitude>
-    <OrdererFullName>Brenda Gomez</OrdererFullName>
-    <OrdererPhoneNumber>0538614620</OrdererPhoneNumber>
+    <OrderVerbalDscription>All sauces on the side</OrderVerbalDscription>
+    <address>11 HaPalmach Street, Katamon, Jerusalem</address>
+    <Latitude>31.766704</Latitude>
+    <Longitude>35.247347</Longitude>
+    <OrdererFullName>Mark Scott</OrdererFullName>
+    <OrdererPhoneNumber>0504783359</OrdererPhoneNumber>
     <OrderWeight>0.6</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:01:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:36:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1027</Id>
     <OrderType>Fries</OrderType>
-    <address>50 Shmuel HaNavi Street, Jerusalem</address>
-    <Latitude>31.776934</Latitude>
-    <Longitude>35.21338</Longitude>
-    <OrdererFullName>Sarah Davis</OrdererFullName>
-    <OrdererPhoneNumber>0587843026</OrdererPhoneNumber>
+    <address>12 Nablus Road, Jerusalem</address>
+    <Latitude>31.760566</Latitude>
+    <Longitude>35.235854</Longitude>
+    <OrdererFullName>Gary Ortiz</OrdererFullName>
+    <OrdererPhoneNumber>0535940795</OrdererPhoneNumber>
     <OrderWeight>0.3</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:21:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:10:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1028</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Onion rings inside, extra BBQ</OrderVerbalDscription>
-    <address>21 Salah ad-Din Street, Jerusalem</address>
-    <Latitude>31.754952</Latitude>
-    <Longitude>35.194051</Longitude>
-    <OrdererFullName>Donna Ramirez</OrdererFullName>
-    <OrdererPhoneNumber>0587128468</OrdererPhoneNumber>
+    <OrderVerbalDscription>Double patty, no bun</OrderVerbalDscription>
+    <address>11 HaPalmach Street, Katamon, Jerusalem</address>
+    <Latitude>31.766704</Latitude>
+    <Longitude>35.21338</Longitude>
+    <OrdererFullName>Brian King</OrdererFullName>
+    <OrdererPhoneNumber>0544886183</OrdererPhoneNumber>
     <OrderWeight>0.35</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:24:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:06:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1029</Id>
     <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Just the patty and the bun</OrderVerbalDscription>
-    <address>44 Emek Refaim, German Colony, Jerusalem</address>
-    <Latitude>31.754952</Latitude>
-    <Longitude>35.247347</Longitude>
-    <OrdererFullName>Michelle White</OrdererFullName>
-    <OrdererPhoneNumber>0506020169</OrdererPhoneNumber>
+    <OrderVerbalDscription>Medium rare, American cheese</OrderVerbalDscription>
+    <address>48 Derech Beit Lechem, Baka, Jerusalem</address>
+    <Latitude>31.753138</Latitude>
+    <Longitude>35.201899</Longitude>
+    <OrdererFullName>Debra Cruz</OrdererFullName>
+    <OrdererPhoneNumber>0544590376</OrdererPhoneNumber>
     <OrderWeight>0.6</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:09:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:36:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1030</Id>
     <OrderType>Fries</OrderType>
-    <address>6 Ramban Street, Jerusalem</address>
-    <Latitude>31.767726</Latitude>
-    <Longitude>35.247347</Longitude>
-    <OrdererFullName>Stephanie Allen</OrdererFullName>
-    <OrdererPhoneNumber>0553934447</OrdererPhoneNumber>
+    <address>12 Nablus Road, Jerusalem</address>
+    <Latitude>31.766704</Latitude>
+    <Longitude>35.200709</Longitude>
+    <OrdererFullName>Pamela Reyes</OrdererFullName>
+    <OrdererPhoneNumber>0527395018</OrdererPhoneNumber>
     <OrderWeight>0.3</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:27:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:40:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1031</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Just ketchup and pickles</OrderVerbalDscription>
-    <address>22 Bar Ilan Street, Jerusalem</address>
-    <Latitude>31.771511</Latitude>
-    <Longitude>35.233993</Longitude>
-    <OrdererFullName>Heather Green</OrdererFullName>
-    <OrdererPhoneNumber>0538805647</OrdererPhoneNumber>
+    <OrderVerbalDscription>Ketchup, mustard, and extra onions</OrderVerbalDscription>
+    <address>6 Ramban Street, Jerusalem</address>
+    <Latitude>31.753138</Latitude>
+    <Longitude>35.194111</Longitude>
+    <OrdererFullName>Karen Rodriguez</OrdererFullName>
+    <OrdererPhoneNumber>0543050980</OrdererPhoneNumber>
     <OrderWeight>0.35</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:19:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:10:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1032</Id>
     <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Pineapple and teriyaki sauce</OrderVerbalDscription>
-    <address>10 King David Street, Jerusalem</address>
-    <Latitude>31.772587</Latitude>
-    <Longitude>35.183442</Longitude>
-    <OrdererFullName>Jose Miller</OrdererFullName>
-    <OrdererPhoneNumber>0587843026</OrdererPhoneNumber>
+    <OrderVerbalDscription>Guacamole and Swiss cheese</OrderVerbalDscription>
+    <address>77 Jaffa Road, Jerusalem</address>
+    <Latitude>31.766704</Latitude>
+    <Longitude>35.194111</Longitude>
+    <OrdererFullName>Nancy Perez</OrdererFullName>
+    <OrdererPhoneNumber>0Storage35</OrdererPhoneNumber>
     <OrderWeight>0.6</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:29:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:29:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1033</Id>
     <OrderType>Fries</OrderType>
-    <address>10 King David Street, Jerusalem</address>
-    <Latitude>31.759744</Latitude>
-    <Longitude>35.188953</Longitude>
-    <OrdererFullName>Eric Gonzalez</OrdererFullName>
-    <OrdererPhoneNumber>0556153019</OrdererPhoneNumber>
+    <address>4 King George Street, Jerusalem</address>
+    <Latitude>31.752863</Latitude>
+    <Longitude>35.220128</Longitude>
+    <OrdererFullName>Stephanie Allen</OrdererFullName>
+    <OrdererPhoneNumber>0506097918</OrdererPhoneNumber>
     <OrderWeight>0.3</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:12:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:35:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1034</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>No pickles, extra tomato</OrderVerbalDscription>
-    <address>11 Bar Ilan Street, Jerusalem</address>
-    <Latitude>31.791462</Latitude>
-    <Longitude>35.222032</Longitude>
-    <OrdererFullName>Gary Ortiz</OrdererFullName>
-    <OrdererPhoneNumber>0539651120</OrdererPhoneNumber>
+    <OrderVerbalDscription>Blue cheese and caramelized onions</OrderVerbalDscription>
+    <address>45 Derech Hebron, Jerusalem</address>
+    <Latitude>31.760566</Latitude>
+    <Longitude>35.235854</Longitude>
+    <OrdererFullName>Cynthia Lopez</OrdererFullName>
+    <OrdererPhoneNumber>0538805647</OrdererPhoneNumber>
     <OrderWeight>0.35</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:21:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:05:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1035</Id>
     <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Mayo and mustard mix</OrderVerbalDscription>
-    <address>6 HaPalmach Street, Katamon, Jerusalem</address>
-    <Latitude>31.760566</Latitude>
-    <Longitude>35.207439</Longitude>
-    <OrdererFullName>Nicole Wright</OrdererFullName>
-    <OrdererPhoneNumber>0524491038</OrdererPhoneNumber>
+    <OrderVerbalDscription>Spicy with jalapeños and hot sauce</OrderVerbalDscription>
+    <address>5 Mount Zion, Jerusalem</address>
+    <Latitude>31.752863</Latitude>
+    <Longitude>35.201899</Longitude>
+    <OrdererFullName>Christopher Lee</OrdererFullName>
+    <OrdererPhoneNumber>0543050980</OrdererPhoneNumber>
     <OrderWeight>0.6</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:23:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:18:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1036</Id>
     <OrderType>Fries</OrderType>
-    <address>22 Bar Ilan Street, Jerusalem</address>
+    <address>31 King George Street, Jerusalem</address>
     <Latitude>31.776062</Latitude>
-    <Longitude>35.200827</Longitude>
-    <OrdererFullName>Cynthia Lopez</OrdererFullName>
-    <OrdererPhoneNumber>0525163339</OrdererPhoneNumber>
+    <Longitude>35.207439</Longitude>
+    <OrdererFullName>Stephen Sanchez</OrdererFullName>
+    <OrdererPhoneNumber>0538805647</OrdererPhoneNumber>
     <OrderWeight>0.3</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:16:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:00:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1037</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Double cheese, extra bacon</OrderVerbalDscription>
-    <address>61 Derech Hebron, Jerusalem</address>
-    <Latitude>31.776062</Latitude>
-    <Longitude>35.183442</Longitude>
-    <OrdererFullName>Samuel Castillo</OrdererFullName>
-    <OrdererPhoneNumber>0546752291</OrdererPhoneNumber>
+    <OrderVerbalDscription>Pesto and provolone cheese</OrderVerbalDscription>
+    <address>41 Azza Street, Rehavia, Jerusalem</address>
+    <Latitude>31.760566</Latitude>
+    <Longitude>35.229699</Longitude>
+    <OrdererFullName>Gary Ortiz</OrdererFullName>
+    <OrdererPhoneNumber>0Storage35</OrdererPhoneNumber>
     <OrderWeight>0.35</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:08:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:08:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1038</Id>
     <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Swiss cheese, hold the mushrooms</OrderVerbalDscription>
-    <address>27 Ussishkin Street, Jerusalem</address>
-    <Latitude>31.776934</Latitude>
-    <Longitude>35.247347</Longitude>
-    <OrdererFullName>Angela Turner</OrdererFullName>
-    <OrdererPhoneNumber>0525163339</OrdererPhoneNumber>
+    <OrderVerbalDscription>Plain, just meat and cheese</OrderVerbalDscription>
+    <address>4 King George Street, Jerusalem</address>
+    <Latitude>31.753497</Latitude>
+    <Longitude>35.235854</Longitude>
+    <OrdererFullName>Amanda Harris</OrdererFullName>
+    <OrdererPhoneNumber>0506020169</OrdererPhoneNumber>
     <OrderWeight>0.6</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:08:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:32:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1039</Id>
     <OrderType>Fries</OrderType>
-    <address>34 Ben Yehuda Street, Jerusalem</address>
-    <Latitude>31.776934</Latitude>
-    <Longitude>35.188953</Longitude>
-    <OrdererFullName>Steven Nelson</OrdererFullName>
-    <OrdererPhoneNumber>0537720914</OrdererPhoneNumber>
+    <address>4 King George Street, Jerusalem</address>
+    <Latitude>31.798213</Latitude>
+    <Longitude>35.220128</Longitude>
+    <OrdererFullName>Andrew Mitchell</OrdererFullName>
+    <OrdererPhoneNumber>0508209681</OrdererPhoneNumber>
     <OrderWeight>0.3</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:12:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:20:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1040</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Mushroom and Swiss, well done</OrderVerbalDscription>
-    <address>45 Derech Hebron, Jerusalem</address>
-    <Latitude>31.753138</Latitude>
-    <Longitude>35.194051</Longitude>
-    <OrdererFullName>Ruth Vargas</OrdererFullName>
-    <OrdererPhoneNumber>0545851820</OrdererPhoneNumber>
+    <OrderVerbalDscription>BBQ sauce, bacon, and an onion ring</OrderVerbalDscription>
+    <address>50 Shmuel HaNavi Street, Jerusalem</address>
+    <Latitude>31.771604</Latitude>
+    <Longitude>35.220128</Longitude>
+    <OrdererFullName>Maria Gutierrez</OrdererFullName>
+    <OrdererPhoneNumber>0537720914</OrdererPhoneNumber>
     <OrderWeight>0.35</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:13:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:38:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1041</Id>
     <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Everything on it, no onions</OrderVerbalDscription>
-    <address>9 Ussishkin Street, Rehavia, Jerusalem</address>
-    <Latitude>31.770572</Latitude>
-    <Longitude>35.194111</Longitude>
-    <OrdererFullName>Stephanie Allen</OrdererFullName>
-    <OrdererPhoneNumber>0546752291</OrdererPhoneNumber>
+    <OrderVerbalDscription>Bacon, avocado, and ranch dressing</OrderVerbalDscription>
+    <address>88 Derech Hebron, Talpiot, Jerusalem</address>
+    <Latitude>31.776934</Latitude>
+    <Longitude>35.188953</Longitude>
+    <OrdererFullName>Sandra Jimenez</OrdererFullName>
+    <OrdererPhoneNumber>0587843026</OrdererPhoneNumber>
     <OrderWeight>0.6</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:09:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:24:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1042</Id>
     <OrderType>Fries</OrderType>
-    <address>11 Bar Ilan Street, Jerusalem</address>
+    <address>21 Salah ad-Din Street, Jerusalem</address>
     <Latitude>31.791462</Latitude>
-    <Longitude>35.222387</Longitude>
-    <OrdererFullName>Joshua Martinez</OrdererFullName>
-    <OrdererPhoneNumber>0537720914</OrdererPhoneNumber>
+    <Longitude>35.194111</Longitude>
+    <OrdererFullName>Karen Rodriguez</OrdererFullName>
+    <OrdererPhoneNumber>0539651120</OrdererPhoneNumber>
     <OrderWeight>0.3</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:06:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:10:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1043</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Gluten-free bun, no dairy</OrderVerbalDscription>
-    <address>1 Ein Kerem Road, Ein Kerem, Jerusalem</address>
-    <Latitude>31.776934</Latitude>
-    <Longitude>35.21338</Longitude>
-    <OrdererFullName>Nancy Perez</OrdererFullName>
-    <OrdererPhoneNumber>0543050980</OrdererPhoneNumber>
+    <OrderVerbalDscription>Vegan patty, no cheese, all the veggies</OrderVerbalDscription>
+    <address>7 Agrippas Street, Jerusalem</address>
+    <Latitude>31.760566</Latitude>
+    <Longitude>35.201899</Longitude>
+    <OrdererFullName>Rebecca Alvarez</OrdererFullName>
+    <OrdererPhoneNumber>0587843026</OrdererPhoneNumber>
     <OrderWeight>0.35</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:04:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:20:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1044</Id>
     <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>BBQ sauce, bacon, and an onion ring</OrderVerbalDscription>
-    <address>22 Bar Ilan Street, Jerusalem</address>
-    <Latitude>31.760566</Latitude>
-    <Longitude>35.195662</Longitude>
-    <OrdererFullName>Laura Garcia</OrdererFullName>
-    <OrdererPhoneNumber>0587128468</OrdererPhoneNumber>
+    <OrderVerbalDscription>No bun, lettuce wrap please</OrderVerbalDscription>
+    <address>30 Emek Refaim, German Colony, Jerusalem</address>
+    <Latitude>31.776062</Latitude>
+    <Longitude>35.188953</Longitude>
+    <OrdererFullName>Patrick Morales</OrdererFullName>
+    <OrdererPhoneNumber>0553934447</OrdererPhoneNumber>
     <OrderWeight>0.6</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:04:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:22:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1045</Id>
     <OrderType>Fries</OrderType>
-    <address>10 King David Street, Jerusalem</address>
-    <Latitude>31.754952</Latitude>
-    <Longitude>35.235854</Longitude>
-    <OrdererFullName>Sharon Mendoza</OrdererFullName>
-    <OrdererPhoneNumber>0553934447</OrdererPhoneNumber>
+    <address>8 Salah ad-Din Street, Jerusalem</address>
+    <Latitude>31.753138</Latitude>
+    <Longitude>35.229699</Longitude>
+    <OrdererFullName>Gary Ortiz</OrdererFullName>
+    <OrdererPhoneNumber>0534491085</OrdererPhoneNumber>
     <OrderWeight>0.3</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:21:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:31:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1046</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Only lettuce and cheese</OrderVerbalDscription>
-    <address>33 Azza Street, Jerusalem</address>
-    <Latitude>31.772587</Latitude>
-    <Longitude>35.245576</Longitude>
-    <OrdererFullName>Anthony Thompson</OrdererFullName>
-    <OrdererPhoneNumber>0557680201</OrdererPhoneNumber>
+    <OrderVerbalDscription>Pesto and provolone cheese</OrderVerbalDscription>
+    <address>45 Derech Hebron, Jerusalem</address>
+    <Latitude>31.771511</Latitude>
+    <Longitude>35.207439</Longitude>
+    <OrdererFullName>Sandra Jimenez</OrdererFullName>
+    <OrdererPhoneNumber>0502189367</OrdererPhoneNumber>
     <OrderWeight>0.35</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:07:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:32:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1047</Id>
     <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Medium rare, American cheese</OrderVerbalDscription>
-    <address>1 Ein Kerem Road, Ein Kerem, Jerusalem</address>
-    <Latitude>31.776934</Latitude>
-    <Longitude>35.233993</Longitude>
-    <OrdererFullName>Heather Green</OrdererFullName>
-    <OrdererPhoneNumber>0587128468</OrdererPhoneNumber>
+    <OrderVerbalDscription>Double patty, no bun</OrderVerbalDscription>
+    <address>28 Hanevi'im Street, Musrara, Jerusalem</address>
+    <Latitude>31.798213</Latitude>
+    <Longitude>35.215046</Longitude>
+    <OrdererFullName>Matthew Clark</OrdererFullName>
+    <OrdererPhoneNumber>0524491038</OrdererPhoneNumber>
     <OrderWeight>0.6</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:02:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:36:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1048</Id>
     <OrderType>Fries</OrderType>
-    <address>28 Hanevi'im Street, Musrara, Jerusalem</address>
-    <Latitude>31.771685</Latitude>
-    <Longitude>35.222387</Longitude>
-    <OrdererFullName>Brenda Gomez</OrdererFullName>
-    <OrdererPhoneNumber>0526620422</OrdererPhoneNumber>
+    <address>100 Jaffa Road, Jerusalem</address>
+    <Latitude>31.750563</Latitude>
+    <Longitude>35.195662</Longitude>
+    <OrdererFullName>Christopher Lee</OrdererFullName>
+    <OrdererPhoneNumber>0524555886</OrdererPhoneNumber>
     <OrderWeight>0.3</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:19:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:21:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1049</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Ketchup, mustard, and extra onions</OrderVerbalDscription>
-    <address>23 King David Street, Jerusalem</address>
-    <Latitude>31.760566</Latitude>
-    <Longitude>35.222387</Longitude>
-    <OrdererFullName>Daniel Hall</OrdererFullName>
-    <OrdererPhoneNumber>0529940521</OrdererPhoneNumber>
+    <OrderVerbalDscription>All the veggies, extra hot peppers</OrderVerbalDscription>
+    <address>7 HaNevi'im Street, Jerusalem</address>
+    <Latitude>31.770572</Latitude>
+    <Longitude>35.188953</Longitude>
+    <OrdererFullName>Edward Ruiz</OrdererFullName>
+    <OrdererPhoneNumber>0526620422</OrdererPhoneNumber>
     <OrderWeight>0.35</OrderWeight>
-    <OrderTimeStart>2025-11-18T00:18:00</OrderTimeStart>
+    <OrderTimeStart>2025-11-26T00:03:00</OrderTimeStart>
   </Order>
 </ArrayOfOrder>

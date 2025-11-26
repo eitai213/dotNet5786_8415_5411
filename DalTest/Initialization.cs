@@ -204,9 +204,13 @@ public static class Initialization
         return Math.Sqrt(Math.Pow(latitude1 - latitude2, 2) + Math.Pow(longitude1 - longitude2, 2));
     }
 
-    public static void Do(IDal dal)
+    /// <summary>
+    /// changed Do to take no parameters and get s_dal from Factory
+    /// </summary>
+    /// <exception cref="NullReferenceException"></exception>
+    public static void Do()
     {
-        s_dal = dal ?? throw new NullReferenceException("DAL object can not be null!"); 
+        s_dal = DalApi.Factory.Get ?? throw new NullReferenceException("DAL object can not be null!"); 
 
         Console.WriteLine("Reset Configuration values and List values...");
         s_dal.ResetDB();
