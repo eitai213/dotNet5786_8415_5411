@@ -85,3 +85,6 @@ public enum DeliveryFinalStatus
     CustomerRefused,    // הלקוח סירב לקבל
     Canceled            // המשלוח בוטל
 }
+
+
+public enum TimeUnit { MINUTE, HOUR, DAY }

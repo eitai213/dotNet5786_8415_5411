@@ -13,16 +13,16 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Helpers\**" />
+    <EmbeddedResource Remove="Helpers\**" />
+    <None Remove="Helpers\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\DalFacade\DalFacade.csproj" />
     <ProjectReference Include="..\DalList\DalList.csproj" />
     <ProjectReference Include="..\DalTest\DalTest.csproj" />
     <ProjectReference Include="..\DalXml\DalXml.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="BlApi\" />
-    <Folder Include="BlImplementation\" />
-    <Folder Include="Helpers\" />
   </ItemGroup>
 
 </Project>
