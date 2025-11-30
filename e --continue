@@ -1,0 +1,21 @@
+*   [33m51ff1c2[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;33mtag: [m[1;33mStage3[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Stage3 final commit
+[31m|[m[32m\[m  
+[31m|[m *   [33m1fb4c0f[m merged succesfully
+[31m|[m [33m|[m[34m\[m  
+[31m|[m * [34m|[m [33m6a66a09[m + need to fix Order id + CreateDelivery In inizalize
+[31m|[m * [34m|[m [33m5bbbff0[m Fixed problem with DeliveryImplemntion Now Delivery Does Write to deliverys.xml
+* [34m|[m [34m|[m [33m14987e7[m we Fixed the problem
+[34m|[m [34m|[m[34m/[m  
+[34m|[m[34m/[m[34m|[m   
+* [34m|[m [33m8d008c6[m another mistake....
+[35m|[m[34m\[m[34m|[m 
+[35m|[m * [33m115b770[m update
+[35m|[m * [33m334c0e0[m Checked if Daltest worked properly with the xml files
+* [36m|[m [33m00696df[m תיקון
+[36m|[m[36m/[m  
+* [33m276f9df[m final commit for Stage 3 (finsihd level 3)
+* [33m74aba53[m I almost finshd episde 8 , I have a little problem in the DalXml.CoriuerImplementention.cs file
+* [33m7c7ec68[m continue episode 6 in level 2
+* [33mc941b00[m level 3: episodes 1-5 colel
+* [33m4c077b7[m Fixing ToList Problem, CreateDelivery in  initaliztion now inplemented using ENUMEARBLE, LINQ METHODS
+* [33m60915b1[m[33m ([m[1;33mtag: [m[1;33mStage2[m[33m)[m Stage2 Final commit
