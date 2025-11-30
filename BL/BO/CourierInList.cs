@@ -1,4 +1,6 @@
 ﻿namespace BO;
+using Helpers;
+
 
 /// <summary>
 /// ישות נתונים לוגית "שליח ברשימה"

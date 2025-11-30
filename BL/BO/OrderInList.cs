@@ -1,4 +1,5 @@
 ﻿namespace BO;
+using Helpers;
 
 /// <summary>
 /// ישות נתונים לוגית "הזמנה ברשימה"

@@ -1,6 +1,6 @@
-﻿using DO;
-
+﻿
 namespace BO;
+using Helpers;
 
 /// <summary>
 /// ישות לוגית המייצגת הזמנה שנמצאת כרגע בטיפול שליח.
@@ -89,5 +89,5 @@ public class OrderInProgress
     /// <summary>
     /// דריסה של ToString באמצעות מתודת העזר
     /// </summary>
-   // public override string ToString() => this.ToStringProperty();
+    public override string ToString() => this.ToStringProperty();
 }
