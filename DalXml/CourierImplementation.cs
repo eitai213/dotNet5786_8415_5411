@@ -11,7 +11,7 @@ internal class CourierImplementation : ICourier
 {
     static string FileName => Config.s_couriers_xml;
 
-    static XElement Root() => XMLTools.LoadListFromXMLElement(FileName);
+    static XElement Root() => XMLTools.LoadListFromXMLElement(FileName);//remember why XElment is better then serilized......
 
     static XElement CreateElem(Courier c) => new XElement("Courier",
         new XElement("Id", c.Id),
