@@ -70,5 +70,5 @@ public class Courier
     /// <summary>
     /// דריסה של ToString באמצעות מתודת העזר
     /// </summary>
-    //public override string ToString() => this.ToStringProperty();
+    public override string ToString() => this.ToStringProperty();
 }

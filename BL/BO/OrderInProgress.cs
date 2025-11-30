@@ -19,10 +19,7 @@ public class OrderInProgress
     /// </summary>
     public int OrderId { get; init; }
 
-    /// <summary>
-    /// סוג ההזמנה / כלי הרכב הנדרש
-    /// </summary>
-    public TransportType TransportType { get; init; }
+    public BurgerOrderType BurgerOrderType { get; init; }
 
     /// <summary>
     /// תיאור מילולי של ההזמנה (יכול להיות null)
