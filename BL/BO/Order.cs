@@ -1,5 +1,6 @@
-﻿namespace BO;
-using Helpers;
+﻿
+namespace BO;
+using BO.Helpers;
 
 public class Order
 {
@@ -88,24 +89,5 @@ public class Order
     /// <summary>
     /// דריסה של ToString להצגת כל שדות ההזמנה
     /// </summary>
-    public override string ToString()
-    {
-        return $"Order Id: {Id}, " +
-               $"BurgerOrderType: {BurgerOrderType}, " +
-               $"Description: {Description}, " +
-               $"DeliveryAddress: {DeliveryAddress}, " +
-               $"Latitude: {Latitude}, " +
-               $"Longitude: {Longitude}, " +
-               $"AirDistance: {AirDistance}, " +
-               $"CustomerName: {CustomerName}, " +
-               $"CustomerPhone: {CustomerPhone}, " +
-               $"WeightOfDelivery: {WeightOfDelivery}, " +
-               $"OrderCreationTime: {OrderCreationTime}, " +
-               $"ExpectedSupplyTime: {ExpectedSupplyTime}, " +
-               $"MaxSupplyTime: {MaxSupplyTime}, " +
-               $"CurrentStatus: {CurrentStatus}, " +
-               $"ScheduleStatus: {ScheduleStatus}, " +
-               $"TimeRemaining: {TimeRemaining}, " +
-               $"Deliveries: {(Deliveries == null ? "null" : string.Join(", ", Deliveries))}";
-    }
+    public override string ToString() => this.ToStringProperty();
 }

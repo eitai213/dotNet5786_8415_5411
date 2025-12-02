@@ -1,7 +1,7 @@
 ﻿
-namespace BO;
-using Helpers;
 
+namespace BO;
+using BO.Helpers;
 /// <summary>
 /// ישות לוגית המייצגת הזמנה שנמצאת כרגע בטיפול שליח.
 /// מכילה פרטים רלוונטיים למעקב וצפייה בלבד.

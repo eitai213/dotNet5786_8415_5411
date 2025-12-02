@@ -1,6 +1,6 @@
 ﻿
 namespace BO;
-using Helpers;
+using BO.Helpers;
 
 public class Courier
 {
