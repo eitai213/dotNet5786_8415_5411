@@ -1,6 +1,6 @@
 ﻿
 namespace BO;
-using BO.Helpers;
+using Helpers;
 /// <summary>
 /// ישות נתונים לוגית "הזמנה ברשימה"
 /// מכילה פרטים עבור ישות נתונים לוגית "הזמנה ברשימה"

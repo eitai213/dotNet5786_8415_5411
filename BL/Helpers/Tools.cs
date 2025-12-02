@@ -1,4 +1,4 @@
-﻿namespace BO.Helpers;
+﻿namespace Helpers;
 using System.Reflection;
 using System.Collections;
 

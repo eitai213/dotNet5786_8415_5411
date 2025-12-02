@@ -1,6 +1,5 @@
-﻿
-namespace BO;
-using BO.Helpers;
+﻿namespace BO;
+using Helpers;
 /// <summary>
 /// ישות נתונים לוגית "משלוח סגור ברשימה"
 /// (מיועדת להצגת היסטוריית משלוחים של שליח ספציפי)

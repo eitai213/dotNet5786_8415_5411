@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BO.Helpers
+namespace Helpers
 {
     internal static class CourierManager
     {

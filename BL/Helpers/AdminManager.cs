@@ -2,7 +2,7 @@
 using BO;
 using DalApi;
 
-namespace BlImplementation.Helpers;
+namespace Helpers;
 
 /// <summary>
 /// מחלקת עזר פנימית לשכבת ה-BL.

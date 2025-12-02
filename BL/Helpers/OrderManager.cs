@@ -5,9 +5,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BO.Helpers
+namespace Helpers
 {
-    internal static class DeliveryManager
+    internal static class OrderManager
     {
         private static IDal s_dal = Factory.Get; //stage 4
     }

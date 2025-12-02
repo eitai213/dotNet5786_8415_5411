@@ -1,5 +1,5 @@
 ﻿using BlApi;
-using BlImplementation.Helpers;
+using Helpers;
 using BO;
 
 namespace BlImplementation;
