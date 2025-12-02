@@ -47,7 +47,7 @@ public class Order
     public string CustomerPhone { get; set; }
 
 
-    public int WeightOfDelivery { get; set; }
+    public double WeightOfDelivery { get; set; }
 
     /// <summary>
     /// זמן פתיחת ההזמנה

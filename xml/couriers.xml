@@ -1,219 +1,25 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ArrayOfCourier>
   <Courier>
-    <Id>251136807</Id>
-    <Name>Jessica Hernandez</Name>
-    <PhoneNumber>0547803833</PhoneNumber>
-    <Email>jessica.garcia@example.com</Email>
-    <Password>123</Password>
+    <Id>1001</Id>
+    <Name>שליח 1</Name>
+    <PhoneNumber>0501234567</PhoneNumber>
+    <Email>courier1@mail.com</Email>
+    <Password>1234</Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>9</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2023-08-23T00:00:00</StartTimeOfWork>
-    <OrderType>Foot</OrderType>
-  </Courier>
-  <Courier>
-    <Id>295292927</Id>
-    <Name>Thomas Smith</Name>
-    <PhoneNumber>0548489068</PhoneNumber>
-    <Email>mary.martinez@example.com</Email>
-    <Password>123</Password>
-    <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>2</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2024-10-24T00:00:00</StartTimeOfWork>
-    <OrderType>Bicycle</OrderType>
-  </Courier>
-  <Courier>
-    <Id>281974566</Id>
-    <Name>Susan Brown</Name>
-    <PhoneNumber>0548337898</PhoneNumber>
-    <Email>sarah.johnson@example.com</Email>
-    <Password>123</Password>
-    <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>4</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-05-17T00:00:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>15</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-06-02T23:22:31.0824583+03:00</StartTimeOfWork>
     <OrderType>Motorcycle</OrderType>
   </Courier>
   <Courier>
-    <Id>329677012</Id>
-    <Name>Robert Wilson</Name>
-    <PhoneNumber>0549571696</PhoneNumber>
-    <Email>thomas.taylor@example.com</Email>
-    <Password>123</Password>
+    <Id>1002</Id>
+    <Name>שליח 2</Name>
+    <PhoneNumber>0507654321</PhoneNumber>
+    <Email>courier2@mail.com</Email>
+    <Password>abcd</Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>9</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-06-25T00:00:00</StartTimeOfWork>
-    <OrderType>Car</OrderType>
-  </Courier>
-  <Courier>
-    <Id>273372670</Id>
-    <Name>David Jackson</Name>
-    <PhoneNumber>0546934272</PhoneNumber>
-    <Email>james.jones@example.com</Email>
-    <Password>123</Password>
-    <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>1</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2024-02-02T00:00:00</StartTimeOfWork>
-    <OrderType>Foot</OrderType>
-  </Courier>
-  <Courier>
-    <Id>205855123</Id>
-    <Name>Joseph Anderson</Name>
-    <PhoneNumber>0549571696</PhoneNumber>
-    <Email>michael.smith@example.com</Email>
-    <Password>123</Password>
-    <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>6</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2023-08-14T00:00:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>10</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-09-02T23:22:31.087785+03:00</StartTimeOfWork>
     <OrderType>Bicycle</OrderType>
-  </Courier>
-  <Courier>
-    <Id>209896621</Id>
-    <Name>Sarah Rodriguez</Name>
-    <PhoneNumber>0549571696</PhoneNumber>
-    <Email>michael.smith@example.com</Email>
-    <Password>123</Password>
-    <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>6</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2024-03-07T00:00:00</StartTimeOfWork>
-    <OrderType>Motorcycle</OrderType>
-  </Courier>
-  <Courier>
-    <Id>374821316</Id>
-    <Name>Michael Wilson</Name>
-    <PhoneNumber>0548337898</PhoneNumber>
-    <Email>sarah.johnson@example.com</Email>
-    <Password>123</Password>
-    <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>6</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2023-02-04T00:00:00</StartTimeOfWork>
-    <OrderType>Car</OrderType>
-  </Courier>
-  <Courier>
-    <Id>268404027</Id>
-    <Name>Lisa Hernandez</Name>
-    <PhoneNumber>0546934272</PhoneNumber>
-    <Email>john.miller@example.com</Email>
-    <Password>123</Password>
-    <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>3</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2023-03-24T00:00:00</StartTimeOfWork>
-    <OrderType>Foot</OrderType>
-  </Courier>
-  <Courier>
-    <Id>219905282</Id>
-    <Name>Lisa Rodriguez</Name>
-    <PhoneNumber>0544209750</PhoneNumber>
-    <Email>michael.smith@example.com</Email>
-    <Password>123</Password>
-    <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>3</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2024-12-30T00:00:00</StartTimeOfWork>
-    <OrderType>Bicycle</OrderType>
-  </Courier>
-  <Courier>
-    <Id>393931926</Id>
-    <Name>Joseph Anderson</Name>
-    <PhoneNumber>0545256581</PhoneNumber>
-    <Email>john.miller@example.com</Email>
-    <Password>123</Password>
-    <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>9</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2024-06-08T00:00:00</StartTimeOfWork>
-    <OrderType>Motorcycle</OrderType>
-  </Courier>
-  <Courier>
-    <Id>212559048</Id>
-    <Name>Mary Taylor</Name>
-    <PhoneNumber>0544209750</PhoneNumber>
-    <Email>patricia.wilson@example.com</Email>
-    <Password>123</Password>
-    <IsActive>false</IsActive>
-    <StartTimeOfWork>2024-11-29T00:00:00</StartTimeOfWork>
-    <OrderType>Car</OrderType>
-  </Courier>
-  <Courier>
-    <Id>387219271</Id>
-    <Name>Joseph Martinez</Name>
-    <PhoneNumber>0547630947</PhoneNumber>
-    <Email>michael.smith@example.com</Email>
-    <Password>123</Password>
-    <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>1</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-10-06T00:00:00</StartTimeOfWork>
-    <OrderType>Foot</OrderType>
-  </Courier>
-  <Courier>
-    <Id>362944644</Id>
-    <Name>Susan Johnson</Name>
-    <PhoneNumber>0543986120</PhoneNumber>
-    <Email>mary.martinez@example.com</Email>
-    <Password>123</Password>
-    <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>4</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2023-12-11T00:00:00</StartTimeOfWork>
-    <OrderType>Bicycle</OrderType>
-  </Courier>
-  <Courier>
-    <Id>312352346</Id>
-    <Name>Michael Jackson</Name>
-    <PhoneNumber>0549571696</PhoneNumber>
-    <Email>joseph.anderson@example.com</Email>
-    <Password>123</Password>
-    <IsActive>false</IsActive>
-    <StartTimeOfWork>2024-12-10T00:00:00</StartTimeOfWork>
-    <OrderType>Motorcycle</OrderType>
-  </Courier>
-  <Courier>
-    <Id>351578122</Id>
-    <Name>Joseph Lopez</Name>
-    <PhoneNumber>0546374579</PhoneNumber>
-    <Email>susan.martin@example.com</Email>
-    <Password>123</Password>
-    <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>5</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2024-10-30T00:00:00</StartTimeOfWork>
-    <OrderType>Car</OrderType>
-  </Courier>
-  <Courier>
-    <Id>284696557</Id>
-    <Name>Susan Martin</Name>
-    <PhoneNumber>0546934272</PhoneNumber>
-    <Email>michael.smith@example.com</Email>
-    <Password>123</Password>
-    <IsActive>false</IsActive>
-    <StartTimeOfWork>2025-01-02T00:00:00</StartTimeOfWork>
-    <OrderType>Foot</OrderType>
-  </Courier>
-  <Courier>
-    <Id>324486964</Id>
-    <Name>Jennifer Martin</Name>
-    <PhoneNumber>0545256581</PhoneNumber>
-    <Email>emily.brown@example.com</Email>
-    <Password>123</Password>
-    <IsActive>false</IsActive>
-    <StartTimeOfWork>2023-04-06T00:00:00</StartTimeOfWork>
-    <OrderType>Bicycle</OrderType>
-  </Courier>
-  <Courier>
-    <Id>258425713</Id>
-    <Name>James Jones</Name>
-    <PhoneNumber>0549571696</PhoneNumber>
-    <Email>sarah.johnson@example.com</Email>
-    <Password>123</Password>
-    <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>3</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2023-07-20T00:00:00</StartTimeOfWork>
-    <OrderType>Motorcycle</OrderType>
-  </Courier>
-  <Courier>
-    <Id>396049243</Id>
-    <Name>James Williams</Name>
-    <PhoneNumber>0544466770</PhoneNumber>
-    <Email>sarah.johnson@example.com</Email>
-    <Password>123</Password>
-    <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>7</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2024-01-02T00:00:00</StartTimeOfWork>
-    <OrderType>Car</OrderType>
   </Courier>
 </ArrayOfCourier>
