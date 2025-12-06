@@ -33,6 +33,17 @@ internal static class CourierManager
                  }
              });
     }
+
+    /// <summary>
+    /// Authenticates a user based on their ID and optional password, and determines their role.
+    /// </summary>
+    /// <param name="id">The unique identifier of the user to authenticate.</param>
+    /// <param name="password">The password associated with the user. This parameter is optional and may be null.</param>
+    /// <returns>A string representing the role of the authenticated user. Returns <see langword="Manager"/> if the user is the
+    /// system manager, or <see langword="Courier"/> if the user is a courier.</returns>
+    /// <exception cref="BlDoesNotExistException">Thrown if no courier exists with the specified <paramref name="id"/>.</exception>
+    /// <exception cref="BlInvalidActionException">Thrown if the provided <paramref name="password"/> is incorrect for the specified courier, or if there is an
+    /// issue accessing courier data.</exception>
     internal static string Login(int id, string? password = null)
     {
         try
