@@ -1,6 +1,8 @@
-﻿using BlApi;
+﻿using BL;
+using BlApi;
 using BO;
 using DalApi;
+using Helpers;
 
 namespace BlImplementation;
 
@@ -13,24 +15,7 @@ internal class CourierImplementation : BlApi.ICourier
 
     public string Login(int id, string? password = null)
     {
-        try
-        {
-            if (id == s_dal.Config.bossId && password == s_dal.Config.bossPassword)
-                return "Manager";
-
-            var courier = s_dal.Courier.Read(id);
-            if (courier == null)
-                throw new BlDoesNotExistException("Courier not found");
-
-            if (!string.IsNullOrEmpty(password) && courier.Password != password)
-                throw new BlInvalidActionException("Wrong password");
-
-            return "Courier";
-        }
-        catch (DO.DalXMLFileLoadCreateException ex)
-        {
-            throw new BlInvalidActionException("Failed to access courier data", ex);
-        }
+        return CourierManager.Login(id, password);
     }
 
     public IEnumerable<CourierInList> GetCouriers(int requesterId, bool? isActiveFilter = null, CourierSortField? sortBy = null)
@@ -48,8 +33,8 @@ internal class CourierImplementation : BlApi.ICourier
                     IsActive = c.IsActive,
                     TransportType = (TransportType)c.OrderType,
                     StartTime = c.StartTimeOfWork,
-                    TotalLateOrders = 0,
-                    TotalOnTimeOrders = 0
+                    TotalLateOrders = CourierManager.TotalLateOrders(c.Id),
+                    TotalOnTimeOrders = CourierManager.TotalOnTimeOrders(c.Id)
                 });
 
             if (isActiveFilter.HasValue)
@@ -67,6 +52,8 @@ internal class CourierImplementation : BlApi.ICourier
     {
         try
         {
+            if (requesterId != s_dal.Config.bossId)
+                throw new BlInvalidActionException("Only the manager can view courier");
             var c = s_dal.Courier.Read(courierId)
                 ?? throw new BlDoesNotExistException("Courier not found");
 
@@ -95,8 +82,11 @@ internal class CourierImplementation : BlApi.ICourier
 
     public void UpdateCourier(int requesterId, Courier courier)
     {
+
         try
         {
+            if (requesterId != s_dal.Config.bossId)
+                throw new BlInvalidActionException("Only the manager can update courier");
             s_dal.Courier.Update(new DO.Courier(
                 courier.Id, courier.Name, courier.PhoneNumber, courier.Email,
                 courier.Password, courier.IsActive, courier.MaxDistance,
@@ -113,6 +103,7 @@ internal class CourierImplementation : BlApi.ICourier
     {
         try
         {
+
             if (requesterId != s_dal.Config.bossId)
                 throw new BlInvalidActionException("Only the manager can add a courier");
 

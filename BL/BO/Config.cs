@@ -1,4 +1,6 @@
-﻿namespace BO;
+﻿using Helpers;
+
+namespace BO;
 
 /// <summary>
 /// מחלקה המכילה נתוני תצורה (Configuration) של המערכת
@@ -37,4 +39,8 @@ public class Config
     /// טווח זמן שבו שליח נחשב כלא פעיל
     /// </summary>
     public TimeSpan UnActiveTimeRange { get; set; }
+
+    public override string ToString() => this.ToStringProperty();
+
+   
 }

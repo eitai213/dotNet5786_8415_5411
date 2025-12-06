@@ -1,4 +1,4 @@
-﻿using Dal;
+﻿using BL;
 using BO;
 using DalApi;
 
@@ -79,6 +79,7 @@ internal static class AdminManager
 
     internal static DateTime GetClock() => s_dal.Config.Clock;
 
+
     internal static void ForwardClock(TimeUnit unit)
     {
         try
@@ -91,14 +92,18 @@ internal static class AdminManager
                 TimeUnit.DAY => newTime.AddDays(1),
                 _ => newTime
             };
+            CourierManager.PeriodicCouriersUpdates(s_dal.Config.Clock, newTime);
             s_dal.Config.Clock = newTime;
         }
+        /// <summary>
+        /// need to fix so it changes all propperties that depend on time
+        /// </summary>
+
         catch (Exception ex)
         {
             throw new BlInvalidActionException("Failed to update system clock", ex);
         }
     }
-
     internal static BO.Config GetConfig()
     {
         try
@@ -126,27 +131,89 @@ internal static class AdminManager
         }
     }
 
-    internal static void SetConfig(BO.Config c)
+    internal static void SetConfig(BO.Config configuration) //stage 4
     {
-        try
-        {
-            s_dal.Config.bossId = c.BossId;
-            s_dal.Config.bossPassword = c.BossPassword;
-            s_dal.Config.companyAdress = c.CompanyAddress;
-            s_dal.Config.Latitude = c.Latitude;
-            s_dal.Config.Longtitude = c.Longitude;
-            s_dal.Config.MaxAirDistance = c.MaxAirDistance;
-            s_dal.Config.AvrageCarSpeed = c.AverageCarSpeed;
-            s_dal.Config.AvrageMCSpeed = c.AverageMCSpeed;
-            s_dal.Config.AvrageBCSpeed = c.AverageBCSpeed;
-            s_dal.Config.AvrageWalkSpeed = c.AverageWalkSpeed;
-            s_dal.Config.MaxTimeSupllyRange = c.MaxTimeSupplyRange;
-            s_dal.Config.RiskRange = c.RiskRange;
-            s_dal.Config.UnActiveTimeRange = c.UnActiveTimeRange;
+        // כרגע בשינוי הגדרות התצורה, נעדכן רק את הערכים שהשתנו בפועל. לא משתמשים כרגע ב CONFIGCGANGED 
+        bool configChanged = false; // stage 5
+
+            if (s_dal.Config.bossId != configuration.BossId)
+            {
+                s_dal.Config.bossId = configuration.BossId;
+                configChanged = true;
+            }
+
+            if (s_dal.Config.bossPassword != configuration.BossPassword)
+            {
+                s_dal.Config.bossPassword = configuration.BossPassword;
+                configChanged = true;
+            }
+
+            if (s_dal.Config.companyAdress != configuration.CompanyAddress)
+            {
+                s_dal.Config.companyAdress = configuration.CompanyAddress;
+                configChanged = true;
+            }
+
+            if (s_dal.Config.Latitude != configuration.Latitude)
+            {
+                s_dal.Config.Latitude = configuration.Latitude;
+                configChanged = true;
+            }
+
+            if (s_dal.Config.Longtitude != configuration.Longitude)
+            {
+                s_dal.Config.Longtitude = configuration.Longitude;
+                configChanged = true;
+            }
+
+            if (s_dal.Config.MaxAirDistance != configuration.MaxAirDistance)
+            {
+                s_dal.Config.MaxAirDistance = configuration.MaxAirDistance;
+                configChanged = true;
+            }
+
+            if (s_dal.Config.AvrageCarSpeed != configuration.AverageCarSpeed)
+            {
+                s_dal.Config.AvrageCarSpeed = configuration.AverageCarSpeed;
+                configChanged = true;
+            }
+
+            if (s_dal.Config.AvrageMCSpeed != configuration.AverageMCSpeed)
+            {
+                s_dal.Config.AvrageMCSpeed = configuration.AverageMCSpeed;
+                configChanged = true;
+            }
+
+            if (s_dal.Config.AvrageBCSpeed != configuration.AverageBCSpeed)
+            {
+                s_dal.Config.AvrageBCSpeed = configuration.AverageBCSpeed;
+                configChanged = true;
+            }
+
+            if (s_dal.Config.AvrageWalkSpeed != configuration.AverageWalkSpeed)
+            {
+                s_dal.Config.AvrageWalkSpeed = configuration.AverageWalkSpeed;
+                configChanged = true;
+            }
+
+            if (s_dal.Config.MaxTimeSupllyRange != configuration.MaxTimeSupplyRange)
+            {
+                s_dal.Config.MaxTimeSupllyRange = configuration.MaxTimeSupplyRange;
+                configChanged = true;
+            }
+
+            if (s_dal.Config.RiskRange != configuration.RiskRange)
+            {
+                s_dal.Config.RiskRange = configuration.RiskRange;
+                configChanged = true;
+            }
+
+            if (s_dal.Config.UnActiveTimeRange != configuration.UnActiveTimeRange)
+            {
+                s_dal.Config.UnActiveTimeRange = configuration.UnActiveTimeRange;
+                configChanged = true;
+            } 
         }
-        catch (Exception ex)
-        {
-            throw new BlInvalidActionException("Failed to update config", ex);
-        }
-    }
+  
+    
 }

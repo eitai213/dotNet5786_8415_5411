@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Specialized;
 using BlApi;
 using BO;
 
@@ -92,6 +93,7 @@ namespace BlTest
                 Console.WriteLine("3. Show config");
                 Console.WriteLine("4. Forward clock");
                 Console.WriteLine("5. Show clock");
+                Console.WriteLine("6. Change Config");
                 Console.WriteLine("0. Back");
                 Console.Write("Choose option: ");
 
@@ -113,7 +115,6 @@ namespace BlTest
                             break;
 
                         case "3":
-                            // לפי ההנחיות – אין לזמן ToString במפורש
                             Config conf = s_bl.Admin.GetConfig();
                             Console.WriteLine(conf);
                             break;
@@ -125,6 +126,12 @@ namespace BlTest
                         case "5":
                             DateTime now = s_bl.Admin.GetClock();
                             Console.WriteLine($"Current system clock: {now}");
+                            break;
+
+                        case "6":
+                            Config config = EditConfigInteractive();
+                            s_bl.Admin.SetConfig(config);
+                            Console.WriteLine("Configuration updated.");
                             break;
 
                         case "0":
@@ -146,7 +153,107 @@ namespace BlTest
                 }
             }
         }
+        ///////////// CHAMGE CONFIG METHOD///////
+        private static BO.Config EditConfigInteractive()
+        {
+            // Load current config so pressing Enter keeps existing values
+            BO.Config conf = s_bl.Admin.GetConfig();
 
+            Console.WriteLine("Edit configuration (press Enter to keep current value):");
+
+            string? input;
+
+            Console.Write($"BossId ({conf.BossId}): ");
+            input = Console.ReadLine();
+            if (!string.IsNullOrWhiteSpace(input) && int.TryParse(input, out int bossId))
+                conf.BossId = bossId;
+
+            Console.Write($"BossPassword ({(string.IsNullOrEmpty(conf.BossPassword) ? "<empty>" : "<hidden>")}): ");
+            input = Console.ReadLine();
+            if (!string.IsNullOrEmpty(input))
+                conf.BossPassword = input;
+
+            Console.Write($"CompanyAddress ({conf.CompanyAddress ?? "null"}): ");
+            input = Console.ReadLine();
+            if (!string.IsNullOrEmpty(input))
+                conf.CompanyAddress = input;
+            else if (input != null && input.Trim().ToLower() == "null")
+                conf.CompanyAddress = null;
+
+            Console.Write($"Latitude ({(conf.Latitude.HasValue ? conf.Latitude.ToString() : "null")}): ");
+            input = Console.ReadLine();
+            if (!string.IsNullOrWhiteSpace(input))
+            {
+                if (input.Trim().ToLower() == "null")
+                    conf.Latitude = null;
+                else if (double.TryParse(input, out double lat))
+                    conf.Latitude = lat;
+            }
+
+            Console.Write($"Longitude ({(conf.Longitude.HasValue ? conf.Longitude.ToString() : "null")}): ");
+            input = Console.ReadLine();
+            if (!string.IsNullOrWhiteSpace(input))
+            {
+                if (input.Trim().ToLower() == "null")
+                    conf.Longitude = null;
+                else if (double.TryParse(input, out double lon))
+                    conf.Longitude = lon;
+            }
+
+            Console.Write($"MaxAirDistance ({(conf.MaxAirDistance.HasValue ? conf.MaxAirDistance.ToString() : "null")}): ");
+            input = Console.ReadLine();
+            if (!string.IsNullOrWhiteSpace(input))
+            {
+                if (input.Trim().ToLower() == "null")
+                    conf.MaxAirDistance = null;
+                else if (double.TryParse(input, out double mad))
+                    conf.MaxAirDistance = mad;
+            }
+
+            Console.Write($"AverageCarSpeed ({conf.AverageCarSpeed}): ");
+            input = Console.ReadLine();
+            if (!string.IsNullOrWhiteSpace(input) && double.TryParse(input, out double acs))
+                conf.AverageCarSpeed = acs;
+
+            Console.Write($"AverageMCSpeed ({conf.AverageMCSpeed}): ");
+            input = Console.ReadLine();
+            if (!string.IsNullOrWhiteSpace(input) && double.TryParse(input, out double amcs))
+                conf.AverageMCSpeed = amcs;
+
+            Console.Write($"AverageBCSpeed ({conf.AverageBCSpeed}): ");
+            input = Console.ReadLine();
+            if (!string.IsNullOrWhiteSpace(input) && double.TryParse(input, out double abcs))
+                conf.AverageBCSpeed = abcs;
+
+            Console.Write($"AverageWalkSpeed ({conf.AverageWalkSpeed}): ");
+            input = Console.ReadLine();
+            if (!string.IsNullOrWhiteSpace(input) && double.TryParse(input, out double aws))
+                conf.AverageWalkSpeed = aws;
+
+            // TimeSpan fields: ask for minutes (Enter keeps current)
+            Console.Write($"MaxTimeSupplyRange in minutes ({conf.MaxTimeSupplyRange.TotalMinutes}): ");
+            input = Console.ReadLine();
+            if (!string.IsNullOrWhiteSpace(input) && double.TryParse(input, out double mtmin))
+                conf.MaxTimeSupplyRange = TimeSpan.FromMinutes(mtmin);
+
+            Console.Write($"RiskRange in minutes ({conf.RiskRange.TotalMinutes}): ");
+            input = Console.ReadLine();
+            if (!string.IsNullOrWhiteSpace(input) && double.TryParse(input, out double rmin))
+                conf.RiskRange = TimeSpan.FromMinutes(rmin);
+
+            Console.Write($"UnActiveTimeRange in minutes ({conf.UnActiveTimeRange.TotalMinutes}): ");
+            input = Console.ReadLine();
+            if (!string.IsNullOrWhiteSpace(input) && double.TryParse(input, out double umin))
+                conf.UnActiveTimeRange = TimeSpan.FromMinutes(umin);
+
+            // Persist changes into DAL (only updated values are assigned inside SetConfig)
+            return conf;
+        }  
+    
+
+        /// <summary>
+        /// //////CONIFGURE FORWARD CLOCK MENU
+        /// </summary>
         private static void ForwardClockMenu()
         {
             Console.WriteLine("Forward clock by:");
@@ -174,6 +281,7 @@ namespace BlTest
         {
             bool back = false;
             int managerId = s_bl.Admin.GetConfig().BossId;
+            bool LoggedInAsManager = false;
 
             while (!back)
             {
@@ -192,58 +300,80 @@ namespace BlTest
 
                 string? choice = Console.ReadLine();
                 Console.WriteLine();
-
                 try
                 {
                     switch (choice)
                     {
                         case "1":
-                            CourierLogin();
+                            CourierLogin(ref LoggedInAsManager);
                             break;
 
                         case "2":
-                            var couriers = s_bl.Courier.GetCouriers(managerId);
-                            foreach (var c in couriers)
-                                Console.WriteLine(c); // ללא ToString מפורש
+                            if (LoggedInAsManager == true)
+                            {
+                                var couriers = s_bl.Courier.GetCouriers(managerId);
+                                foreach (var c in couriers)
+                                    Console.WriteLine(c);
+                            }
+                            else
+                            {
+                                Console.WriteLine("Login as manager to list all couriers.");
+                            }
                             break;
 
+
                         case "3":
-                            Console.Write("Enter courier ID: ");
-                            if (!int.TryParse(Console.ReadLine(), out int cid))
+                            if (LoggedInAsManager == true)
                             {
-                                Console.WriteLine("Invalid ID.");
-                                break;
+                                Console.Write("Enter courier ID: ");
+                                if (!int.TryParse(Console.ReadLine(), out int cid))
+                                {
+                                    Console.WriteLine("Invalid ID.");
+                                    break;
+                                }
+                                var courier = s_bl.Courier.GetCourier(managerId, cid);
+                                Console.WriteLine(courier);
                             }
-                            var courier = s_bl.Courier.GetCourier(managerId, cid);
-                            Console.WriteLine(courier);
+                            else Console.WriteLine("Login as manager to get courier by ID.");
                             break;
 
                         case "4":
-                            AddDemoCourier(managerId);
+                            if (LoggedInAsManager == true)
+                                AddDemoCourier(managerId);
+                            else Console.WriteLine("Login as manager to add demo courier.");
                             break;
 
                         case "5":
-                            Console.Write("Enter courier ID to toggle active: ");
-                            if (!int.TryParse(Console.ReadLine(), out int upId))
+                           if (LoggedInAsManager == true)
                             {
-                                Console.WriteLine("Invalid ID.");
-                                break;
+                                Console.Write("Enter courier ID to toggle active: ");
+                                if (!int.TryParse(Console.ReadLine(), out int upId))
+                                {
+                                    Console.WriteLine("Invalid ID.");
+                                    break;
+                                }
+                                var c2 = s_bl.Courier.GetCourier(managerId, upId);
+                                c2.IsActive = !c2.IsActive;
+                                s_bl.Courier.UpdateCourier(managerId, c2);
+                                Console.WriteLine("Courier updated (active flag toggled).");
                             }
-                            var c2 = s_bl.Courier.GetCourier(managerId, upId);
-                            c2.IsActive = !c2.IsActive;
-                            s_bl.Courier.UpdateCourier(managerId, c2);
-                            Console.WriteLine("Courier updated (active flag toggled).");
+                           else Console.WriteLine("Login as manager to toggle courier active status.");
+
                             break;
 
                         case "6":
-                            Console.Write("Enter courier ID to delete: ");
-                            if (!int.TryParse(Console.ReadLine(), out int delId))
+                            if (LoggedInAsManager == true)
                             {
-                                Console.WriteLine("Invalid ID.");
-                                break;
+                                Console.Write("Enter courier ID to delete: ");
+                                if (!int.TryParse(Console.ReadLine(), out int delId))
+                                {
+                                    Console.WriteLine("Invalid ID.");
+                                    break;
+                                }
+                                s_bl.Courier.DeleteCourier(managerId, delId);
+                                Console.WriteLine("Courier deleted.");
                             }
-                            s_bl.Courier.DeleteCourier(managerId, delId);
-                            Console.WriteLine("Courier deleted.");
+                            else Console.WriteLine("Login as manager to delete courier.");
                             break;
 
                         case "0":
@@ -266,7 +396,7 @@ namespace BlTest
             }
         }
 
-        private static void CourierLogin()
+        private static void CourierLogin(ref bool LoggedInAsManager)
         {
             Console.Write("Enter ID: ");
             if (!int.TryParse(Console.ReadLine(), out int id))
@@ -280,6 +410,10 @@ namespace BlTest
 
             string role = s_bl.Courier.Login(id, string.IsNullOrWhiteSpace(password) ? null : password);
             Console.WriteLine($"Login successful. Role: {role}");
+            if(role == "Manager")
+            {
+                LoggedInAsManager = true;
+            }
         }
 
         private static void AddDemoCourier(int managerId)
@@ -314,6 +448,7 @@ namespace BlTest
         {
             bool back = false;
             int managerId = s_bl.Admin.GetConfig().BossId;
+            bool LoggedInAsManager = false;
 
             while (!back)
             {
@@ -380,6 +515,7 @@ namespace BlTest
                         default:
                             Console.WriteLine("Invalid choice.");
                             break;
+                        
                     }
                 }
                 catch (Exception ex)
@@ -461,7 +597,15 @@ namespace BlTest
             Console.Write("Description: ");
             order.Description = Console.ReadLine() ?? "";
 
-            s_bl.Order.AddOrder(managerId, order);
+            try
+            {
+                s_bl.Order.AddOrder(managerId, order);
+                Console.WriteLine($"Order added successfully. ID: {order.Id}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Failed to add order: {ex.Message}");
+            }
             Console.WriteLine("Order added.");
         }
 

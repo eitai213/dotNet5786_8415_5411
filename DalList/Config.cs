@@ -17,7 +17,7 @@ public static class Config
     internal static DateTime Clock { get; set; } = DateTime.Now;
 
     internal static int bossId { get; set; } = 111111111;
-    internal static string bossPassword { get; set; } = "";
+    internal static string bossPassword { get; set; } = "69";
 
     internal static string? companyAdress { get; set; } = "jerusalem, 21 havad halumi street";
     internal static double? Latitude { get; set; } = 31.76495100094258;
@@ -29,7 +29,7 @@ public static class Config
     internal static double AvrageWalkSpeed { get; set; } = 10;
     internal static TimeSpan MaxTimeSupllyRange { get; set; } =TimeSpan.FromMinutes(60);
     internal static TimeSpan RiskRange { get; set; } = TimeSpan.FromMinutes(45);
-    internal static TimeSpan UnActiveTimeRange { get; set; } = TimeSpan.FromMinutes(30);
+    internal static TimeSpan UnActiveTimeRange { get; set; } = TimeSpan.FromDays(365); //should be 1 year
     internal static void Reset()
     {
         // מזהים רצים
@@ -60,7 +60,7 @@ public static class Config
         // טווחי זמן
         MaxTimeSupllyRange = TimeSpan.FromMinutes(60);
         RiskRange = TimeSpan.FromMinutes(90);
-        UnActiveTimeRange = TimeSpan.FromMinutes(30);
+        UnActiveTimeRange = TimeSpan.FromDays(365);
     }
 
 

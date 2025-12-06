@@ -1,7 +1,10 @@
 ﻿namespace Helpers;
 using System.Reflection;
 using System.Collections;
-
+using System.Net.Http;
+using System.Threading.Tasks;
+using Newtonsoft.Json.Linq;
+using BO;
 internal static class Tools
 {
     /// <summary>
@@ -52,21 +55,57 @@ internal static class Tools
         return str;
     }
 
+
+    //////////////////////////////////////////////////////////////////// GET JSON FROM URL ////////////////////////////////////////////////////////////////////
+    ///
+
+    private static readonly HttpClient client = new HttpClient();
+
     /// <summary>
-    /// מחשבת את המרחק האווירי בקילומטרים בין שתי נקודות (Latitude, Longitude)
-    /// לפי נוסחת Haversine.
+    /// מחזיר את מחרוזת הפרופיל המתאימה ל-OSRM לפי סוג כלי הרכב
     /// </summary>
-    internal static double GetDistance(double lat1, double lon1, double lat2, double lon2)
+    private static string GetOsrmProfile(TransportType type)
     {
-        const double R = 6371; // רדיוס כדור הארץ בק"מ
-        double dLat = ToRadians(lat2 - lat1);
-        double dLon = ToRadians(lon2 - lon1);
-        double a = Math.Sin(dLat / 2) * Math.Sin(dLat / 2) +
-                   Math.Cos(ToRadians(lat1)) * Math.Cos(ToRadians(lat2)) *
-                   Math.Sin(dLon / 2) * Math.Sin(dLon / 2);
-        double c = 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
-        return R * c;
+        return type switch
+        {
+            // אופנוע ורכב משתמשים בכבישים -> driving
+            TransportType.Car or TransportType.Motorcycle => "driving",
+            TransportType.Foot=>"walking",
+            // ברירת מחדל
+            _ => "driving"
+        };
     }
 
-    private static double ToRadians(double angle) => angle * Math.PI / 180.0;
+    /// <summary>
+    /// מחשב מרחק ומקבל גם את סוג כלי הרכב כדי להתאים את המסלול
+    /// </summary>
+    public static double? GetActualDistance(double lat1, double lon1, double lat2, double lon2, TransportType type)
+    {
+        try
+        {
+ 
+
+            // קבלת הפרופיל המתאים (driving / walking / cycling)
+            string profile = GetOsrmProfile(type);
+
+            // שינוי ה-URL דינמית לפי הפרופיל
+            string url = $"http://router.project-osrm.org/route/v1/{profile}/{lon1},{lat1};{lon2},{lat2}?overview=false";
+
+            string response = client.GetStringAsync(url).Result;
+            JObject json = JObject.Parse(response);
+
+            if ((string?)json["code"] != "Ok") return null;
+
+            double distanceMeters = (double)json["routes"][0]["distance"];
+            return distanceMeters / 1000.0;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+
+
+
 }

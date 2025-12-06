@@ -16,7 +16,9 @@ internal class OrderImplementation : BlApi.IOrder
     /// <summary>
     /// מחזירה סטטיסטיקות כלליות של הזמנות.
     /// </summary>
-    public int[] GetOrderStatistics(int requesterId)
+    /// 
+    
+    public int[] GetOrderStatistics(int requesterId)  // need to cHange
     {
         try
         {
@@ -38,7 +40,7 @@ internal class OrderImplementation : BlApi.IOrder
     /// </summary>
     public IEnumerable<OrderInList> GetOrders(int requesterId, OrderStatus? filterBy = null, object? filterValue = null, BurgerOrderType? sortBy = null)
     {
-        try
+        try // need to change method
         {
             if (requesterId != s_dal.Config.bossId)
                 throw new BlInvalidActionException("Only the manager can view orders");
@@ -47,15 +49,16 @@ internal class OrderImplementation : BlApi.IOrder
 
             var list = orders.Select(o => new OrderInList
             {
-                DeliveryId = null,
+                
+                DeliveryId = OrderManager.GetDeliveryId(o.Id),
                 OrderId = o.Id,
                 BurgerOrderType = (BurgerOrderType)o.OrderType,
-                AirDistance = GetAirDistance(o),
-                Status = OrderStatus.Open,
-                ScheduleStatus = GetScheduleStatus(o),
-                TimeRemaining = s_dal.Config.Clock - o.OrderTimeStart,
-                ProcessingTime = TimeSpan.Zero,
-                AmountOfDeliveries = s_dal.Delivery.ReadAll().Count(d => d.OrderId == o.Id)
+                AirDistance = OrderManager.GetAirDistance(o),
+                Status = OrderManager.GetOrderStatus(o.Id),
+                ScheduleStatus = OrderManager.GetScheduleStatus(o),
+                TimeRemaining = OrderManager.GetTimeRemaining(o,null),
+                ProcessingTime = OrderManager.GetProcessingTime(o.Id),
+                AmountOfDeliveries = OrderManager.GetAmountOfDeliveries(o.Id)
             });
 
             return list;
@@ -162,13 +165,13 @@ internal class OrderImplementation : BlApi.IOrder
                 ?? throw new BlDoesNotExistException("Courier not found");
 
             // יצירת רשומת משלוח חדשה
-            double airDistance = GetAirDistance(order);
+            double airDistance = OrderManager.GetAirDistance(order);
             s_dal.Delivery.Create(new DO.Delivery(
                 id: 0,
                 orderId: order.Id,
                 courierId: courier.Id,
                 deliveryType: (DO.TransportType)courier.OrderType,
-                deliveryStartTime: s_dal.Config.Clock,
+                deliveryStartTime: AdminManager.GetClock(),
                 actualDistance: airDistance,
                 deliveryFinalState: null,
                 deliveryEndTime: null
@@ -195,7 +198,7 @@ internal class OrderImplementation : BlApi.IOrder
                 ?? throw new BlDoesNotExistException("Delivery not found");
 
             // עדכון זמני סיום
-            DateTime endTime = s_dal.Config.Clock;
+            DateTime endTime = AdminManager.GetClock();
             double processingTime = (endTime - delivery.DeliveryStartTime).TotalMinutes;
 
             // עדכון הסטטוס
@@ -228,23 +231,31 @@ internal class OrderImplementation : BlApi.IOrder
     {
         try
         {
-            var deliveries = s_dal.Delivery.ReadAll()
-                .Where(d => d.CourierId == courierId && d.DeliveryFinalState != null);
 
+            var deliveries = s_dal.Delivery.ReadAll() .Where(d => d.CourierId == courierId && d.DeliveryFinalState != null);
             return deliveries.Select(d => new ClosedDeliveryInList
             {
+
                 DeliveryId = d.Id,
+
                 OrderId = d.OrderId,
+
                 Status = (DeliveryFinalStatus)d.DeliveryFinalState!,
-                ActualDistance = d.ActualDistance ?? 0,
-                ProcessingTime = (d.DeliveryEndTime - d.DeliveryStartTime) ?? TimeSpan.Zero
+
+                ActualDistance = OrderManager.CalculateActualDistance(null),
+
+                ProcessingTime = OrderManager.GetProcessingTime(d.OrderId)
+
             });
+
         }
         catch (Exception ex)
         {
             throw new BlInvalidActionException("Failed to load closed deliveries", ex);
         }
     }
+
+
 
     /// <summary>
     /// החזרת רשימת הזמנות פתוחות (שניתנות לשיוך).
@@ -259,9 +270,9 @@ internal class OrderImplementation : BlApi.IOrder
             {
                 OrderId = o.Id,
                 BurgerOrderType = (BurgerOrderType)o.OrderType,
-                AirDistance = GetAirDistance(o),
-                ActualDistance = GetAirDistance(o), /// כאן צריך להשתמש ב Google map
-                TimeRemaining = s_dal.Config.Clock - o.OrderTimeStart
+                AirDistance = OrderManager.GetAirDistance(o),
+                ActualDistance = OrderManager.CalculateActualDistance(o), /// כאן צריך להשתמש ב Google map
+                TimeRemaining = OrderManager.GetTimeRemaining(o, null),
             });
 
             return list;
@@ -289,37 +300,10 @@ internal class OrderImplementation : BlApi.IOrder
             CustomerPhone = o.OrdererPhoneNumber,
             WeightOfDelivery = (int)(o.OrderWeight ?? 0),
             OrderCreationTime = o.OrderTimeStart,
-            CurrentStatus = OrderStatus.Open,
-            ScheduleStatus = GetScheduleStatus(o)
+            CurrentStatus = OrderManager.GetOrderStatus(o.Id),
+            ScheduleStatus = OrderManager.GetScheduleStatus(o)
         };
     }
 
-    /// <summary>
-    /// חישוב מרחק אווירי לפי כתובת הלקוח וכתובת החברה.
-    /// </summary>
-    private double GetAirDistance(DO.Order o)
-    {
-        if (s_dal.Config.Latitude == null || s_dal.Config.Longtitude == null)
-            return 0;
-
-        return Tools.GetDistance(
-            s_dal.Config.Latitude.Value, s_dal.Config.Longtitude.Value,
-            o.Latitude, o.Longitude);
-    }
-
-    /// <summary>
-    /// חישוב סטטוס עמידה בלו"ז לפי זמני מערכת והגדרות Config.
-    /// </summary>
-    private ScheduleStatus GetScheduleStatus(DO.Order o)
-    {
-        var elapsed = s_dal.Config.Clock - o.OrderTimeStart;
-        var maxTime = s_dal.Config.MaxTimeSupllyRange;
-        var riskRange = s_dal.Config.RiskRange;
-
-        if (elapsed > maxTime)
-            return ScheduleStatus.Late;
-        if (elapsed > riskRange)
-            return ScheduleStatus.InRisk;
-        return ScheduleStatus.OnTime;
-    }
+  
 }

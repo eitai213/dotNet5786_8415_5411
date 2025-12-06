@@ -142,9 +142,9 @@ internal static class Config
         AvrageBCSpeed = 20;
         AvrageWalkSpeed = 10;
 
-        // טווחי זמן
+        // טווחי זמן - ברירת מחדל: שנה
         MaxTimeSupllyRange = TimeSpan.FromMinutes(60);
         RiskRange = TimeSpan.FromMinutes(45);
-        UnActiveTimeRange = TimeSpan.FromMinutes(30);
+        UnActiveTimeRange = TimeSpan.FromDays(365);
     }
 }
