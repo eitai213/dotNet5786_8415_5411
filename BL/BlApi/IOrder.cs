@@ -23,7 +23,7 @@ public interface IOrder : IObservable //stage 5 הרחבת ממשק
     /// <param name="filterValue">ערך לסינון (nullable).</param>
     /// <param name="sortBy">שדה למיון (nullable).</param>
     /// <returns> זה מה ההזמנה מכילהBurgerOrderType.</returns>
-    IEnumerable<BO.OrderInList> GetOrders(int requesterId, BO.OrderStatus? filterBy = null, object? filterValue = null, BO.BurgerOrderType? sortBy = null);
+    IEnumerable<BO.OrderInList> GetOrders(int requesterId, BO.OrderStatus? filterBy = null, object? filterValue = null, BO.OrderStatus? sortBy = null);
 
     /// <summary>
     /// מחזירה פרטים מלאים של הזמנה מסוימת.
@@ -91,4 +91,6 @@ public interface IOrder : IObservable //stage 5 הרחבת ממשק
     /// <param name="sortBy">מיון לפי שדה נבחר (nullable).</param>
     /// <returns>אוסף של BO.OpenOrderInList – הזמנות פתוחות רלוונטיות לשליח.</returns>
     IEnumerable<BO.OpenOrderInList> GetOpenOrders(int requesterId, int courierId, BO.OrderStatus? filterBy = null, BO.OrderStatus? sortBy = null);
+
+
 }
