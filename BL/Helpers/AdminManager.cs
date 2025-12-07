@@ -219,7 +219,7 @@ internal static class AdminManager
                 configChanged = true;
             }
              if(configChanged==true)
-                ConfigUpdatedObservers?.Invoke();
+            ConfigUpdatedObservers?.Invoke();
     }
 
 

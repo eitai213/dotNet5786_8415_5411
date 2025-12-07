@@ -5,40 +5,158 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PL"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid Height="434" VerticalAlignment="Center">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition/>
-            <ColumnDefinition/>
-        </Grid.ColumnDefinitions>
+        Title="Main Window - Manager Control" Height="600" Width="900">
+
+    <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="40*"/>
-            <RowDefinition Height="500*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Grid פנימי, עליון -->
-        <Grid Height="Auto" Grid.Row="0" Width="Auto" Grid.ColumnSpan="2">
+        <!-- <––– HEADER: System clock panel –––> -->
+        <Border Grid.Row="0" BorderBrush="Gray" BorderThickness="0,0,0,2" Padding="15" Background="#F5F5F5">
+            <StackPanel HorizontalAlignment="Center">
+                <!-- <––– System clock title –––> -->
+                <TextBlock Text="System Clock" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+
+                <!-- <––– Clock display label (shows current logical time) –––> -->
+                <Label Content="00:00:00" 
+                       FontSize="22" 
+                       FontWeight="Bold" 
+                       HorizontalAlignment="Center" 
+                       BorderBrush="Black" 
+                       BorderThickness="1" 
+                       Padding="5" 
+                       Background="White"/>
+
+                <!-- <––– Time adjustment buttons (minute/hour/day/month/year) –––> -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                    <!-- <––– + Minute –––> -->
+                    <Button Content="+ Minute" Width="70" Height="25" Margin="5"/>
+                    <!-- <––– + Hour –––> -->
+                    <Button Content="+ Hour" Width="70" Height="25" Margin="5"/>
+                    <!-- <––– + Day –––> -->
+                    <Button Content="+ Day" Width="70" Height="25" Margin="5"/>
+                    <!-- <––– + Month –––> -->
+                    <Button Content="+ Month" Width="70" Height="25" Margin="5"/>
+                    <!-- <––– + Year –––> -->
+                    <Button Content="+ Year" Width="70" Height="25" Margin="5"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- <––– MAIN CONFIGURATION GRID –––> -->
+        <Grid Grid.Row="1" Margin="20">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="30"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
-            <!-- עכשיו הם ילדים של ה-Grid הפנימי -->
-            <Label Content="Label"
-               Grid.Column="0"
-               HorizontalAlignment="Left"
-               Margin="20,10,0,0"
-               VerticalAlignment="Top"/>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
 
-            <ComboBox Grid.Column="1"
-                  HorizontalAlignment="Stretch"
-                  VerticalAlignment="Stretch" />
+            <!-- <––– Configuration section title –––> -->
+            <TextBlock Text="Configuration Parameters" FontSize="18" FontWeight="SemiBold" Grid.ColumnSpan="5" HorizontalAlignment="Center" Margin="0,0,0,15"/>
 
+            <!-- <––– Boss ID label –––> -->
+            <Label Content="Boss ID:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="3"/>
+            <!-- <––– Boss ID input –––> -->
+            <TextBox Grid.Row="1" Grid.Column="1" Width="120" Height="22" Margin="3" Text="123456789"/>
+
+            <!-- <––– Boss password label –––> -->
+            <Label Content="Boss Password:" Grid.Row="1" Grid.Column="3" VerticalAlignment="Center" Margin="3"/>
+            <!-- <––– Boss password input –––> -->
+            <TextBox Grid.Row="1" Grid.Column="4" Width="120" Height="22" Margin="3" Text="******"/>
+
+            <!-- <––– Company address label –––> -->
+            <Label Content="Company Address:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Margin="3"/>
+            <!-- <––– Company address input –––> -->
+            <TextBox Grid.Row="2" Grid.Column="1" Width="150" Height="22" Margin="3" Text="Jerusalem..."/>
+
+            <!-- <––– Max air distance label –––> -->
+            <Label Content="Max Air Distance:" Grid.Row="2" Grid.Column="3" VerticalAlignment="Center" Margin="3"/>
+            <!-- <––– Max air distance input –––> -->
+            <TextBox Grid.Row="2" Grid.Column="4" Width="120" Height="22" Margin="3" Text="20"/>
+
+            <!-- <––– Latitude label –––> -->
+            <Label Content="Latitude:" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Margin="3"/>
+            <!-- <––– Latitude input –––> -->
+            <TextBox Grid.Row="3" Grid.Column="1" Width="120" Height="22" Margin="3" Text="31.768"/>
+
+            <!-- <––– Longitude label –––> -->
+            <Label Content="Longitude:" Grid.Row="3" Grid.Column="3" VerticalAlignment="Center" Margin="3"/>
+            <!-- <––– Longitude input –––> -->
+            <TextBox Grid.Row="3" Grid.Column="4" Width="120" Height="22" Margin="3" Text="35.213"/>
+
+            <!-- <––– Avg car speed label –––> -->
+            <Label Content="Avg Car Speed:" Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" Margin="3"/>
+            <!-- <––– Avg car speed input –––> -->
+            <TextBox Grid.Row="4" Grid.Column="1" Width="120" Height="22" Margin="3" Text="50"/>
+
+            <!-- <––– Avg motorcycle speed label –––> -->
+            <Label Content="Avg Motorcycle Speed:" Grid.Row="4" Grid.Column="3" VerticalAlignment="Center" Margin="3"/>
+            <!-- <––– Avg motorcycle speed input –––> -->
+            <TextBox Grid.Row="4" Grid.Column="4" Width="120" Height="22" Margin="3" Text="40"/>
+
+            <!-- <––– Avg bicycle speed label –––> -->
+            <Label Content="Avg Bicycle Speed:" Grid.Row="5" Grid.Column="0" VerticalAlignment="Center" Margin="3"/>
+            <!-- <––– Avg bicycle speed input –––> -->
+            <TextBox Grid.Row="5" Grid.Column="1" Width="120" Height="22" Margin="3" Text="20"/>
+
+            <!-- <––– Avg walk speed label –––> -->
+            <Label Content="Avg Walk Speed:" Grid.Row="5" Grid.Column="3" VerticalAlignment="Center" Margin="3"/>
+            <!-- <––– Avg walk speed input –––> -->
+            <TextBox Grid.Row="5" Grid.Column="4" Width="120" Height="22" Margin="3" Text="5"/>
+
+            <!-- <––– Max supply time label –––> -->
+            <Label Content="Max Supply Time:" Grid.Row="6" Grid.Column="0" VerticalAlignment="Center" Margin="3"/>
+            <!-- <––– Max supply time input –––> -->
+            <TextBox Grid.Row="6" Grid.Column="1" Width="120" Height="22" Margin="3" Text="01:00:00"/>
+
+            <!-- <––– Risk range time label –––> -->
+            <Label Content="Risk Range Time:" Grid.Row="6" Grid.Column="3" VerticalAlignment="Center" Margin="3"/>
+            <!-- <––– Risk range time input –––> -->
+            <TextBox Grid.Row="6" Grid.Column="4" Width="120" Height="22" Margin="3" Text="00:15:00"/>
+
+            <!-- <––– Unactive time range label –––> -->
+            <Label Content="UnActive Time Range:" Grid.Row="7" Grid.Column="0" VerticalAlignment="Center" Margin="3"/>
+            <!-- <––– Unactive time range input –––> -->
+            <TextBox Grid.Row="7" Grid.Column="1" Width="120" Height="22" Margin="3" Text="365.00:00:00"/>
+
+            <!-- <––– Update configuration button (applies changes) –––> -->
+            <Button Content="Update Configuration" Grid.Row="9" Grid.ColumnSpan="5" 
+                    Margin="0,15,0,5" Height="30" Width="200" HorizontalAlignment="Center"/>
         </Grid>
 
-        <!-- שאר הדברים של ה-Grid החיצוני... -->
-        <Grid Grid.Column="1" Margin="0,32,0,0" Grid.RowSpan="2"/>
-    </Grid>
+        <!-- <––– FOOTER: quick actions (lists, initialize/reset DB) –––> -->
+        <Grid Grid.Row="2" Background="#E0E0E0" Height="70">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <!-- <––– Open couriers list window –––> -->
+                <Button Content="Couriers List" Height="35" Width="110" Margin="10" FontWeight="Bold"/>
+                <!-- <––– Open orders list window –––> -->
+                <Button Content="Orders List" Height="35" Width="110" Margin="10" FontWeight="Bold"/>
+                <!-- <––– spacer –––> -->
+                <Border Width="20"/>
+                <!-- <––– Initialize DB button –––> -->
+                <Button Content="Initialize DB" Height="35" Width="100" Margin="10" Background="#DDFFDD"/>
+                <!-- <––– Reset DB button –––> -->
+                <Button Content="Reset DB" Height="35" Width="100" Margin="10" Background="#FFDDDD"/>
+            </StackPanel>
+        </Grid>
 
+    </Grid>
 </Window>

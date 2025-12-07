@@ -6,7 +6,35 @@
         xmlns:local="clr-namespace:PL.Courier"
         mc:Ignorable="d"
         Title="CourierListWindow" Height="450" Width="800">
+    
     <Grid>
-        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40*"/>
+            <RowDefinition Height="500*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <!-- Grid פנימי, עליון -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- עכשיו הם ילדים של ה-Grid הפנימי -->
+            <Label Content="Label"
+                   Grid.Column="0"
+                   HorizontalAlignment="Left"
+                   Margin="20,10,0,0"
+                   VerticalAlignment="Top"/>
+
+            <ComboBox Grid.Column="1"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Stretch" 
+                      Margin="5"/>
+        </Grid>
+        <!-- שאר הדברים של ה-Grid החיצוני... -->
+        <DataGrid Grid.Row="1" d:ItemsSource="{d:SampleData ItemCount=5}"/>
+        <Button Content="Add" Grid.Row="2" HorizontalAlignment="Center" Height="50" Width="100"/>
+
     </Grid>
 </Window>
