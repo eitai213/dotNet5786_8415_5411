@@ -4,7 +4,7 @@
 /// ממשק שירות לוגי עבור ישות "הזמנה"
 /// כולל את כל הפעולות הקשורות להזמנות ומשלוחים.
 /// </summary>
-public interface IOrder
+public interface IOrder : IObservable //stage 5 הרחבת ממשק
 {
     /// <summary>
     /// מחזירה סיכום כמויות של הזמנות לפי סוגי סטטוסים שונים.

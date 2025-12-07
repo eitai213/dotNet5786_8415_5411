@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <config>
-  <NextOrderId>1001</NextOrderId>
+  <NextOrderId>1003</NextOrderId>
   <NextDeliveryId>10000</NextDeliveryId>
   <Clock>12/6/2025 8:04:42 PM</Clock>
   <bossId>6969</bossId>

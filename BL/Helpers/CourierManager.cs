@@ -1,12 +1,13 @@
 ﻿using BO;
 using DalApi;
+using Helpers;
 namespace BL;
 
 internal static class CourierManager
 {
     // גישה לשכבת הנתונים
     private static readonly IDal s_dal = DalApi.Factory.Get;
-
+    internal static ObserverManager Observers = new(); //stage 5
 
 
 
