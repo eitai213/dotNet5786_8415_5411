@@ -1,39 +1,39 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ArrayOfOrder>
   <Order>
-    <Id>1001</Id>
+    <Id>1000</Id>
     <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Demo burger</OrderVerbalDscription>
-    <address>Demo Address 1</address>
+    <OrderVerbalDscription>Double Burger</OrderVerbalDscription>
+    <address>תל אביב, דיזנגוף 100</address>
     <Latitude>32.08</Latitude>
     <Longitude>34.78</Longitude>
-    <OrdererFullName>Demo Customer</OrdererFullName>
-    <OrdererPhoneNumber>0501234567</OrdererPhoneNumber>
+    <OrdererFullName>דני</OrdererFullName>
+    <OrdererPhoneNumber>0500000001</OrdererPhoneNumber>
     <OrderWeight>0.5</OrderWeight>
-    <OrderTimeStart>2025-06-12T20:04:42</OrderTimeStart>
+    <OrderTimeStart>2025-12-07T17:54:37.6396134+02:00</OrderTimeStart>
+  </Order>
+  <Order>
+    <Id>1001</Id>
+    <OrderType>Fries</OrderType>
+    <OrderVerbalDscription>Large Fries</OrderVerbalDscription>
+    <address>הרצליה, בן גוריון 25</address>
+    <Latitude>32.16</Latitude>
+    <Longitude>34.82</Longitude>
+    <OrdererFullName>מיכל</OrdererFullName>
+    <OrdererPhoneNumber>0500000002</OrdererPhoneNumber>
+    <OrderWeight>0.3</OrderWeight>
+    <OrderTimeStart>2025-12-07T18:04:37.6442828+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1002</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>kaki</OrderVerbalDscription>
-    <address>sadsad</address>
-    <Latitude>1212.2</Latitude>
-    <Longitude>1111.2</Longitude>
-    <OrdererFullName>cccc</OrdererFullName>
-    <OrdererPhoneNumber>0507117214</OrdererPhoneNumber>
-    <OrderWeight>10</OrderWeight>
-    <OrderTimeStart>2025-06-12T20:04:42</OrderTimeStart>
-  </Order>
-  <Order>
-    <Id>1003</Id>
-    <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Demo burger</OrderVerbalDscription>
-    <address>Demo Address 1</address>
-    <Latitude>32.08</Latitude>
-    <Longitude>34.78</Longitude>
-    <OrdererFullName>Demo Customer</OrdererFullName>
-    <OrdererPhoneNumber>0501234567</OrdererPhoneNumber>
-    <OrderWeight>0.5</OrderWeight>
-    <OrderTimeStart>2025-12-06T20:04:42</OrderTimeStart>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Single Burger</OrderVerbalDscription>
+    <address>רמת גן, ביאליק 10</address>
+    <Latitude>32.07</Latitude>
+    <Longitude>34.81</Longitude>
+    <OrdererFullName>אורן</OrdererFullName>
+    <OrdererPhoneNumber>0500000003</OrdererPhoneNumber>
+    <OrderWeight>0.4</OrderWeight>
+    <OrderTimeStart>2025-12-07T18:14:37.6726585+02:00</OrderTimeStart>
   </Order>
 </ArrayOfOrder>

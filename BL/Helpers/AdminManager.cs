@@ -218,7 +218,8 @@ internal static class AdminManager
                 s_dal.Config.UnActiveTimeRange = configuration.UnActiveTimeRange;
                 configChanged = true;
             }
-        ConfigUpdatedObservers?.Invoke();
+             if(configChanged==true)
+                ConfigUpdatedObservers?.Invoke();
     }
 
 
