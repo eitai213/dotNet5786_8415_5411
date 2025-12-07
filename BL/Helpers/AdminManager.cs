@@ -10,6 +10,9 @@ namespace Helpers;
 /// </summary>
 internal static class AdminManager
 {
+
+    internal static event Action? ClockUpdatedObservers;
+    internal static event Action? ConfigUpdatedObservers;
     private static readonly IDal s_dal = Factory.Get;
 
     /// <summary>
@@ -94,6 +97,7 @@ internal static class AdminManager
             };
             CourierManager.PeriodicCouriersUpdates(s_dal.Config.Clock, newTime);
             s_dal.Config.Clock = newTime;
+
         }
         /// <summary>
         /// need to fix so it changes all propperties that depend on time
@@ -103,6 +107,7 @@ internal static class AdminManager
         {
             throw new BlInvalidActionException("Failed to update system clock", ex);
         }
+            ConfigUpdatedObservers?.Invoke();
     }
     internal static BO.Config GetConfig()
     {
@@ -212,8 +217,11 @@ internal static class AdminManager
             {
                 s_dal.Config.UnActiveTimeRange = configuration.UnActiveTimeRange;
                 configChanged = true;
-            } 
-        }
+            }
+        ConfigUpdatedObservers?.Invoke();
+    }
+
+
   
     
 }
