@@ -1,2 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ArrayOfOrder />
+<ArrayOfOrder>
+  <Order>
+    <Id>1000</Id>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>dasd</OrderVerbalDscription>
+    <address>312321</address>
+    <Latitude>22.2</Latitude>
+    <Longitude>11.2</Longitude>
+    <OrdererFullName>maor</OrdererFullName>
+    <OrdererPhoneNumber>-312321</OrdererPhoneNumber>
+    <OrderWeight>1</OrderWeight>
+    <OrderTimeStart>2025-12-06T20:04:42</OrderTimeStart>
+  </Order>
+</ArrayOfOrder>
