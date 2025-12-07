@@ -4,7 +4,7 @@
 /// ממשק שירות לוגי עבור ישות "שליח"
 /// כולל את כל הפעולות שמותר לבצע על שליחים במערכת.
 /// </summary>
-public interface ICourier
+public interface ICourier : IObservable //stage 5 הרחבת ממשק
 {
     /// <summary>
     /// מתודת כניסה למערכת.
