@@ -6,7 +6,39 @@
         xmlns:local="clr-namespace:PL"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid>
+    <Grid Height="434" VerticalAlignment="Center">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40*"/>
+            <RowDefinition Height="500*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
 
+        <!-- Grid פנימי, עליון -->
+        <Grid Height="Auto" Grid.Row="0" Width="Auto" Grid.ColumnSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- עכשיו הם ילדים של ה-Grid הפנימי -->
+            <Label Content="Label"
+               Grid.Column="0"
+               HorizontalAlignment="Left"
+               Margin="20,10,0,0"
+               VerticalAlignment="Top"/>
+
+            <ComboBox Grid.Column="1"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch" />
+
+        </Grid>
+
+        <!-- שאר הדברים של ה-Grid החיצוני... -->
+        <Grid Grid.Column="1" Margin="0,32,0,0" Grid.RowSpan="2"/>
     </Grid>
+
 </Window>
