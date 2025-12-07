@@ -82,7 +82,6 @@ internal class CourierImplementation : BlApi.ICourier
 
     public void UpdateCourier(int requesterId, Courier courier)
     {
-
         try
         {
             if (requesterId != s_dal.Config.bossId)
