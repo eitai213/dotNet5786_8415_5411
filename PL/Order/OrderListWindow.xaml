@@ -1,0 +1,98 @@
+﻿<Window x:Class="PL.Order.OrderListWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Orders - TalBazBurger"
+        Height="600" Width="1090"
+        Background="#FFF3F3F3"
+        WindowStartupLocation="CenterScreen"
+        DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}">
+
+    <Window.Resources>
+        <!-- צבע רקע לפי מצב ההזמנה -->
+        <Style TargetType="DataGridRow">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding ScheduleStatus}" Value="OnTime">
+                    <Setter Property="Background" Value="#D5F5E3"/>
+                    <!-- ירוק בהיר -->
+                </DataTrigger>
+                <DataTrigger Binding="{Binding ScheduleStatus}" Value="InRisk">
+                    <Setter Property="Background" Value="#FCF3CF"/>
+                    <!-- צהוב בהיר -->
+                </DataTrigger>
+                <DataTrigger Binding="{Binding ScheduleStatus}" Value="Late">
+                    <Setter Property="Background" Value="#FADBD8"/>
+                    <!-- אדום בהיר -->
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+        <TextBlock Text="Orders Management"
+                   FontSize="26" FontWeight="Bold"
+                   Foreground="#223A5E"
+                   Margin="0,0,0,15"/>
+
+        <!-- FILTERS -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,10,0,10">
+            <TextBlock Text="Filter by Status:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <ComboBox ItemsSource="{Binding OrderStatuses}"
+                      SelectedItem="{Binding SelectedStatus, Mode=TwoWay}"
+                      Width="200" Margin="0,0,10,0"/>
+
+            <Button Content="🔄 Refresh"
+                    Width="100" Margin="5"
+                    Background="#223A5E" Foreground="White"
+                    Click="RefreshButton_Click"/>
+
+            <Button Content="➕ Add Order"
+                    Width="140" Margin="5"
+                    Background="#1C7C54" Foreground="White"
+                    Click="AddButton_Click"/>
+
+            <Button Content="❌ Cancel Order"
+                    Width="140" Margin="5"
+                    Background="#B93131" Foreground="White"
+                    Click="CancelButton_Click"/>
+        </StackPanel>
+
+        <!-- ORDER LIST -->
+        <DataGrid Grid.Row="2"
+                  Name="OrdersGrid"
+                  AutoGenerateColumns="False"
+                  ItemsSource="{Binding Orders}"
+                  IsReadOnly="True"
+                  AlternatingRowBackground="#F2F6FA"
+                  MouseDoubleClick="OpenOrder_Click">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Order ID" Binding="{Binding OrderId}" Width="80"/>
+                <DataGridTextColumn Header="Customer" Binding="{Binding CustomerName}" Width="180"/>
+                <DataGridTextColumn Header="Burger Type" Binding="{Binding BurgerOrderType}" Width="150"/>
+                <DataGridTextColumn Header="Air Distance (km)" Binding="{Binding AirDistance}" Width="130"/>
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100"/>
+                <DataGridTextColumn Header="Schedule Status" Binding="{Binding ScheduleStatus}" Width="130"/>
+                <DataGridTextColumn Header="Time Remaining" Binding="{Binding TimeRemaining}" Width="150"/>
+                <DataGridTextColumn Header="Processing Time" Binding="{Binding ProcessingTime}" Width="150"/>
+                <DataGridTextColumn Header="Deliveries" Binding="{Binding AmountOfDeliveries}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- CLOSE BUTTON -->
+        <Button Grid.Row="3"
+                Content="🚪 Close"
+                Width="120" Height="40"
+                HorizontalAlignment="Right"
+                Background="#B93131" Foreground="White"
+                Margin="0,15,0,0"
+                Click="CloseButton_Click"/>
+    </Grid>
+</Window>

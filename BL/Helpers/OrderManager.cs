@@ -420,7 +420,7 @@ namespace Helpers
                 {
                     BO.DeliveryFinalStatus.Delivered => BO.OrderStatus.Delivered,
                     BO.DeliveryFinalStatus.CustomerRefused => BO.OrderStatus.CustomerRefused,
-                    BO.DeliveryFinalStatus.Canceled => BO.OrderStatus.Canceled,
+                    BO.DeliveryFinalStatus.Canceled => BO.OrderStatus.Cancelled,
                     _ => BO.OrderStatus.Open
                 };
             }

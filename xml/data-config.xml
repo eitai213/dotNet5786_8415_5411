@@ -1,18 +1,18 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <config>
-  <NextOrderId>1003</NextOrderId>
+  <NextOrderId>1000</NextOrderId>
   <NextDeliveryId>10000</NextDeliveryId>
-  <Clock>12/7/2025 6:24:37 PM</Clock>
+  <Clock>11/12/2025 20:46:28</Clock>
   <bossId>111111111</bossId>
   <bossPassword></bossPassword>
   <companyAdress></companyAdress>
-  <Latitude></Latitude>
-  <Longtitude></Longtitude>
-  <MaxAirDistance></MaxAirDistance>
+  <Latitude>0</Latitude>
+  <Longtitude>0</Longtitude>
+  <MaxAirDistance>0</MaxAirDistance>
   <AvrageCarSpeed>50</AvrageCarSpeed>
   <AvrageMCSpeed>45</AvrageMCSpeed>
   <AvrageBCSpeed>20</AvrageBCSpeed>
-  <AvrageWalkSpeed>10</AvrageWalkSpeed>
+  <AvrageWalkSpeed>5</AvrageWalkSpeed>
   <MaxTimeSupllyRange>01:00:00</MaxTimeSupllyRange>
   <RiskRange>00:45:00</RiskRange>
   <UnActiveTimeRange>365.00:00:00</UnActiveTimeRange>

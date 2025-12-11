@@ -29,7 +29,7 @@ public enum OrderStatus
     /// <summary>
     /// בוטלה - ההזמנה סגורה (סוג סיום המשלוח האחרון: "בוטל")
     /// </summary>
-    Canceled
+    Cancelled
 }
 
 
@@ -73,7 +73,7 @@ public enum TransportType
 
 public enum BurgerOrderType
 {
-    Fries = 0, singlePatty = 1, doublePatty = 2,
+    NotChosen = 0,Fries = 1, singlePatty = 2, doublePatty = 3,
 }
 
 /// <summary>
