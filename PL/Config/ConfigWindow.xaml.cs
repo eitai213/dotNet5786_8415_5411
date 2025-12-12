@@ -12,6 +12,7 @@ namespace PL.Config
         {
             InitializeComponent();
             LoadConfig();
+            CurrentClock = _bl.Admin.GetClock();
         }
 
         // ------------- Dependency Properties -------------
@@ -120,6 +121,15 @@ namespace PL.Config
         public static readonly DependencyProperty UnActiveTimeRangeProperty =
             DependencyProperty.Register("UnActiveTimeRange", typeof(TimeSpan), typeof(ConfigWindow));
 
+        // --- New property: current system clock ---
+        public DateTime CurrentClock
+        {
+            get => (DateTime)GetValue(CurrentClockProperty);
+            set => SetValue(CurrentClockProperty, value);
+        }
+        public static readonly DependencyProperty CurrentClockProperty =
+            DependencyProperty.Register("CurrentClock", typeof(DateTime), typeof(ConfigWindow));
+
         // ------------- Load / Save / Reset -------------
 
         private void LoadConfig()
@@ -195,16 +205,56 @@ namespace PL.Config
             }
         }
 
-        private void CloseButton_Click(object sender, RoutedEventArgs e)
-        {
-            Close();
-        }
+        private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
 
         private void PasswordBox_PasswordChanged(object sender, RoutedEventArgs e)
         {
             if (sender is System.Windows.Controls.PasswordBox pb)
                 BossPassword = pb.Password;
         }
-    }
 
+        // ----------- New clock control section -----------
+
+        private void AddMinute_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                _bl.Admin.ForwardClock(BO.TimeUnit.MINUTE);
+                CurrentClock = _bl.Admin.GetClock();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error advancing clock:\n{ex.Message}", "Clock Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void AddHour_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                _bl.Admin.ForwardClock(BO.TimeUnit.HOUR);
+                CurrentClock = _bl.Admin.GetClock();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error advancing clock:\n{ex.Message}", "Clock Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void AddDay_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                _bl.Admin.ForwardClock(BO.TimeUnit.DAY);
+                CurrentClock = _bl.Admin.GetClock();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error advancing clock:\n{ex.Message}", "Clock Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+    }
 }
