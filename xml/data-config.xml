@@ -2,9 +2,9 @@
 <config>
   <NextOrderId>1000</NextOrderId>
   <NextDeliveryId>10000</NextDeliveryId>
-  <Clock>4/8/2058 1:03:28 PM</Clock>
+  <Clock>12/17/2025 1:52:52 AM</Clock>
   <bossId>111111111</bossId>
-  <bossPassword>6969</bossPassword>
+  <bossPassword></bossPassword>
   <companyAdress></companyAdress>
   <Latitude>0</Latitude>
   <Longtitude>0</Longtitude>
@@ -12,7 +12,7 @@
   <AvrageCarSpeed>50</AvrageCarSpeed>
   <AvrageMCSpeed>45</AvrageMCSpeed>
   <AvrageBCSpeed>20</AvrageBCSpeed>
-  <AvrageWalkSpeed>5</AvrageWalkSpeed>
+  <AvrageWalkSpeed>10</AvrageWalkSpeed>
   <MaxTimeSupllyRange>01:00:00</MaxTimeSupllyRange>
   <RiskRange>00:45:00</RiskRange>
   <UnActiveTimeRange>365.00:00:00</UnActiveTimeRange>
