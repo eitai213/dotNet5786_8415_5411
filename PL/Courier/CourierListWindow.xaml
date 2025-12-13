@@ -6,6 +6,8 @@
         Background="#FFF3F3F3"
         WindowStartupLocation="CenterScreen"
         DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}">
+ 
+
 
     <Grid Margin="20">
         <Grid.RowDefinitions>
@@ -26,7 +28,7 @@
             <TextBlock Text="Filter by Transport Type:" VerticalAlignment="Center" Margin="0,0,10,0"/>
             <ComboBox ItemsSource="{Binding TransportTypes}"
                       SelectedItem="{Binding SelectedTransportType, Mode=TwoWay}"
-                      Width="200" Margin="0,0,10,0"/>
+                      Width="200" Margin="0,0,10,0" SelectionChanged="ComboBox_SelectionChanged"/>
 
             <Button Content="🔄 Refresh"
                     Width="100" Margin="5"
@@ -48,7 +50,7 @@
         <DataGrid Grid.Row="2"
                   Name="CouriersGrid"
                   AutoGenerateColumns="False"
-                  ItemsSource="{Binding Couriers}"
+                  ItemsSource="{Binding Path=Couriers}"
                   IsReadOnly="True"
                   AlternatingRowBackground="#F2F6FA"
                   MouseDoubleClick="OpenCourier_Click">

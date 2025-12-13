@@ -24,13 +24,17 @@ namespace PL.Courier
 
         // ------------- Dependency Properties -------------
 
-        public List<CourierInList> Couriers
+
+        public IEnumerable<BO.CourierInList> Couriers
         {
-            get => (List<CourierInList>)GetValue(CouriersProperty);
-            set => SetValue(CouriersProperty, value);
+            get { return (IEnumerable<BO.CourierInList>)GetValue(CouriersProperty); }
+            set { SetValue(CouriersProperty, value); }
         }
+
         public static readonly DependencyProperty CouriersProperty =
-            DependencyProperty.Register("Couriers", typeof(List<CourierInList>), typeof(CourierListWindow));
+            DependencyProperty.Register("Couriers", typeof(IEnumerable<CourierInList>), typeof(CourierListWindow), new PropertyMetadata(null));
+
+
 
         public List<TransportType> TransportTypes
         {
@@ -120,6 +124,11 @@ namespace PL.Courier
         private void CloseButton_Click(object sender, RoutedEventArgs e)
         {
             Close();
+        }
+
+        private void ComboBox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+
         }
     }
 }

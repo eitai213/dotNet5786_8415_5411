@@ -2,9 +2,9 @@
 <config>
   <NextOrderId>1000</NextOrderId>
   <NextDeliveryId>10000</NextDeliveryId>
-  <Clock>04/01/2026 00:54:28</Clock>
+  <Clock>4/8/2058 1:03:28 PM</Clock>
   <bossId>111111111</bossId>
-  <bossPassword></bossPassword>
+  <bossPassword>6969</bossPassword>
   <companyAdress></companyAdress>
   <Latitude>0</Latitude>
   <Longtitude>0</Longtitude>

@@ -91,4 +91,4 @@ public enum CourierSortField
 {
     byId = 0 , byName = 1 , byDistance = 2
 }
-public enum TimeUnit { MINUTE, HOUR, DAY }
+public enum TimeUnit { MINUTE, HOUR, DAY, YEAR }

@@ -1,52 +1,39 @@
 ﻿using System;
 using System.Windows;
 using System.Windows.Threading;
-using BO;                 // 👈 חשוב! כדי להשתמש ב-BO.Config בלי בלבול
+using BO;
 
 namespace PL
 {
     public partial class MainWindow : Window
     {
         private readonly BlApi.IBl _bl = BlApi.Factory.Get;
-        private readonly DispatcherTimer _clockTimer = new DispatcherTimer();
 
         public MainWindow()
         {
             InitializeComponent();
-            InitClock();
-            LoadConfigData();
+
+            CurrentTime = _bl.Admin.GetClock();
         }
 
-        /// <summary>
-        /// מציג את השעון הלוגי של המערכת (לא DateTime.Now)
-        /// בעזרת IAdmin.GetClock
-        /// </summary>
-        private void InitClock()
+        public DateTime CurrentTime
         {
-            _clockTimer.Interval = TimeSpan.FromSeconds(1);
-            _clockTimer.Tick += (s, e) =>
-            {
-                DateTime logicalClock = _bl.Admin.GetClock();
-                ClockText.Text = logicalClock.ToString("dd/MM/yyyy HH:mm:ss");
-            };
-            _clockTimer.Start();
+            get { return (DateTime)GetValue(CurrentTimeProperty); }
+            set { SetValue(CurrentTimeProperty, value); }
         }
 
-        /// <summary>
-        /// טוען את כל נתוני ה-Config דרך IAdmin.GetConfig
-        /// ומציג אותם בבקרי המסך.
-        /// </summary>
-        private void LoadConfigData()
-        {
-            BO.Config cfg = _bl.Admin.GetConfig();
+        public static readonly DependencyProperty CurrentTimeProperty =
+            DependencyProperty.Register(
+                "CurrentTime",
+                typeof(DateTime),
+                typeof(MainWindow),
+                new PropertyMetadata(DateTime.MinValue));
 
-            BossIdText.Text = cfg.BossId.ToString();
-            CompanyAddressText.Text = cfg.CompanyAddress ?? "Not defined";
-            LocationText.Text = $"{cfg.Latitude ?? 0:F4}, {cfg.Longitude ?? 0:F4}";
-            MaxTimeText.Text = $"{cfg.MaxTimeSupplyRange.TotalMinutes} min";
-            SpeedText.Text = $"{cfg.AverageCarSpeed} km/h";
-            RiskRangeText.Text = $"{cfg.RiskRange.TotalMinutes} min";
-        }
+
+
+        
+
+
 
         private void BtnCouriers_Click(object sender, RoutedEventArgs e)
         {
@@ -64,7 +51,69 @@ namespace PL
         {
             var win = new Config.ConfigWindow();
             win.ShowDialog();
-            LoadConfigData();
+        }
+
+        // --- Clock control buttons handlers ---
+
+        private void BtnAdvanceMinute_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                _bl.Admin.ForwardClock(TimeUnit.MINUTE);
+                RefreshClockDisplay();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to advance clock: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void BtnAdvanceHour_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                _bl.Admin.ForwardClock(TimeUnit.HOUR);
+                RefreshClockDisplay();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to advance clock: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void BtnAdvanceDay_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                _bl.Admin.ForwardClock(TimeUnit.DAY);
+                RefreshClockDisplay();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to advance clock: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void BtnAdvanceYear_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+              
+                _bl.Admin.ForwardClock(TimeUnit.YEAR);
+                RefreshClockDisplay();
+                
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to advance clock by year: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void RefreshClockDisplay()
+        {
+            var logicalClock = _bl.Admin.GetClock();
+            CurrentTime = logicalClock;
+            ClockText.Text = logicalClock.ToString("dd/MM/yyyy HH:mm:ss");
         }
     }
 }
