@@ -1,10 +1,11 @@
-﻿using System;
+﻿using BlApi;
+using BO;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using BO;
 
 namespace PL.Courier
 {
@@ -37,7 +38,7 @@ namespace PL.Courier
 
         // 2. תכונה רגילה שמחזיקה את סוג הסינון שנבחר (מקושרת ל-ComboBox)
         // השתמשנו ב-? כדי ש-null ייחשב כ"הכל"
-        public BO.TransportType? SelectedTransportType { get; set; } = null;
+        public BO.TransportType? SelectedTransportType { get; set; } = TransportType.All;
 
 
         // ---------------- Methods (Logic) ----------------
@@ -123,27 +124,49 @@ namespace PL.Courier
 
         // מחיקה: כפתור מחיקה (אופציונלי, אם הוספת כפתור כזה לכל שורה או כפתור ראשי)
         private void DeleteButton_Click(object sender, RoutedEventArgs e)
-        {
-            // כאן צריך לגשת לפריט הנבחר. נניח שיש כפתור מחיקה ראשי שמסתמך על הבחירה בטבלה
-            // או כפתור בתוך השורה (דורש CommandParameter).
-            // לצורך הדוגמה, נניח שזה כפתור בתוך השורה שמקבל את ה-ID כ-Tag או DataContext
 
-            var btn = sender as Button;
-            if (btn?.DataContext is BO.CourierInList courierToDelete)
+        {
+
+            if (CouriersGrid.SelectedItem is not CourierInList selected)
+
             {
-                if (MessageBox.Show($"Delete {courierToDelete.Name}?", "Confirm", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
-                {
-                    try
-                    {
-                        s_bl.Courier.DeleteCourier(_managerId, courierToDelete.Id);
-                        // אין צורך לקרוא ל-RefreshList, ה-Observer יעשה את זה לבד!
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show($"Failed to delete: {ex.Message}");
-                    }
-                }
+
+                MessageBox.Show("Please select a courier to delete.", "Info",
+
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+
+                return;
+
             }
+
+            if (MessageBox.Show($"Are you sure you want to delete courier '{selected.Name}' (ID: {selected.Id})?",
+
+                "Confirm Delete", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
+
+            {
+                try
+
+                {
+                    s_bl.Courier.DeleteCourier(_managerId, selected.Id);
+
+                    MessageBox.Show("Courier deleted successfully!", "Success",
+
+                        MessageBoxButton.OK, MessageBoxImage.Information);
+                    RefreshList();
+                }
+
+                catch (Exception ex)
+
+                {
+
+                    MessageBox.Show($"Error deleting courier:\n{ex.Message}", "Error",
+
+                        MessageBoxButton.OK, MessageBoxImage.Error);
+
+                }
+
+            }
+
         }
         // פונקציה לכפתור רענון
         private void RefreshButton_Click(object sender, RoutedEventArgs e)

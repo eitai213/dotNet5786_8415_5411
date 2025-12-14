@@ -221,5 +221,46 @@ namespace PL.Courier
             if (sender is System.Windows.Controls.PasswordBox pb)
                 Password = pb.Password;
         }
+
+        // ---------------- Observer Implementation (Stage 5) ----------------
+
+        // 1. מתודת ההשקפה - תיקרא אוטומטית כשיש שינוי ב-BL
+        private void courierObserver()
+        {
+            // אם אנחנו במצב עדכון (יש ID), טען מחדש את הנתונים
+            if (_courierId.HasValue)
+            {
+                // שימוש ב-Dispatcher כדי לעדכן את ה-UI מתהליכון אחר
+                Dispatcher.Invoke(() => LoadCourier(_courierId.Value));
+            }
+        }
+
+        // 2. רישום לאירוע טעינת המסך
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            // נרשמים להאזנה רק אם אנחנו במצב עדכון (יש ID קיים)
+            if (_courierId.HasValue)
+            {
+                try
+                {
+                    _bl.Courier.AddObserver(_courierId.Value, courierObserver);
+                }
+                catch { }
+            }
+        }
+
+        // 3. רישום לאירוע סגירת המסך
+        private void Window_Closed(object sender, EventArgs e)
+        {
+            // הסרת הרישום כדי למנוע דליפת זיכרון
+            if (_courierId.HasValue)
+            {
+                try
+                {
+                    _bl.Courier.RemoveObserver(_courierId.Value, courierObserver);
+                }
+                catch { }
+            }
+        }
     }
 }
