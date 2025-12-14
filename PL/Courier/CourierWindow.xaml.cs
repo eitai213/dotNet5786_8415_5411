@@ -16,10 +16,11 @@ namespace PL.Courier
         {
             InitializeComponent();
 
+            // populate ComboBox source with all TransportType enum values so selection works and refresh reflects choice
+            TransportTypes = Enum.GetValues(typeof(TransportType)).Cast<TransportType>().ToList();
+
             _managerId = _bl.Admin.GetConfig().BossId;
             _courierId = courierId;
-
-            TransportTypes = Enum.GetValues(typeof(TransportType)).Cast<TransportType>().ToList();
 
             if (_courierId.HasValue)
                 LoadCourier(_courierId.Value);
@@ -137,7 +138,12 @@ namespace PL.Courier
             TransportType = TransportType.Car;
         }
 
-        private void SaveCourier()
+        /// <summary>
+        /// Save courier. If courier.Id == 0 -> Add.
+        /// If Id != 0 -> try Update; if Update reports not found, call Add.
+        /// Returns true if created, false if updated.
+        /// </summary>
+        private bool SaveCourier()
         {
             var courier = new BO.Courier
             {
@@ -152,10 +158,25 @@ namespace PL.Courier
                 StartTime = DateTime.Now
             };
 
-            if (Id == 0)
+            // New courier (auto id) -> Add
+            if (courier.Id == 0)
+            {
                 _bl.Courier.AddCourier(_managerId, courier);
-            else
+                return true; // created
+            }
+
+            // Existing id -> try update; if not found, add as new with provided id
+            try
+            {
                 _bl.Courier.UpdateCourier(_managerId, courier);
+                return false; // updated
+            }
+            catch (BO.BlDoesNotExistException)
+            {
+                // If update failed because courier not found -> create with provided id
+                _bl.Courier.AddCourier(_managerId, courier);
+                return true; // created
+            }
         }
 
         // ---------------- Event Handlers ----------------
@@ -164,9 +185,9 @@ namespace PL.Courier
         {
             try
             {
-                SaveCourier();
+                bool created = SaveCourier();
 
-                string message = Id == 0
+                string message = created
                     ? "Courier added successfully!"
                     : "Courier updated successfully!";
 

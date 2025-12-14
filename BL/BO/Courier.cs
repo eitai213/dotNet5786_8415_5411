@@ -48,7 +48,7 @@ public class Courier
     /// <summary>
     /// תאריך תחילת עבודה
     /// </summary>
-    public DateTime StartTime { get; init; }
+    public DateTime StartTime { get; set; }
 
 
     /// <summary>

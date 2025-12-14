@@ -4,6 +4,7 @@
              xmlns:local="clr-namespace:PL"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
+    <local:TransportTypeCollection x:Key="TransportTypeCollectionKey" />
         <Style x:Key="NavButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="#FF365F91"/>
             <Setter Property="Foreground" Value="White"/>

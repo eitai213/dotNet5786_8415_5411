@@ -1,2 +1,44 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ArrayOfCourier />
+<ArrayOfCourier>
+  <Courier>
+    <Id>1001</Id>
+    <Name>22שליח 1</Name>
+    <PhoneNumber>0501234567</PhoneNumber>
+    <Email>courier1@mail.com</Email>
+    <Password>1234</Password>
+    <IsActive>true</IsActive>
+    <MaximumDistanceToDelivery>15</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-12-14T16:29:35.9356491+02:00</StartTimeOfWork>
+    <OrderType>Motorcycle</OrderType>
+  </Courier>
+  <Courier>
+    <Id>222</Id>
+    <Name>sdasd</Name>
+    <PhoneNumber>dsad</PhoneNumber>
+    <Email>dsadsa</Email>
+    <Password>asd</Password>
+    <IsActive>true</IsActive>
+    <StartTimeOfWork>2025-12-14T16:42:06.7472951+02:00</StartTimeOfWork>
+    <OrderType>Car</OrderType>
+  </Courier>
+  <Courier>
+    <Id>2222</Id>
+    <Name></Name>
+    <PhoneNumber></PhoneNumber>
+    <Email></Email>
+    <Password></Password>
+    <IsActive>true</IsActive>
+    <StartTimeOfWork>2025-12-14T17:09:33.3978005+02:00</StartTimeOfWork>
+    <OrderType>Car</OrderType>
+  </Courier>
+  <Courier>
+    <Id>0</Id>
+    <Name></Name>
+    <PhoneNumber></PhoneNumber>
+    <Email></Email>
+    <Password></Password>
+    <IsActive>true</IsActive>
+    <StartTimeOfWork>2025-12-14T17:10:50.7900779+02:00</StartTimeOfWork>
+    <OrderType>Foot</OrderType>
+  </Courier>
+</ArrayOfCourier>

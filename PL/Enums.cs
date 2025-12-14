@@ -12,3 +12,5 @@ internal class TransportTypeCollection : IEnumerable
 
     public IEnumerator GetEnumerator() => s_enums.GetEnumerator();
 }
+
+
