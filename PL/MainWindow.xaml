@@ -113,7 +113,7 @@
 
                     <!-- Save / Reload -->
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="RIGHT" Margin="0,6,0,0">
-                        <Button x:Name="BtnSaveConfig" Content="Update Configuration" Width="202" Height="20" Click="BtnSaveConfig_Click"/>
+                        <Button x:Name="BtnSaveConfig" Content="Update Configuration" Margin="10" Width="202" Height="20" Click="BtnSaveConfig_Click"/>
                         <Button Content="Reload Config" Width="120" Height="20" Click="BtnReloadConfig_Click"/>
                     </StackPanel>
 

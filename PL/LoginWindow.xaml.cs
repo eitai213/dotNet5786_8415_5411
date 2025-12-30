@@ -54,5 +54,10 @@ namespace PL
         }
 
         private void Exit_Click(object sender, RoutedEventArgs e) => Close();
+
+        private void fast_manger_login(object sender ,RoutedEventArgs e) {
+            Window Window = new MainWindow();
+            Window.Show();
+        }
     }
 }
