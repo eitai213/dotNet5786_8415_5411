@@ -160,17 +160,15 @@ namespace PL.Courier
 
             if (_courierId.HasValue)
             {
+
                 _bl.Courier.UpdateCourier(_managerId, courier);
+                return false;
             }
             else
             {
-                // מצב הוספה: מחייבים שהמשתמש הזין ID תקין (לא 0)
-                if (Id <= 0)
-                    throw new Exception("Please enter a valid ID (positive number).");
-
                 _bl.Courier.AddCourier(_managerId, courier);
-            else
-                _bl.Courier.UpdateCourier(_managerId, courier);
+                return true;
+            }
         }
 
 

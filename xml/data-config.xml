@@ -1,10 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <config>
-  <NextOrderId>1002</NextOrderId>
+  <NextOrderId>1003</NextOrderId>
   <NextDeliveryId>10000</NextDeliveryId>
-  <Clock>04/01/2026 00:54:28</Clock>
-  <bossId>111111111</bossId>
-  <bossPassword></bossPassword>
+  <Clock>31/12/2025 00:00:13</Clock>
+  <bossId>1234</bossId>
+  <bossPassword>111</bossPassword>
   <companyAdress></companyAdress>
   <Latitude></Latitude>
   <Longtitude></Longtitude>
