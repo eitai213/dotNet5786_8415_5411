@@ -68,7 +68,8 @@ public enum TransportType
     Foot = 0,
     Bicycle = 1,
     Motorcycle = 2,
-    Car = 3
+    Car = 3,
+    All=4,
 }
 
 public enum BurgerOrderType
@@ -91,4 +92,4 @@ public enum CourierSortField
 {
     byId = 0 , byName = 1 , byDistance = 2
 }
-public enum TimeUnit { MINUTE, HOUR, DAY }
+public enum TimeUnit { MINUTE, HOUR, DAY, YEAR }

@@ -2,26 +2,38 @@
 <ArrayOfOrder>
   <Order>
     <Id>1000</Id>
-    <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription></OrderVerbalDscription>
-    <address></address>
-    <Latitude>0</Latitude>
-    <Longitude>0</Longitude>
-    <OrdererFullName></OrdererFullName>
-    <OrdererPhoneNumber></OrdererPhoneNumber>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Double Burger</OrderVerbalDscription>
+    <address>תל אביב, דיזנגוף 100</address>
+    <Latitude>32.08</Latitude>
+    <Longitude>34.78</Longitude>
+    <OrdererFullName>דני</OrdererFullName>
+    <OrdererPhoneNumber>0500000001</OrdererPhoneNumber>
     <OrderWeight>0.5</OrderWeight>
-    <OrderTimeStart>2026-01-04T00:56:28</OrderTimeStart>
+    <OrderTimeStart>2025-12-14T15:50:16.1361257+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1001</Id>
     <OrderType>Fries</OrderType>
-    <OrderVerbalDscription></OrderVerbalDscription>
-    <address></address>
-    <Latitude>0</Latitude>
-    <Longitude>0</Longitude>
-    <OrdererFullName></OrdererFullName>
-    <OrdererPhoneNumber></OrdererPhoneNumber>
-    <OrderWeight>0.5</OrderWeight>
-    <OrderTimeStart>2026-01-04T00:56:28</OrderTimeStart>
+    <OrderVerbalDscription>Large Fries</OrderVerbalDscription>
+    <address>הרצליה, בן גוריון 25</address>
+    <Latitude>32.16</Latitude>
+    <Longitude>34.82</Longitude>
+    <OrdererFullName>מיכל</OrdererFullName>
+    <OrdererPhoneNumber>0500000002</OrdererPhoneNumber>
+    <OrderWeight>0.3</OrderWeight>
+    <OrderTimeStart>2025-12-14T16:00:16.139441+02:00</OrderTimeStart>
+  </Order>
+  <Order>
+    <Id>1002</Id>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Single Burger</OrderVerbalDscription>
+    <address>רמת גן, ביאליק 10</address>
+    <Latitude>32.07</Latitude>
+    <Longitude>34.81</Longitude>
+    <OrdererFullName>אורן</OrdererFullName>
+    <OrdererPhoneNumber>0500000003</OrdererPhoneNumber>
+    <OrderWeight>0.4</OrderWeight>
+    <OrderTimeStart>2025-12-14T16:10:16.1522414+02:00</OrderTimeStart>
   </Order>
 </ArrayOfOrder>

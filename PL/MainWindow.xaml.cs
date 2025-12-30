@@ -1,52 +1,79 @@
 ﻿using System;
+using System.Linq;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Threading;
-using BO;                 // 👈 חשוב! כדי להשתמש ב-BO.Config בלי בלבול
+using BO;
 
 namespace PL
 {
     public partial class MainWindow : Window
     {
         private readonly BlApi.IBl _bl = BlApi.Factory.Get;
-        private readonly DispatcherTimer _clockTimer = new DispatcherTimer();
 
         public MainWindow()
         {
             InitializeComponent();
-            InitClock();
-            LoadConfigData();
+            Loaded += MainWindow_OnLoaded;
         }
 
-        /// <summary>
-        /// מציג את השעון הלוגי של המערכת (לא DateTime.Now)
-        /// בעזרת IAdmin.GetClock
-        /// </summary>
-        private void InitClock()
+        // Loaded event handler — runs once when the Window is fully loaded
+        private void MainWindow_OnLoaded(object? sender, RoutedEventArgs e)
         {
-            _clockTimer.Interval = TimeSpan.FromSeconds(1);
-            _clockTimer.Tick += (s, e) =>
+            // 1) set CurrentTime from BL Admin
+            CurrentTime = _bl.Admin.GetClock();
+
+            // 2) set Configuration from BL Admin
+            Configuration = _bl.Admin.GetConfig();
+
+            // 3) register observers through Admin interface
+            try
             {
-                DateTime logicalClock = _bl.Admin.GetClock();
-                ClockText.Text = logicalClock.ToString("dd/MM/yyyy HH:mm:ss");
-            };
-            _clockTimer.Start();
+                _bl.Admin.AddClockObserver(clockObserver);
+            }
+            catch (Exception)
+            {
+                // swallow or log — observer registration should not crash UI load
+            }
+
+            try
+            {
+                _bl.Admin.AddConfigObserver(configObserver);
+            }
+            catch (Exception)
+            {
+                // swallow or log
+            }
         }
 
-        /// <summary>
-        /// טוען את כל נתוני ה-Config דרך IAdmin.GetConfig
-        /// ומציג אותם בבקרי המסך.
-        /// </summary>
-        private void LoadConfigData()
+        public DateTime CurrentTime
         {
-            BO.Config cfg = _bl.Admin.GetConfig();
-
-            BossIdText.Text = cfg.BossId.ToString();
-            CompanyAddressText.Text = cfg.CompanyAddress ?? "Not defined";
-            LocationText.Text = $"{cfg.Latitude ?? 0:F4}, {cfg.Longitude ?? 0:F4}";
-            MaxTimeText.Text = $"{cfg.MaxTimeSupplyRange.TotalMinutes} min";
-            SpeedText.Text = $"{cfg.AverageCarSpeed} km/h";
-            RiskRangeText.Text = $"{cfg.RiskRange.TotalMinutes} min";
+            get { return (DateTime)GetValue(CurrentTimeProperty); }
+            set { SetValue(CurrentTimeProperty, value); }
         }
+
+        public static readonly DependencyProperty CurrentTimeProperty =
+            DependencyProperty.Register(
+                "CurrentTime",
+                typeof(DateTime),
+                typeof(MainWindow),
+                new PropertyMetadata(DateTime.MinValue));
+
+        // ------- New DependencyProperty: Configuration (BO.Config) -------
+
+        public BO.Config Configuration
+        {
+            get => (BO.Config)GetValue(ConfigurationProperty);
+            set => SetValue(ConfigurationProperty, value);
+        }
+
+        public static readonly DependencyProperty ConfigurationProperty =
+            DependencyProperty.Register(
+                nameof(Configuration),
+                typeof(BO.Config),
+                typeof(MainWindow));
+
+        // ---------------- UI handlers / helpers ----------------
 
         private void BtnCouriers_Click(object sender, RoutedEventArgs e)
         {
@@ -64,7 +91,199 @@ namespace PL
         {
             var win = new Config.ConfigWindow();
             win.ShowDialog();
-            LoadConfigData();
+
+            // reload configuration after config window closed (in case changed)
+            Configuration = _bl.Admin.GetConfig();
         }
+
+        // --- Clock control buttons handlers ---
+
+        private void BtnAdvanceMinute_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                _bl.Admin.ForwardClock(TimeUnit.MINUTE);
+                RefreshClockDisplay();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to advance clock: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void BtnAdvanceHour_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                _bl.Admin.ForwardClock(TimeUnit.HOUR);
+                RefreshClockDisplay();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to advance clock: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void BtnAdvanceDay_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                _bl.Admin.ForwardClock(TimeUnit.DAY);
+                RefreshClockDisplay();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to advance clock: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void BtnAdvanceYear_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                _bl.Admin.ForwardClock(TimeUnit.YEAR);
+                RefreshClockDisplay();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to advance clock by year: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void RefreshClockDisplay()
+        {
+            var logicalClock = _bl.Admin.GetClock();
+            CurrentTime = logicalClock;
+
+        }
+
+        // --- Configuration buttons: Save / Reload ---
+
+        private void BtnSaveConfig_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (Configuration == null)
+                    throw new InvalidOperationException("Configuration is null.");
+
+                // persist configuration to DAL via BL
+                _bl.Admin.SetConfig(Configuration);
+
+                // read back authoritative config from DAL to refresh bindings
+                Configuration = _bl.Admin.GetConfig();
+
+                MessageBox.Show("Configuration updated successfully.", "Configuration", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to save configuration: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void BtnReloadConfig_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Configuration = _bl.Admin.GetConfig();
+                MessageBox.Show("Configuration reloaded from data store.", "Configuration", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to reload configuration: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        // --- Reset / Initialize DB handlers ---
+
+        private void BtnResetDB_Click(object sender, RoutedEventArgs e)
+        {
+            var result = MessageBox.Show("האם אתה בטוח שברצונך לאפס את מסד הנתונים? פעולה זו תמחק נתונים קיימים.", "Confirm Reset DB", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+            if (result != MessageBoxResult.Yes) return;
+
+            // change cursor to wait
+            var previousCursor = Mouse.OverrideCursor;
+            try
+            {
+                Mouse.OverrideCursor = Cursors.Wait;
+
+                // close all other windows except main
+                var others = Application.Current.Windows.Cast<Window>().Where(w => w != this).ToList();
+                foreach (var w in others)
+                    w.Close();
+
+                // call BL reset
+                _bl.Admin.ResetDB();
+
+                // refresh UI state
+                Configuration = _bl.Admin.GetConfig();
+                RefreshClockDisplay();
+
+                MessageBox.Show("Database reset completed.", "Reset DB", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to reset database: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            finally
+            {
+                Mouse.OverrideCursor = previousCursor;
+            }
+        }
+
+        private void BtnInitializeDB_Click(object sender, RoutedEventArgs e)
+        {
+            var result = MessageBox.Show("האם אתה בטוח שברצונך לאתחל את מסד הנתונים עם נתוני דמו? פעולה זו תחליף את התוכן הנוכחי.", "Confirm Initialize DB", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (result != MessageBoxResult.Yes) return;
+
+            // change cursor to wait
+            var previousCursor = Mouse.OverrideCursor;
+            try
+            {
+                Mouse.OverrideCursor = Cursors.Wait;
+
+                // close all other windows except main
+                var others = Application.Current.Windows.Cast<Window>().Where(w => w != this).ToList();
+                foreach (var w in others)
+                    w.Close();
+
+                // call BL initialize
+                _bl.Admin.InitializeDB();
+
+                // refresh UI state
+                Configuration = _bl.Admin.GetConfig();
+                RefreshClockDisplay();
+
+                MessageBox.Show("Database initialized with demo data.", "Initialize DB", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to initialize database: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            finally
+            {
+                Mouse.OverrideCursor = previousCursor;
+            }
+        }
+
+        private void clockObserver()
+        {
+            CurrentTime = _bl.Admin.GetClock();
+        }
+
+        private void configObserver()
+        {
+            Configuration = _bl.Admin.GetConfig();
+        }
+
+        // מתודה זו תופעל ברגע שהמשתמש לוחץ על ה-X או סוגר את החלון
+        private void Window_Closed(object sender, EventArgs e)
+        {
+            // הסרת הרישום מהשעון - מפסיקים להאזין לשינויי זמן
+            _bl.Admin.RemoveClockObserver(clockObserver);
+
+            // הסרת הרישום מהקונפיגורציה - מפסיקים להאזין לשינויי הגדרות
+            _bl.Admin.RemoveConfigObserver(configObserver);
+        }
+
     }
 }

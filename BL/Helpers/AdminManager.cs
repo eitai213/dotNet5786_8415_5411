@@ -93,6 +93,7 @@ internal static class AdminManager
                 TimeUnit.MINUTE => newTime.AddMinutes(1),
                 TimeUnit.HOUR => newTime.AddHours(1),
                 TimeUnit.DAY => newTime.AddDays(1),
+                TimeUnit.YEAR => newTime.AddYears(1),
                 _ => newTime
             };
             CourierManager.PeriodicCouriersUpdates(s_dal.Config.Clock, newTime);

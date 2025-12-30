@@ -16,10 +16,11 @@ namespace PL.Courier
         {
             InitializeComponent();
 
+            // populate ComboBox source with all TransportType enum values so selection works and refresh reflects choice
+            TransportTypes = Enum.GetValues(typeof(TransportType)).Cast<TransportType>().ToList();
+
             _managerId = _bl.Admin.GetConfig().BossId;
             _courierId = courierId;
-
-            TransportTypes = Enum.GetValues(typeof(TransportType)).Cast<TransportType>().ToList();
 
             if (_courierId.HasValue)
                 LoadCourier(_courierId.Value);
@@ -137,7 +138,12 @@ namespace PL.Courier
             TransportType = TransportType.Car;
         }
 
-        private void SaveCourier()
+        /// <summary>
+        /// Save courier. If courier.Id == 0 -> Add.
+        /// If Id != 0 -> try Update; if Update reports not found, call Add.
+        /// Returns true if created, false if updated.
+        /// </summary>
+        private bool SaveCourier()
         {
             var courier = new BO.Courier
             {
@@ -163,7 +169,8 @@ namespace PL.Courier
                     throw new Exception("Please enter a valid ID (positive number).");
 
                 _bl.Courier.AddCourier(_managerId, courier);
-            }
+            else
+                _bl.Courier.UpdateCourier(_managerId, courier);
         }
 
 
@@ -173,9 +180,9 @@ namespace PL.Courier
         {
             try
             {
-                SaveCourier();
+                bool created = SaveCourier();
 
-                string message = Id == 0
+                string message = created
                     ? "Courier added successfully!"
                     : "Courier updated successfully!";
 
@@ -208,6 +215,47 @@ namespace PL.Courier
         {
             if (sender is System.Windows.Controls.PasswordBox pb)
                 Password = pb.Password;
+        }
+
+        // ---------------- Observer Implementation (Stage 5) ----------------
+
+        // 1. מתודת ההשקפה - תיקרא אוטומטית כשיש שינוי ב-BL
+        private void courierObserver()
+        {
+            // אם אנחנו במצב עדכון (יש ID), טען מחדש את הנתונים
+            if (_courierId.HasValue)
+            {
+                // שימוש ב-Dispatcher כדי לעדכן את ה-UI מתהליכון אחר
+                Dispatcher.Invoke(() => LoadCourier(_courierId.Value));
+            }
+        }
+
+        // 2. רישום לאירוע טעינת המסך
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            // נרשמים להאזנה רק אם אנחנו במצב עדכון (יש ID קיים)
+            if (_courierId.HasValue)
+            {
+                try
+                {
+                    _bl.Courier.AddObserver(_courierId.Value, courierObserver);
+                }
+                catch { }
+            }
+        }
+
+        // 3. רישום לאירוע סגירת המסך
+        private void Window_Closed(object sender, EventArgs e)
+        {
+            // הסרת הרישום כדי למנוע דליפת זיכרון
+            if (_courierId.HasValue)
+            {
+                try
+                {
+                    _bl.Courier.RemoveObserver(_courierId.Value, courierObserver);
+                }
+                catch { }
+            }
         }
     }
 }
