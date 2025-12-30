@@ -1,2 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ArrayOfCourier />
+<ArrayOfCourier>
+  <Courier>
+    <Id>10</Id>
+    <Name></Name>
+    <PhoneNumber></PhoneNumber>
+    <Email></Email>
+    <Password></Password>
+    <IsActive>true</IsActive>
+    <StartTimeOfWork>2025-12-30T21:02:32.298525+02:00</StartTimeOfWork>
+    <OrderType>Car</OrderType>
+  </Courier>
+</ArrayOfCourier>

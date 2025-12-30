@@ -152,11 +152,20 @@ namespace PL.Courier
                 StartTime = DateTime.Now
             };
 
-            if (Id == 0)
-                _bl.Courier.AddCourier(_managerId, courier);
-            else
+            if (_courierId.HasValue)
+            {
                 _bl.Courier.UpdateCourier(_managerId, courier);
+            }
+            else
+            {
+                // מצב הוספה: מחייבים שהמשתמש הזין ID תקין (לא 0)
+                if (Id <= 0)
+                    throw new Exception("Please enter a valid ID (positive number).");
+
+                _bl.Courier.AddCourier(_managerId, courier);
+            }
         }
+
 
         // ---------------- Event Handlers ----------------
 

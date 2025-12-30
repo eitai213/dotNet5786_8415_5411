@@ -1,2 +1,27 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ArrayOfOrder />
+<ArrayOfOrder>
+  <Order>
+    <Id>1000</Id>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription></OrderVerbalDscription>
+    <address></address>
+    <Latitude>0</Latitude>
+    <Longitude>0</Longitude>
+    <OrdererFullName></OrdererFullName>
+    <OrdererPhoneNumber></OrdererPhoneNumber>
+    <OrderWeight>0.5</OrderWeight>
+    <OrderTimeStart>2026-01-04T00:56:28</OrderTimeStart>
+  </Order>
+  <Order>
+    <Id>1001</Id>
+    <OrderType>Fries</OrderType>
+    <OrderVerbalDscription></OrderVerbalDscription>
+    <address></address>
+    <Latitude>0</Latitude>
+    <Longitude>0</Longitude>
+    <OrdererFullName></OrdererFullName>
+    <OrdererPhoneNumber></OrdererPhoneNumber>
+    <OrderWeight>0.5</OrderWeight>
+    <OrderTimeStart>2026-01-04T00:56:28</OrderTimeStart>
+  </Order>
+</ArrayOfOrder>
