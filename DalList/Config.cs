@@ -16,8 +16,8 @@ public static class Config
     internal static int NextDeliveryId { get => nextDeliveryId++; }
     internal static DateTime Clock { get; set; } = DateTime.Now;
 
-    internal static int bossId { get; set; } = 111111111;
-    internal static string bossPassword { get; set; } = "69";
+    internal static int bossId { get; set; } = 1234;
+    internal static string bossPassword { get; set; } = "123";
 
     internal static string? companyAdress { get; set; } = "jerusalem, 21 havad halumi street";
     internal static double? Latitude { get; set; } = 31.76495100094258;

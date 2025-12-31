@@ -6,6 +6,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Xml.Serialization;
 
 namespace PL.Courier
 {
@@ -13,7 +14,7 @@ namespace PL.Courier
     {
         // גישה לשכבת ה-BL
         private static readonly BlApi.IBl s_bl = BlApi.Factory.Get;
-        private readonly int _managerId;
+        private readonly int _managerId = s_bl.Admin.GetConfig().BossId;
 
         public CourierListWindow()
         {

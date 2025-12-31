@@ -1,0 +1,12 @@
+﻿<Window x:Class="PL.CourierDashboard.CourierAreaWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Courier Area" Height="150" Width="280"
+        WindowStartupLocation="CenterScreen"
+        DataContext="{Binding RelativeSource={RelativeSource Self}}">
+    <Grid Margin="18">
+        <TextBlock FontSize="16"
+                   Text="{Binding CourierId, StringFormat=Welcome courier #{0}}"
+                   VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    </Grid>
+</Window>

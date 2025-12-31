@@ -46,8 +46,7 @@
 
                     <TextBlock Text="ID:"/>
                     <TextBox Margin="5"
-                             Text="{Binding Id, Mode=TwoWay}"
-                             IsReadOnly="False"/>
+                             Text="{Binding Id, Mode=TwoWay}"/>
 
                     <TextBlock Text="Full Name:"/>
                     <TextBox Margin="5"

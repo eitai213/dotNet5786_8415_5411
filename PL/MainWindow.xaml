@@ -34,7 +34,6 @@
 
                 <Button x:Name="BtnCouriers" Content="Couriers 🚚" Style="{StaticResource NavButtonStyle}" Click="BtnCouriers_Click"/>
                 <Button x:Name="BtnOrders" Content="Orders 📦" Style="{StaticResource NavButtonStyle}" Click="BtnOrders_Click"/>
-                <Button Content="Settings ⚙️" Style="{StaticResource NavButtonStyle}" Click="BtnConfig_Click"/>
 
                 <StackPanel VerticalAlignment="Bottom" Margin="0,60,0,0">
                     <TextBlock Text="© TalBazBurger" Foreground="White" FontSize="12" HorizontalAlignment="Center" />
@@ -52,21 +51,21 @@
             </Grid.RowDefinitions>
 
             <!-- HEADER BAR -->
-            <Border Background="White" CornerRadius="10" Margin="0,0,0,10" Padding="10">
+            <Border Background="White" CornerRadius="10" Padding="10">
                 <DockPanel>
                     <TextBlock Text="TalBazBurger Management Dashboard" 
                                FontSize="26" FontWeight="Bold"
                                VerticalAlignment="Center"
                                Foreground="#223A5E" Margin="20,0,70,0"/>
 
-                    <Button Content="Reset DB" DockPanel.Dock="Left" Width="100" Click="BtnResetDB_Click" />
-                    <Button Content="Initialize DB" DockPanel.Dock="Right" Width="100" Click="BtnInitializeDB_Click" />
+                    <Button Content="Reset DB" DockPanel.Dock="Left" Width="100" Click="BtnResetDB_Click" Style="{StaticResource NavButtonStyle}" />
+                    <Button Content="Initialize DB" DockPanel.Dock="Right" Width="100" Click="BtnInitializeDB_Click" Style="{StaticResource NavButtonStyle}" />
                 </DockPanel>
             </Border>
 
             <!-- DASHBOARD CONTENT -->
-            <Border Grid.Row="1" Background="White" CornerRadius="10" Padding="30" >
-                <StackPanel>
+            <Border Grid.Row="1" Background="White" CornerRadius="10" Padding="30" Margin="0,10,0,6" >
+                <StackPanel Margin="0,-20,0,0">
                     <TextBlock Text="System Overview" FontSize="20" FontWeight="Bold" Foreground="#223A5E" Margin="0,0,0,20"/>
 
                     <UniformGrid Columns="2" Rows="3" Margin="0,0,0,20">
@@ -114,7 +113,7 @@
 
                     <!-- Save / Reload -->
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="RIGHT" Margin="0,6,0,0">
-                        <Button x:Name="BtnSaveConfig" Content="Update Configuration" Width="200" Height="20" Click="BtnSaveConfig_Click"/>
+                        <Button x:Name="BtnSaveConfig" Content="Update Configuration" Margin="10" Width="202" Height="20" Click="BtnSaveConfig_Click"/>
                         <Button Content="Reload Config" Width="120" Height="20" Click="BtnReloadConfig_Click"/>
                     </StackPanel>
 

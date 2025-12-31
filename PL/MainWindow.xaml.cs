@@ -87,14 +87,6 @@ namespace PL
             win.ShowDialog();
         }
 
-        private void BtnConfig_Click(object sender, RoutedEventArgs e)
-        {
-            var win = new Config.ConfigWindow();
-            win.ShowDialog();
-
-            // reload configuration after config window closed (in case changed)
-            Configuration = _bl.Admin.GetConfig();
-        }
 
         // --- Clock control buttons handlers ---
 

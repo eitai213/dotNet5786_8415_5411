@@ -158,26 +158,19 @@ namespace PL.Courier
                 StartTime = DateTime.Now
             };
 
-            // New courier (auto id) -> Add
-            if (courier.Id == 0)
+            if (_courierId.HasValue)
             {
-                _bl.Courier.AddCourier(_managerId, courier);
-                return true; // created
-            }
 
-            // Existing id -> try update; if not found, add as new with provided id
-            try
-            {
                 _bl.Courier.UpdateCourier(_managerId, courier);
-                return false; // updated
+                return false;
             }
-            catch (BO.BlDoesNotExistException)
+            else
             {
-                // If update failed because courier not found -> create with provided id
                 _bl.Courier.AddCourier(_managerId, courier);
-                return true; // created
+                return true;
             }
         }
+
 
         // ---------------- Event Handlers ----------------
 
