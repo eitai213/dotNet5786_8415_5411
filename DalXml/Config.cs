@@ -132,8 +132,8 @@ internal static class Config
 
         // כתובת/מיקום חברה
         companyAdress = null;
-        Latitude = null;
-        Longtitude = null;
+        Latitude = 32;
+        Longtitude = 34;
         MaxAirDistance = null;
 
         // מהירויות ממוצעות
