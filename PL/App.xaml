@@ -9,6 +9,7 @@
         <local:TransportTypeCollection x:Key="TransportTypeCollectionKey"/>
 
         <converters:LateToColorConverter x:Key="LateToColorConverter"/>
+        <converters:NotNullToVisibilityConverter x:Key="NotNullToVisibilityConverter"/>
 
         <Style x:Key="NavButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="#FF365F91"/>

@@ -1,12 +1,75 @@
 ﻿<Window x:Class="PL.CourierDashboard.CourierAreaWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Courier Area" Height="150" Width="280"
+        xmlns:pl="clr-namespace:PL"
+        Title="TalBazBurger - Courier Area" Height="650" Width="500"
         WindowStartupLocation="CenterScreen"
         DataContext="{Binding RelativeSource={RelativeSource Self}}">
-    <Grid Margin="18">
-        <TextBlock FontSize="16"
-                   Text="{Binding CourierId, StringFormat=Welcome courier #{0}}"
-                   VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+            <TextBlock Text="Courier Dashboard" FontSize="24" FontWeight="Bold" Foreground="#2C3E50"/>
+            <Separator Height="2" Background="#BDC3C7" Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <GroupBox Grid.Row="1" Header="My Personal Details" Padding="10" Margin="0,0,0,15">
+            <StackPanel>
+                <UniformGrid Columns="2" Margin="0,5">
+                    <TextBlock Text="Name:" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding CurrentCourier.Name}" FontWeight="SemiBold"/>
+
+                    <TextBlock Text="Transport Type:" VerticalAlignment="Center" Margin="0,5"/>
+                    <ComboBox ItemsSource="{Binding Source={StaticResource TransportTypeCollectionKey}}"
+                              SelectedItem="{Binding CurrentCourier.TransportType, Mode=TwoWay}"
+                              IsEnabled="{Binding HasNoActiveOrder}"/>
+
+                    <TextBlock Text="Max Distance (km):" VerticalAlignment="Center" Margin="0,5"/>
+                    <TextBox Text="{Binding CurrentCourier.MaxDistance, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                </UniformGrid>
+                <Button Content="Update Details" HorizontalAlignment="Right" Width="120" Margin="0,10,0,0"
+                        Click="UpdateDetails_Click"/>
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Grid.Row="2" Header="Order In Progress" Padding="10" 
+                  Visibility="{Binding CurrentCourier.CurrentOrder, Converter={StaticResource NotNullToVisibilityConverter}}">
+            <StackPanel>
+                <UniformGrid Columns="2">
+                    <TextBlock Text="Order ID:"/>
+                    <TextBlock Text="{Binding CurrentCourier.CurrentOrder.OrderId}" FontWeight="Bold"/>
+
+                    <TextBlock Text="Customer:"/>
+                    <TextBlock Text="{Binding CurrentCourier.CurrentOrder.CustomerName}"/>
+
+                    <TextBlock Text="Address:"/>
+                    <TextBlock Text="{Binding CurrentCourier.CurrentOrder.DeliveryAddress}" TextWrapping="Wrap"/>
+
+                    <TextBlock Text="Expected Delivery:"/>
+                    <TextBlock Text="{Binding CurrentCourier.CurrentOrder.ExpectedSupplyTime, StringFormat=t}"/>
+                </UniformGrid>
+
+                <TextBlock Text="Delivery Status:" Margin="0,15,0,5" FontWeight="SemiBold"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Content="✅ Finish Delivery" Width="150" Height="35" Margin="5" 
+                            Background="#27AE60" Foreground="White"/>
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+
+        <UniformGrid Grid.Row="3" Columns="2" Margin="0,15,0,0">
+            <Button Content="Select New Order" Height="45" Margin="5"
+                    IsEnabled="{Binding CanSelectOrder}"
+                    Click="OpenSelectOrder_Click" Style="{StaticResource NavButtonStyle}"/>
+
+            <Button Content="Delivery History" Height="45" Margin="5"
+                    Click="OpenHistory_Click" Style="{StaticResource NavButtonStyle}"/>
+        </UniformGrid>
     </Grid>
 </Window>
