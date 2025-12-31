@@ -1,13 +1,25 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ArrayOfCourier>
   <Courier>
-    <Id>0</Id>
-    <Name>dasdsa</Name>
-    <PhoneNumber></PhoneNumber>
-    <Email>dsa</Email>
-    <Password></Password>
+    <Id>1002</Id>
+    <Name>2</Name>
+    <PhoneNumber>0507654321</PhoneNumber>
+    <Email>courier2@mail.com</Email>
+    <Password>abcd</Password>
     <IsActive>true</IsActive>
-    <StartTimeOfWork>2025-12-31T12:21:03.7499918+02:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>10</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-12-31T13:45:20.2614506+02:00</StartTimeOfWork>
     <OrderType>Car</OrderType>
+  </Courier>
+  <Courier>
+    <Id>1001</Id>
+    <Name>שלשול</Name>
+    <PhoneNumber>0501234567</PhoneNumber>
+    <Email>courier1@mail.com</Email>
+    <Password>1234</Password>
+    <IsActive>true</IsActive>
+    <MaximumDistanceToDelivery>15</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-12-31T13:55:45.26424+02:00</StartTimeOfWork>
+    <OrderType>Foot</OrderType>
   </Courier>
 </ArrayOfCourier>

@@ -3,7 +3,9 @@
 using DO;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
+using System.Threading.Tasks;
 using System.Xml;
 using System.Xml.Linq;
 using System.Xml.Serialization;
@@ -114,7 +116,7 @@ internal static class XMLTools
     public static void SetConfigDateVal(string xmlFileName, string elemName, DateTime elemVal)
     {
         XElement root = XMLTools.LoadListFromXMLElement(xmlFileName);
-        root.Element(elemName)?.SetValue((elemVal).ToString());
+        root.Element(elemName)?.SetValue(elemVal.ToString("o")); // ISO 8601 round-trip
         XMLTools.SaveListToXMLElement(root, xmlFileName);
     }
  
@@ -188,8 +190,16 @@ internal static class XMLTools
     #region ExtensionFuctions
     public static T? ToEnumNullable<T>(this XElement element, string name) where T : struct, Enum =>
         Enum.TryParse<T>((string?)element.Element(name), out var result) ? (T?)result : null;
-    public static DateTime? ToDateTimeNullable(this XElement element, string name) =>
-        DateTime.TryParse((string?)element.Element(name), out var result) ? (DateTime?)result : null;
+    public static DateTime? ToDateTimeNullable(this XElement element, string name)
+    {
+        var s = (string?)element.Element(name);
+        if (string.IsNullOrWhiteSpace(s)) return null;
+        // try round-trip first, then invariant, then current culture as fallback
+        if (DateTime.TryParseExact(s, "o", CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out var r)) return r;
+        if (DateTime.TryParse(s, CultureInfo.InvariantCulture, DateTimeStyles.None, out r)) return r;
+        if (DateTime.TryParse(s, CultureInfo.CurrentCulture, DateTimeStyles.None, out r)) return r;
+        return null;
+    }
     public static double? ToDoubleNullable(this XElement element, string name) =>
         double.TryParse((string?)element.Element(name), out var result) ? (double?)result : null;
     public static int? ToIntNullable(this XElement element, string name) =>

@@ -27,6 +27,20 @@ public class CourierInList
     /// </summary>
     public bool IsActive { get; init; }
 
+    //מייל של השליח
+    public string Email { get; set; } = "";
+    /// <summary>
+    /// טלפון של השליח
+    /// </summary>
+    public string PhoneNumber { get; set; } = "";
+
+
+    /// <summary>
+    /// מרחק מקסימלי עבורו השליח עושה משלוחים
+    /// </summary>
+    public double? MaxDistance { get; set; } = 67;
+
+
     /// <summary>
     /// סוג השילוח (כלי רכב)
     /// (לקוח מ-DO.Courier)

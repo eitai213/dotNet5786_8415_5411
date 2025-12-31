@@ -37,10 +37,14 @@
 
             <TextBlock Text="Sort by Something:" VerticalAlignment="Center" Margin="10,0,10,0"/>
 
-            <ComboBox ItemsSource="{Binding Source={StaticResource TransportTypeCollectionKey}}"
-              SelectedValue="{Binding SelectedTransportType, Mode=TwoWay}"
-             Width="200" Margin="0,0,10,0" 
-              SelectionChanged="ComboBoxTransportType_SelectionChanged"/>
+            <ComboBox Width="200"
+            SelectionChanged="ComboBoxIsActive_SelectionChanged"
+            SelectedIndex="0">
+            <ComboBoxItem Content="All"/>
+            <ComboBoxItem Content="Active"/>
+            <ComboBoxItem Content="Inactive"/>
+            </ComboBox>
+
             
             <Button Content="➕ Add Courier"
                     Width="140" Margin="5"

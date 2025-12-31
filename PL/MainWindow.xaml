@@ -34,8 +34,9 @@
 
                 <Button x:Name="BtnCouriers" Content="Couriers 🚚" Style="{StaticResource NavButtonStyle}" Click="BtnCouriers_Click"/>
                 <Button x:Name="BtnOrders" Content="Orders 📦" Style="{StaticResource NavButtonStyle}" Click="BtnOrders_Click"/>
-                <Border Background="#523A5f" CornerRadius="8" Padding="12" Margin="0,18,0,0" BorderBrush="#E3E8EE" BorderThickness="1">
-                    <StackPanel VerticalAlignment="Bottom" Margin="0,60,0,0">
+                
+                <Border Background="#2F455F" CornerRadius="8" Padding="7" Margin="0,20,0,0" BorderBrush="#E3E8EE" BorderThickness="1">
+                    <StackPanel VerticalAlignment="Bottom" Margin="0,0,0,0">
                     <TextBlock Text="Order Summary by Status:" Foreground="White" FontSize="15" HorizontalAlignment="Center" />
                     <TextBlock Text="Open:" Foreground="White" FontSize="12" HorizontalAlignment="left" />
                     <TextBlock Text="InProgress:" Foreground="White" FontSize="12" HorizontalAlignment="left" />
@@ -45,7 +46,7 @@
                 </StackPanel>
                     </Border>
                 
-                <StackPanel VerticalAlignment="Bottom" Margin="0,145,0,0">
+                <StackPanel VerticalAlignment="Bottom" Margin="0,20,0,0">
                     <TextBlock Text="© TalBazBurger" Foreground="White" FontSize="12" HorizontalAlignment="Center" />
                 </StackPanel>
             </StackPanel>
