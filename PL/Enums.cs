@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 namespace PL;
 
-internal class TransportTypeCollection : IEnumerable
+public class TransportTypeCollection : IEnumerable
 {
     // משתנה סטטי שמחזיק את כל ערכי ה-Enum
     static readonly IEnumerable<BO.TransportType> s_enums =

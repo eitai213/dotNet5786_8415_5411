@@ -4,206 +4,185 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Input;
-using System.Xml.Serialization;
 
 namespace PL.Courier
 {
     public partial class CourierListWindow : Window
     {
-        // גישה לשכבת ה-BL
-        private static readonly BlApi.IBl s_bl = BlApi.Factory.Get;
-        private readonly int _managerId = s_bl.Admin.GetConfig().BossId;
+        private static readonly IBl s_bl = BlApi.Factory.Get;
+        private readonly int _managerId;
+        private readonly HashSet<int> _observedCourierIds = new();
 
         public CourierListWindow()
         {
             InitializeComponent();
-
-            // טעינת מזהה המנהל מהקונפיגורציה
             _managerId = s_bl.Admin.GetConfig().BossId;
         }
 
-        // ---------------- Dependency Properties ----------------
-
-        // 1. תכונת התלות שמחזיקה את הרשימה (מקושרת ל-DataGrid ב-XAML)
-        public IEnumerable<BO.CourierInList> CourierList
+        public sealed class ActiveFilterOption
         {
-            get { return (IEnumerable<BO.CourierInList>)GetValue(CourierListProperty); }
-            set { SetValue(CourierListProperty, value); }
+            public string Display { get; init; } = "";
+            public bool? Value { get; init; }
         }
 
+        public IReadOnlyList<ActiveFilterOption> ActiveFilterOptions { get; } =
+            new List<ActiveFilterOption>
+            {
+                new ActiveFilterOption { Display = "All", Value = null },
+                new ActiveFilterOption { Display = "Active", Value = true },
+                new ActiveFilterOption { Display = "Inactive", Value = false }
+            };
+
+        public IEnumerable<CourierInList> CourierList
+        {
+            get => (IEnumerable<CourierInList>)GetValue(CourierListProperty);
+            set => SetValue(CourierListProperty, value);
+        }
         public static readonly DependencyProperty CourierListProperty =
-            DependencyProperty.Register("CourierList", typeof(IEnumerable<BO.CourierInList>), typeof(CourierListWindow), new PropertyMetadata(null));
+            DependencyProperty.Register(nameof(CourierList),
+                typeof(IEnumerable<CourierInList>), typeof(CourierListWindow),
+                new PropertyMetadata(null));
 
-        public BO.CourierInList SelectedCourier
+        public CourierInList SelectedCourier
         {
-            get { return (BO.CourierInList)GetValue(SelectedCourierProperty); }
-            set { SetValue(SelectedCourierProperty, value); }
+            get => (CourierInList)GetValue(SelectedCourierProperty);
+            set => SetValue(SelectedCourierProperty, value);
+        }
+        public static readonly DependencyProperty SelectedCourierProperty =
+            DependencyProperty.Register(nameof(SelectedCourier),
+                typeof(CourierInList), typeof(CourierListWindow),
+                new PropertyMetadata(null));
+
+        public TransportType? SelectedTransportType
+        {
+            get => (TransportType?)GetValue(SelectedTransportTypeProperty);
+            set => SetValue(SelectedTransportTypeProperty, value);
+        }
+        public static readonly DependencyProperty SelectedTransportTypeProperty =
+            DependencyProperty.Register(nameof(SelectedTransportType),
+                typeof(TransportType?), typeof(CourierListWindow),
+                new PropertyMetadata(TransportType.All, OnFilterChanged));
+
+        public bool? IsActiveFilter
+        {
+            get => (bool?)GetValue(IsActiveFilterProperty);
+            set => SetValue(IsActiveFilterProperty, value);
+        }
+        public static readonly DependencyProperty IsActiveFilterProperty =
+            DependencyProperty.Register(nameof(IsActiveFilter),
+                typeof(bool?), typeof(CourierListWindow),
+                new PropertyMetadata(null, OnFilterChanged));
+
+        private static void OnFilterChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            var win = (CourierListWindow)d;
+            if (win.IsLoaded)
+                win.RefreshList();
         }
 
-        public static readonly DependencyProperty SelectedCourierProperty =
-            DependencyProperty.Register("SelectedCourier", typeof(BO.CourierInList), typeof(CourierListWindow), new PropertyMetadata(null));
+        private void listObserver()
+        {
+            Dispatcher.Invoke(() => RefreshList());
+        }
 
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            s_bl.Courier.AddObserver(listObserver);
+            EnsureItemObserversRegistered();
+            RefreshList();
+        }
 
-        // 2. תכונה רגילה שמחזיקה את סוג הסינון שנבחר (מקושרת ל-ComboBox)
-        // השתמשנו ב-? כדי ש-null ייחשב כ"הכל"
-        public BO.TransportType? SelectedTransportType { get; set; } = TransportType.All;
+        private void Window_Closed(object sender, EventArgs e)
+        {
+            try { s_bl.Courier.RemoveObserver(listObserver); } catch { }
 
+            foreach (var id in _observedCourierIds.ToList())
+            {
+                try { s_bl.Courier.RemoveObserver(id, listObserver); } catch { }
+                _observedCourierIds.Remove(id);
+            }
+        }
 
-        // ---------------- Methods (Logic) ----------------
+        private void EnsureItemObserversRegistered()
+        {
+            IEnumerable<int> ids;
+            try
+            {
+                ids = s_bl.Courier.GetCouriers(_managerId, null).Select(c => c.Id);
+            }
+            catch
+            {
+                return;
+            }
 
-        // פונקציה ראשית לטעינת וסינון הרשימה
+            var newIds = ids.ToHashSet();
+
+            foreach (var id in newIds.Except(_observedCourierIds))
+            {
+                try { s_bl.Courier.AddObserver(id, listObserver); _observedCourierIds.Add(id); } catch { }
+            }
+
+            foreach (var id in _observedCourierIds.Except(newIds).ToList())
+            {
+                try { s_bl.Courier.RemoveObserver(id, listObserver); } catch { }
+                _observedCourierIds.Remove(id);
+            }
+        }
+
         private void RefreshList()
         {
             try
             {
-                // שליפת כל השליחים מה-BL
-                var tempCouriers = s_bl.Courier.GetCouriers(_managerId);
+                var couriers = s_bl.Courier.GetCouriers(_managerId, IsActiveFilter);
 
-                // ביצוע סינון אם נבחר משהו ספציפי ב-ComboBox
-                // (הנחה: אם SelectedTransportType הוא null, לא מסננים)
-                if (SelectedTransportType != TransportType.All)
-                {
-                    tempCouriers = tempCouriers.Where(c => c.TransportType == SelectedTransportType);
-                }
+                if (SelectedTransportType != null && SelectedTransportType != TransportType.All)
+                    couriers = couriers.Where(c => c.TransportType == SelectedTransportType);
 
-                // עדכון התכונה -> גורם לעדכון אוטומטי במסך
-                CourierList = tempCouriers;
+                CourierList = couriers.ToList();
+                EnsureItemObserversRegistered();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error loading list: {ex.Message}");
+                MessageBox.Show($"Error loading couriers:\n{ex.Message}",
+                    "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
-        // ---------------- Observer Mechanism (Stage 5) ----------------
+        private void RefreshButton_Click(object sender, RoutedEventArgs e) => RefreshList();
 
-        // זו הפונקציה שה-BL יקרא לה כשמשהו משתנה
-        private void listObserver()
+        private void AddButton_Click(object sender, RoutedEventArgs e) => new CourierWindow().Show();
+
+        private void OpenCourier_DoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
-            // חייבים להשתמש ב-Dispatcher כי הקריאה מגיעה מתהליך אחר
-            Dispatcher.Invoke(() => RefreshList());
+            if (SelectedCourier != null)
+                new CourierWindow(SelectedCourier.Id).Show();
         }
 
-        // בעליית המסך - נרשמים לקבלת עדכונים
-        private void Window_Loaded(object sender, RoutedEventArgs e)
-        {
-            s_bl.Courier.AddObserver(listObserver); // רישום
-            RefreshList(); // טעינה ראשונית
-        }
-
-        // בסגירת המסך - מבטלים רישום
-        private void Window_Closed(object sender, EventArgs e)
-        {
-            s_bl.Courier.RemoveObserver(listObserver); // ביטול רישום
-        }
-
-
-        // ---------------- Event Handlers (UI Interactions) ----------------
-
-        // סינון: כשהמשתמש משנה בחירה ב-ComboBox
-        private void ComboBoxTransportType_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            // עדכון משתנה הסינון מתבצע אוטומטית ע"י ה-Binding (אם מוגדר TwoWay)
-            // או שאפשר לקחת ידנית מה-Sender.
-            // כאן נקרא לרענון הרשימה בהתאם לבחירה החדשה
-            RefreshList();
-        }
-
-        // הוספה: פתיחת חלון במצב הוספה
-        private void AddButton_Click(object sender, RoutedEventArgs e)
-        {
-            // שים לב: משתמשים ב-Show ולא ShowDialog כדי לאפשר עבודה במקביל (Observer יעשה את העדכון)
-            new CourierWindow().Show();
-        }
-
-        // עדכון: לחיצה כפולה על שורה
-        private void OpenCourier_DoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            // השורה שנבחרה נכנסת אוטומטית לתוך SelectedItem של ה-DataGrid
-            // (אנחנו מניחים שיש לך DataGrid עם שם ב-XAML או משתמשים ב-sender)
-
-            // דרך אלגנטית: ה-sender הוא ה-DataGrid או ה-ListView
-            var grid = sender as DataGrid;
-            if (grid?.SelectedItem is BO.CourierInList selected)
-            {
-                new CourierWindow(selected.Id).Show();
-            }
-        }
-
-        // מחיקה: כפתור מחיקה (אופציונלי, אם הוספת כפתור כזה לכל שורה או כפתור ראשי)
         private void DeleteButton_Click(object sender, RoutedEventArgs e)
-
         {
-
             if (SelectedCourier == null)
             {
-
                 MessageBox.Show("Please select a courier to delete.", "Info",
-
                     MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
 
+            if (MessageBox.Show($"Delete courier '{SelectedCourier.Name}'?", "Confirm",
+                    MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
                 return;
 
-            }
-
-            if (MessageBox.Show($"Are you sure you want to delete courier '{SelectedCourier.Name}' (ID: {SelectedCourier.Id})?",
-
-                "Confirm Delete", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
-
+            try
             {
-                try
-
-                {
-                    s_bl.Courier.DeleteCourier(_managerId, SelectedCourier.Id);
-
-                    MessageBox.Show("Courier deleted successfully!", "Success",
-
-                        MessageBoxButton.OK, MessageBoxImage.Information);
-                    RefreshList();
-                }
-
-                catch (Exception ex)
-
-                {
-
-                    MessageBox.Show($"Error deleting courier:\n{ex.Message}", "Error",
-
-                        MessageBoxButton.OK, MessageBoxImage.Error);
-
-                }
-
+                s_bl.Courier.DeleteCourier(_managerId, SelectedCourier.Id);
+                RefreshList();
             }
-
-        }
-        // פונקציה לכפתור רענון
-        private void RefreshButton_Click(object sender, RoutedEventArgs e)
-        {
-            RefreshList(); // קריאה לפונקציית העזר שכבר קיימת אצלך
-        }
-
-        // פונקציה לכפתור סגירה
-        private void CloseButton_Click(object sender, RoutedEventArgs e)
-        {
-            Close(); // סגירת החלון הנוכחי
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error deleting courier:\n{ex.Message}",
+                    "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
-
-    private bool? _isActiveFilter = null; // null = הכל
-
-        private void ComboBoxIsActive_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            var text = ((ComboBoxItem)((ComboBox)sender).SelectedItem).Content?.ToString();
-            _isActiveFilter =
-                text == "Active" ? true :
-                text == "Inactive" ? false :
-                (bool?)null;
-
-            RefreshList();
-        }
-
-
-
+        private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
     }
 }
