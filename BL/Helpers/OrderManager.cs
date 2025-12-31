@@ -37,7 +37,7 @@ namespace Helpers
 
                 var list = orders.Select(o => new OrderInList
                 {
-
+                    CustomerName = o.OrdererFullName,
                     DeliveryId = OrderManager.GetDeliveryId(o.Id),
                     OrderId = o.Id,
                     BurgerOrderType = (BurgerOrderType)o.OrderType,
@@ -79,6 +79,7 @@ namespace Helpers
         {
             return new Order
             {
+                
                 Id = o.Id,
                 BurgerOrderType = (BurgerOrderType)o.OrderType,
                 Description = o.OrderVerbalDscription,

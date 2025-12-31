@@ -2,12 +2,12 @@
 <config>
   <NextOrderId>1004</NextOrderId>
   <NextDeliveryId>10000</NextDeliveryId>
-  <Clock>2025-12-31T15:48:28.8951829+02:00</Clock>
+  <Clock>2025-12-31T15:19:00.0903527+02:00</Clock>
   <bossId>1234</bossId>
   <bossPassword>111</bossPassword>
   <companyAdress></companyAdress>
-  <Latitude></Latitude>
-  <Longtitude></Longtitude>
+  <Latitude>32</Latitude>
+  <Longtitude>34</Longtitude>
   <MaxAirDistance></MaxAirDistance>
   <AvrageCarSpeed>50</AvrageCarSpeed>
   <AvrageMCSpeed>45</AvrageMCSpeed>

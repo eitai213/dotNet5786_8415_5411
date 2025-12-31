@@ -8,7 +8,7 @@
     <Password>1234</Password>
     <IsActive>true</IsActive>
     <MaximumDistanceToDelivery>15</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-06-30T15:48:28.9607914+03:00</StartTimeOfWork>
+    <StartTimeOfWork>2025-06-30T15:19:00.1986221+03:00</StartTimeOfWork>
     <OrderType>Motorcycle</OrderType>
   </Courier>
   <Courier>
@@ -19,7 +19,7 @@
     <Password>abcd</Password>
     <IsActive>true</IsActive>
     <MaximumDistanceToDelivery>10</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-12-31T15:49:29.6253201+02:00</StartTimeOfWork>
+    <StartTimeOfWork>2025-09-30T15:19:00.2026876+03:00</StartTimeOfWork>
     <OrderType>Bicycle</OrderType>
   </Courier>
 </ArrayOfCourier>

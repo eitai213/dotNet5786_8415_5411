@@ -8,6 +8,9 @@ using Helpers;
 /// </summary>
 public class OrderInList
 {
+
+    public string? CustomerName { get; set; }
+
     /// <summary>
     /// מספר מזהה רץ של ישות המשלוח (מתוך DO.Delivery)
     /// אם עדיין לא נעשה משלוח - יהיה null
