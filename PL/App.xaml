@@ -5,6 +5,10 @@
              xmlns:converters="clr-namespace:PL.Converters"
              StartupUri="LoginWindow.xaml">
 
+    
+    
+    
+    
     <Application.Resources>
         <local:TransportTypeCollection x:Key="TransportTypeCollectionKey"/>
 
@@ -35,5 +39,7 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        
+        
     </Application.Resources>
 </Application>

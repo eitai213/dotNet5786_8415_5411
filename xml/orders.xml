@@ -36,4 +36,16 @@
     <OrderWeight>0.4</OrderWeight>
     <OrderTimeStart>2025-12-31T15:09:00.2528581+02:00</OrderTimeStart>
   </Order>
+  <Order>
+    <Id>1004</Id>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>דגשגדש</OrderVerbalDscription>
+    <address>גדשגשד</address>
+    <Latitude>22</Latitude>
+    <Longitude>0</Longitude>
+    <OrdererFullName>יוני</OrdererFullName>
+    <OrdererPhoneNumber>dsada</OrdererPhoneNumber>
+    <OrderWeight>0.5</OrderWeight>
+    <OrderTimeStart>2025-12-31T15:19:00.0903527+02:00</OrderTimeStart>
+  </Order>
 </ArrayOfOrder>
