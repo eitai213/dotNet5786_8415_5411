@@ -23,6 +23,9 @@ internal static class CourierManager
                     Id = c.Id,
                     Name = c.Name,
                     IsActive = c.IsActive,
+                    Email = c.Email,
+                    PhoneNumber = c.PhoneNumber,
+                    MaxDistance = c.MaximumDistanceToDelivery,
                     TransportType = (TransportType)c.OrderType,
                     StartTime = c.StartTimeOfWork,
                     TotalLateOrders = CourierManager.TotalLateOrders(c.Id),
@@ -71,26 +74,29 @@ internal static class CourierManager
             throw new BlInvalidActionException("Failed to retrieve courier", ex);
         }
     }
-
     public static void UpdateCourier(int requesterId, Courier courier)
     {
-
         try
         {
             if (requesterId != s_dal.Config.bossId)
                 throw new BlInvalidActionException("Only the manager can update courier");
+
             s_dal.Courier.Update(new DO.Courier(
                 courier.Id, courier.Name, courier.PhoneNumber, courier.Email,
                 courier.Password, courier.IsActive, courier.MaxDistance,
                 courier.StartTime, (DO.TransportType)courier.TransportType
             ));
+
+            // ✅ חשוב: לעדכן גם פריט וגם רשימה
+            Observers.NotifyItemUpdated(courier.Id);
+            Observers.NotifyListUpdated();
         }
         catch (DO.DalDoesNotExistException ex)
         {
             throw new BlDoesNotExistException("Courier not found for update", ex);
         }
-        Observers.NotifyItemUpdated(courier.Id); // stage 5
     }
+
 
     public static void AddCourier(int requesterId, Courier courier)
     {

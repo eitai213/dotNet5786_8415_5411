@@ -1,2 +1,39 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ArrayOfOrder />
+<ArrayOfOrder>
+  <Order>
+    <Id>1000</Id>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Double Burger</OrderVerbalDscription>
+    <address>תל אביב, דיזנגוף 100</address>
+    <Latitude>32.08</Latitude>
+    <Longitude>34.78</Longitude>
+    <OrdererFullName>דני</OrdererFullName>
+    <OrdererPhoneNumber>0500000001</OrdererPhoneNumber>
+    <OrderWeight>0.5</OrderWeight>
+    <OrderTimeStart>2025-12-31T12:29:58.3296564+02:00</OrderTimeStart>
+  </Order>
+  <Order>
+    <Id>1001</Id>
+    <OrderType>Fries</OrderType>
+    <OrderVerbalDscription>Large Fries</OrderVerbalDscription>
+    <address>הרצליה, בן גוריון 25</address>
+    <Latitude>32.16</Latitude>
+    <Longitude>34.82</Longitude>
+    <OrdererFullName>מיכל</OrdererFullName>
+    <OrdererPhoneNumber>0500000002</OrdererPhoneNumber>
+    <OrderWeight>0.3</OrderWeight>
+    <OrderTimeStart>2025-12-31T12:39:58.3357586+02:00</OrderTimeStart>
+  </Order>
+  <Order>
+    <Id>1002</Id>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Single Burger</OrderVerbalDscription>
+    <address>רמת גן, ביאליק 10</address>
+    <Latitude>32.07</Latitude>
+    <Longitude>34.81</Longitude>
+    <OrdererFullName>אורן</OrdererFullName>
+    <OrdererPhoneNumber>0500000003</OrdererPhoneNumber>
+    <OrderWeight>0.4</OrderWeight>
+    <OrderTimeStart>2025-12-31T12:49:58.3598604+02:00</OrderTimeStart>
+  </Order>
+</ArrayOfOrder>

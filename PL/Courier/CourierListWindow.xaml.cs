@@ -188,5 +188,22 @@ namespace PL.Courier
         {
             Close(); // סגירת החלון הנוכחי
         }
+
+
+    private bool? _isActiveFilter = null; // null = הכל
+
+        private void ComboBoxIsActive_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            var text = ((ComboBoxItem)((ComboBox)sender).SelectedItem).Content?.ToString();
+            _isActiveFilter =
+                text == "Active" ? true :
+                text == "Inactive" ? false :
+                (bool?)null;
+
+            RefreshList();
+        }
+
+
+
     }
 }
