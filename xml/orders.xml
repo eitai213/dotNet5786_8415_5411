@@ -1,18 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ArrayOfOrder>
   <Order>
-    <Id>1000</Id>
-    <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Double Burger</OrderVerbalDscription>
-    <address>תל אביב, דיזנגוף 100</address>
-    <Latitude>32.08</Latitude>
-    <Longitude>34.78</Longitude>
-    <OrdererFullName>דני</OrdererFullName>
-    <OrdererPhoneNumber>0500000001</OrdererPhoneNumber>
-    <OrderWeight>0.5</OrderWeight>
-    <OrderTimeStart>2025-12-30T23:30:13.4365784+02:00</OrderTimeStart>
-  </Order>
-  <Order>
     <Id>1001</Id>
     <OrderType>Fries</OrderType>
     <OrderVerbalDscription>Large Fries</OrderVerbalDscription>

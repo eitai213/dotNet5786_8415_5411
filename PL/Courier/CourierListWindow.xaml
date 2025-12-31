@@ -35,10 +35,13 @@
                       Width="200" Margin="0,0,10,0" 
                       SelectionChanged="ComboBoxTransportType_SelectionChanged"/>
 
-            <Button Content="🔄 Refresh"
-                    Width="100" Margin="5"
-                    Background="#223A5E" Foreground="White"
-                    Click="RefreshButton_Click"/>
+            <TextBlock Text="Sort by Something:" VerticalAlignment="Center" Margin="10,0,10,0"/>
+
+            <ComboBox ItemsSource="{Binding Source={StaticResource TransportTypeCollectionKey}}"
+              SelectedValue="{Binding SelectedTransportType, Mode=TwoWay}"
+             Width="200" Margin="0,0,10,0" 
+              SelectionChanged="ComboBoxTransportType_SelectionChanged"/>
+            
             <Button Content="➕ Add Courier"
                     Width="140" Margin="5"
                     Background="#1C7C54" Foreground="White"
