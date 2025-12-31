@@ -36,6 +36,15 @@ namespace PL.Courier
         public static readonly DependencyProperty CourierListProperty =
             DependencyProperty.Register("CourierList", typeof(IEnumerable<BO.CourierInList>), typeof(CourierListWindow), new PropertyMetadata(null));
 
+        public BO.CourierInList SelectedCourier
+        {
+            get { return (BO.CourierInList)GetValue(SelectedCourierProperty); }
+            set { SetValue(SelectedCourierProperty, value); }
+        }
+
+        public static readonly DependencyProperty SelectedCourierProperty =
+            DependencyProperty.Register("SelectedCourier", typeof(BO.CourierInList), typeof(CourierListWindow), new PropertyMetadata(null));
+
 
         // 2. תכונה רגילה שמחזיקה את סוג הסינון שנבחר (מקושרת ל-ComboBox)
         // השתמשנו ב-? כדי ש-null ייחשב כ"הכל"
@@ -128,8 +137,7 @@ namespace PL.Courier
 
         {
 
-            if (CouriersGrid.SelectedItem is not CourierInList selected)
-
+            if (SelectedCourier == null)
             {
 
                 MessageBox.Show("Please select a courier to delete.", "Info",
@@ -140,7 +148,7 @@ namespace PL.Courier
 
             }
 
-            if (MessageBox.Show($"Are you sure you want to delete courier '{selected.Name}' (ID: {selected.Id})?",
+            if (MessageBox.Show($"Are you sure you want to delete courier '{SelectedCourier.Name}' (ID: {SelectedCourier.Id})?",
 
                 "Confirm Delete", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
 
@@ -148,7 +156,7 @@ namespace PL.Courier
                 try
 
                 {
-                    s_bl.Courier.DeleteCourier(_managerId, selected.Id);
+                    s_bl.Courier.DeleteCourier(_managerId, SelectedCourier.Id);
 
                     MessageBox.Show("Courier deleted successfully!", "Success",
 
