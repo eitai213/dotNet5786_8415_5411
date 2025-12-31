@@ -117,10 +117,24 @@ namespace PL.CourierDashboard
         //}
 
         // פתיחת מסך לבחירת הזמנה חדשה [cite: 888]
+        // פתיחת מסך בחירת הזמנה לטיפול עבור השליח הנוכחי
         private void OpenSelectOrder_Click(object sender, RoutedEventArgs e)
         {
-            // TODO: לממש פתיחת חלון SelectOrderWindow והעברת ה-Id בבנאי [cite: 1091]
-            // new SelectOrderWindow(_courierId).Show();
+            try
+            {
+                // יצירת מופע חדש של חלון הבחירה והעברת מזהה השליח בבנאי 
+                var selectOrderWin = new SelectOrderWindow(_courierId);
+
+                // פתיחת החלון. אנחנו משתמשים ב-Show ולא ב-ShowDialog 
+                // כדי לאפשר למשתמש להמשיך לראות את הדאשבורד שלו במקביל [cite: 800, 812]
+                selectOrderWin.Show();
+            }
+            catch (Exception ex)
+            {
+               // תפיסת חריגות והצגת הודעה ידידותית למשתמש [cite: 1086, 1087]
+                MessageBox.Show($"Could not open selection window: {ex.Message}", "Navigation Error",
+                                MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         // פתיחת מסך היסטוריית משלוחים אישית [cite: 882]

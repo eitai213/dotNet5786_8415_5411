@@ -10,7 +10,7 @@
     <OrdererFullName>דני</OrdererFullName>
     <OrdererPhoneNumber>0500000001</OrdererPhoneNumber>
     <OrderWeight>0.5</OrderWeight>
-    <OrderTimeStart>2025-12-31T12:29:58.3296564+02:00</OrderTimeStart>
+    <OrderTimeStart>2025-12-31T15:18:28.9841473+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1001</Id>
@@ -22,7 +22,7 @@
     <OrdererFullName>מיכל</OrdererFullName>
     <OrdererPhoneNumber>0500000002</OrdererPhoneNumber>
     <OrderWeight>0.3</OrderWeight>
-    <OrderTimeStart>2025-12-31T12:39:58.3357586+02:00</OrderTimeStart>
+    <OrderTimeStart>2025-12-31T15:28:28.9880047+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1002</Id>
@@ -34,6 +34,18 @@
     <OrdererFullName>אורן</OrdererFullName>
     <OrdererPhoneNumber>0500000003</OrdererPhoneNumber>
     <OrderWeight>0.4</OrderWeight>
-    <OrderTimeStart>2025-12-31T12:49:58.3598604+02:00</OrderTimeStart>
+    <OrderTimeStart>2025-12-31T15:38:29.0032014+02:00</OrderTimeStart>
+  </Order>
+  <Order>
+    <Id>1003</Id>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription></OrderVerbalDscription>
+    <address></address>
+    <Latitude>0</Latitude>
+    <Longitude>0</Longitude>
+    <OrdererFullName></OrdererFullName>
+    <OrdererPhoneNumber></OrdererPhoneNumber>
+    <OrderWeight>0.5</OrderWeight>
+    <OrderTimeStart>2025-12-31T15:48:28.8951829+02:00</OrderTimeStart>
   </Order>
 </ArrayOfOrder>
