@@ -306,7 +306,7 @@ internal static class CourierManager
 
         Func<CourierInList, object> keySelector = sortField switch
         {
-            CourierSortField.byId => c => c.Id,
+            CourierSortField.byID => c => c.Id,
             CourierSortField.byName => c => c.Name ?? string.Empty,
             CourierSortField.byDistanceFromTheResturant => c => c.MaxDistance,
             _ => c => c.Id

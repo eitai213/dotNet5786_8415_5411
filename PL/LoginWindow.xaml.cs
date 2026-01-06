@@ -1,5 +1,4 @@
-﻿using PL.Courier;
-using System;
+﻿using System;
 using System.Windows;
 
 namespace PL
@@ -35,17 +34,16 @@ namespace PL
         {
             try
             {
-                var role = _bl.Courier.Login(UserId, Password); // כבר קיים אצלך :contentReference[oaicite:3]{index=3}
+                var role = _bl.Courier.Login(UserId, Password);
 
                 Window nextWindow =
                     role == "Manager"
                         ? new MainWindow()
                         : new CourierDashboard.CourierAreaWindow(UserId);
 
-                Application.Current.MainWindow = nextWindow; // ✅ חשוב
+                Application.Current.MainWindow = nextWindow;
                 nextWindow.Show();
-
-                Close(); // סוגר את ה-Login
+                Close();
             }
             catch (Exception ex)
             {
@@ -55,9 +53,12 @@ namespace PL
 
         private void Exit_Click(object sender, RoutedEventArgs e) => Close();
 
-        private void fast_manger_login(object sender ,RoutedEventArgs e) {
-            Window Window = new MainWindow();
-            Window.Show();
+        private void fast_manger_login(object sender, RoutedEventArgs e)
+        {
+            Window nextWindow = new MainWindow();
+            Application.Current.MainWindow = nextWindow;
+            nextWindow.Show();
+            Close();
         }
     }
 }

@@ -3,41 +3,253 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:PL"
         xmlns:conv="clr-namespace:PL.Converters"
-        Title="Login" Height="220" Width="360"
+        Title="Login - TalBazBurger"
+        Height="520" Width="920"
+        Background="#FFF3F3F3"
         WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
         DataContext="{Binding RelativeSource={RelativeSource Self}}">
 
     <Window.Resources>
         <conv:IntToStringConverter x:Key="IntToStringConverter"/>
+
+        <!-- Card shadow -->
+        <DropShadowEffect x:Key="CardShadow" BlurRadius="18" ShadowDepth="6" Opacity="0.18"/>
+
+        <!-- Inputs -->
+        <Style x:Key="ModernTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#D0D7E2"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border CornerRadius="10"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ScrollViewer x:Name="PART_ContentHost"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#223A5E"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ModernPasswordBoxStyle" TargetType="PasswordBox">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#D0D7E2"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Border CornerRadius="10"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ScrollViewer x:Name="PART_ContentHost"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#223A5E"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Buttons -->
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#223A5E"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border CornerRadius="10"
+                                Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DangerButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+            <Setter Property="Background" Value="#B93131"/>
+        </Style>
+
+        <Style x:Key="QuickButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#223A5E"/>
+            <Setter Property="Background" Value="#E9EEF5"/>
+            <Setter Property="BorderBrush" Value="#D0D7E2"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border CornerRadius="10"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Window.Resources>
 
-    <Grid Margin="18">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="10"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="18"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
-
+    <Grid Margin="26">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="95"/>
-            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="1.08*"/>
+            <ColumnDefinition Width="1.3*"/>
         </Grid.ColumnDefinitions>
 
-        <TextBlock Grid.Row="0" Grid.Column="0" Text="User ID:" VerticalAlignment="Center"/>
-        <TextBox Grid.Row="0" Grid.Column="1"
-                 Text="{Binding UserId, Converter={StaticResource IntToStringConverter}, UpdateSourceTrigger=PropertyChanged}"/>
+        <!-- Left branding panel -->
+        <Border Grid.Column="0" CornerRadius="18" Margin="0,0,18,0">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#223A5E" Offset="0"/>
+                    <GradientStop Color="#1C7C54" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
 
-        <TextBlock Grid.Row="2" Grid.Column="0" Text="Password:" VerticalAlignment="Center"/>
-        <PasswordBox Grid.Row="2" Grid.Column="1"
-                     local:PasswordBoxHelper.BindPassword="True"
-                     local:PasswordBoxHelper.BoundPassword="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+            <Grid Margin="24">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right">
-            <Button Content="" Width="10" Click="fast_manger_login"/>
-            <Button Content="Login" Width="90" Margin="0,0,8,0" Click="Login_Click"/>
-            <Button Content="Exit" Width="90" Click="Exit_Click"/>
-        </StackPanel>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="TalBazBurger"
+                               Foreground="White"
+                               FontSize="34"
+                               FontWeight="Bold"
+                               Margin="0,0,0,8"/>
+                    <TextBlock Text="Fast, clean, and always up-to-date."
+                               Foreground="#EAF2FF"
+                               FontSize="14"
+                               Margin="0,14,0,0"
+                               Opacity="0.9"/>
+                </StackPanel>
+
+                <TextBlock Grid.Row="1"
+                           Text="© TalBazBurger"
+                           Foreground="#EAF2FF"
+                           Opacity="0.85"
+                           HorizontalAlignment="Left"/>
+            </Grid>
+        </Border>
+
+        <!-- Right login card -->
+        <Border Grid.Column="1"
+                CornerRadius="18"
+                Background="White"
+                Effect="{StaticResource CardShadow}">
+            <Grid Margin="28">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header + quick login -->
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel>
+                        <TextBlock Text="Welcome back"
+                                   FontSize="26"
+                                   FontWeight="Bold"
+                                   Foreground="#223A5E"/>
+                        <TextBlock Text="Please sign in to continue"
+                                   Margin="0,6,0,0"
+                                   Foreground="#6B778C"
+                                   FontSize="13"/>
+                    </StackPanel>
+
+                    <!-- keep quick entry button -->
+                    <Button Grid.Column="1"
+                            Width="120"
+                            Style="{StaticResource QuickButtonStyle}"
+                            Content="⚡ Quick Manager"
+                            Click="fast_manger_login"
+                            Margin="10,2,1,0"/>
+                </Grid>
+
+                <!-- User ID -->
+                <StackPanel Grid.Row="1" Margin="0,22,0,0">
+                    <TextBlock Text="User ID"
+                               Foreground="#223A5E"
+                               FontWeight="SemiBold"
+                               Margin="2,0,0,8"/>
+                    <TextBox Style="{StaticResource ModernTextBoxStyle}"
+                             Text="{Binding UserId, Converter={StaticResource IntToStringConverter}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+
+                <!-- Password -->
+                <StackPanel Grid.Row="2" Margin="0,16,0,0">
+                    <TextBlock Text="Password"
+                               Foreground="#223A5E"
+                               FontWeight="SemiBold"
+                               Margin="2,0,0,8"/>
+                    <PasswordBox Style="{StaticResource ModernPasswordBoxStyle}"
+                                 local:PasswordBoxHelper.BindPassword="True"
+                                 local:PasswordBoxHelper.BoundPassword="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+
+                <!-- Buttons -->
+                <StackPanel Grid.Row="5"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            Margin="0,18,0,0">
+                    <Button Style="{StaticResource PrimaryButtonStyle}"
+                            Content="Log in"
+                            Width="140"
+                            IsDefault="True"
+                            Click="Login_Click"/>
+
+                    <Button Style="{StaticResource DangerButtonStyle}"
+                            Content="Exit"
+                            Width="110"
+                            Margin="12,0,0,0"
+                            IsCancel="True"
+                            Click="Exit_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
     </Grid>
 </Window>

@@ -51,10 +51,11 @@
                       SelectedItem="{Binding SelectedTransportType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                       Width="200" Margin="0,0,10,0"/>
 
-            <TextBlock Text="Sort by Something:" VerticalAlignment="Center" Margin="10,0,10,0"/>
+            <TextBlock Text="Sort by:" VerticalAlignment="Center" Margin="10,0,10,0"/>
 
             <!-- ✅ FULL DataBinding (no SelectionChanged) -->
             <ComboBox Width="200"
+                      Margin="0,0,10,0"
                       ItemsSource="{Binding Source={StaticResource CourierSortFieldValues}}"
                       SelectedItem="{Binding SelectedCourierSortField, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                       SelectedIndex="0"/>
