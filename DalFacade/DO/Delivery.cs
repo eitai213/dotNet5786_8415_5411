@@ -3,11 +3,6 @@
 /// <summary>
 /// Represents a delivery attempt associated with an order and a courier in the DO layer.
 /// </summary>
-/// <remarks>
-/// This record stores the minimal persisted state for a delivery: identifiers, type/state enums,
-/// start/end timestamps and the actual distance traveled (nullable). Many members are declared
-/// as fields (not-properties) to match existing persistence/serialization expectations.
-/// </remarks>
 public record Delivery
 {
     /// <summary>
@@ -56,7 +51,10 @@ public record Delivery
     /// <summary>
     /// The timestamp when the delivery ended. Mutable field.
     /// </summary>
-    public DateTime? DeliveryEndTime = DateTime.Now;
+    /// <remarks>
+    /// Allowed to be null — do <b>not</b> default to <see cref="DateTime.Now"/>.
+    /// </remarks>
+    public DateTime? DeliveryEndTime = null;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="Delivery"/> record with default values.
@@ -66,12 +64,12 @@ public record Delivery
         Id = 0;
         OrderId = 0;
         CourierId = 0;
-        this.DeliveryType = null ;
+        this.DeliveryType = null;
 
         DeliveryStartTime = DateTime.Now;
         ActualDistance = 0;
         DeliveryFinalState = null;
-        DeliveryEndTime = DateTime.Now;
+        DeliveryEndTime = null;
     }
 
     /// <summary>
@@ -99,12 +97,11 @@ public record Delivery
         OrderId = orderId;
         CourierId = courierId;
 
-        // DeliveryType is declared as non-nullable `Enum` in the type; use null-forgiving to match the existing member.
-        DeliveryType = deliveryType!;
+        DeliveryType = deliveryType;
 
         DeliveryStartTime = deliveryStartTime ?? DateTime.Now;
         ActualDistance = actualDistance;
         DeliveryFinalState = deliveryFinalState;
-        DeliveryEndTime = deliveryEndTime ?? DateTime.Now;
+        DeliveryEndTime = deliveryEndTime;
     }
 }

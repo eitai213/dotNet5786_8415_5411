@@ -43,37 +43,67 @@ internal static class CourierManager
         }
     }
 
-    public static Courier GetCourier(int requesterId, int courierId)
-    {
-        try
-        {
-            if (requesterId != s_dal.Config.bossId)
-                throw new BlInvalidActionException("Only the manager can view courier");
-            var c = s_dal.Courier.Read(courierId)
-                ?? throw new BlDoesNotExistException("Courier not found");
+    public static BO.Courier GetCourier(int requesterId, int courierId)
+{
+    // א. שליפת נתוני השליח היבשים מה-DAL
+    var c = s_dal.Courier.Read(courierId) 
+        ?? throw new BO.BlDoesNotExistException("Courier not found");
 
-            return new Courier
+    // ב. בניית אובייקט ה-BO הבסיסי
+    BO.Courier courierBO = new BO.Courier
+    {
+        Id = c.Id,
+        Name = c.Name,
+        PhoneNumber = c.PhoneNumber,
+        Email = c.Email,
+        Password = c.Password,
+        IsActive = c.IsActive,
+        MaxDistance = c.MaximumDistanceToDelivery,
+        TransportType = (TransportType)c.OrderType,
+        StartTime = c.StartTimeOfWork
+    };
+
+    // ג. כאן קורה ה"קסם": חישוב ההזמנה הנוכחית
+    // אנחנו מחפשים ב-DAL משלוח של השליח הזה שעדיין לא הסתיים (EndTime הוא null)
+    var activeDelivery = s_dal.Delivery.ReadAll(d => d.CourierId == courierId && d.DeliveryEndTime == null)
+                                       .FirstOrDefault();
+
+    if (activeDelivery != null)
+        {
+            var fullOrder = OrderManager.GetOrder(requesterId, activeDelivery.OrderId);
+            courierBO.CurrentOrder = new BO.OrderInProgress
             {
-                Id = c.Id,
-                Name = c.Name,
-                PhoneNumber = c.PhoneNumber,
-                Email = c.Email,
-                Password = c.Password,
-                IsActive = c.IsActive,
-                MaxDistance = c.MaximumDistanceToDelivery,
-                TransportType = (TransportType)c.OrderType,
-                StartTime = c.StartTimeOfWork
+                DeliveryId = activeDelivery.Id,
+                OrderId = activeDelivery.OrderId,
+                ActualDistance = activeDelivery.ActualDistance,
+                PickUpTime = activeDelivery.DeliveryStartTime, // זמן תחילת המשלוח
+
+                // נתונים מתוך ישות ההזמנה המלאה (BO)
+                BurgerOrderType = fullOrder.BurgerOrderType,
+                Description = fullOrder.Description,
+                DeliveryAddress = fullOrder.DeliveryAddress,
+                AirDistance = fullOrder.AirDistance,
+                CustomerName = fullOrder.CustomerName,
+                CustomerPhone = fullOrder.CustomerPhone,
+                OrderCreationTime = fullOrder.OrderCreationTime,
+                ExpectedSupplyTime = fullOrder.ExpectedSupplyTime,
+                MaxSupplyTime = fullOrder.MaxSupplyTime,
+                Status = fullOrder.CurrentStatus,
+                ScheduleStatus = fullOrder.ScheduleStatus,
+                TimeRemaining = fullOrder.TimeRemaining
+
             };
-        }
-        catch (DO.DalDoesNotExistException ex)
-        {
-            throw new BlDoesNotExistException("Courier not found", ex);
-        }
-        catch (Exception ex)
-        {
-            throw new BlInvalidActionException("Failed to retrieve courier", ex);
-        }
+            // אם נמצא משלוח פעיל, אנחנו הופכים את ה-OrderId לאובייקט הזמנה מלא (BO.Order)
+            // ומציבים אותו בתוך ה-CurrentOrder
     }
+    else
+    {
+        // אם לא נמצא משלוח פעיל, המאפיין נשאר null
+        courierBO.CurrentOrder = null;
+    }
+
+    return courierBO;
+}
     public static void UpdateCourier(int requesterId, Courier courier)
     {
         try

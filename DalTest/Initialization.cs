@@ -182,8 +182,8 @@ public static class Initialization
         
                 randomCourier = suitableCouriers.ElementAt(s_rand.Next(suitableCount));
 
-                OrderState RandomOrderState = (OrderState)(randomOrder.Id % 3);
-                DeliveryType RandomDeliveryType = (DeliveryType)(randomOrder.Id % 3); // 0..2
+                OrderStatus RandomOrderState = (OrderStatus)(randomOrder.Id % 3);
+                TransportType RandomDeliveryType = (TransportType)(randomOrder.Id % 3); // 0..2
                 Delivery newDelivery = new Delivery(id: 0,
                     orderId: randomOrder.Id,
                     courierId: randomCourier.Id,

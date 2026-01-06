@@ -66,5 +66,9 @@ public class OpenOrderInList
     /// <summary>
     /// דריסה של ToString באמצעות מתודת העזר Tools
     /// </summary>
+
+    public string? CustomerName { get; init; } // עבור עמודת Customer
+    public BO.OrderStatus Status { get; init; } // עבור עמודת Status
+
     public override string ToString() => this.ToStringProperty();
 }

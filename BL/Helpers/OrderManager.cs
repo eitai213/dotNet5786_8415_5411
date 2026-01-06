@@ -1,5 +1,7 @@
-﻿using BO;
+﻿using BL;
+using BO;
 using DalApi;
+using System.Linq;
 
 namespace Helpers
 {
@@ -160,68 +162,100 @@ namespace Helpers
         {
             try
             {
-                var order = s_dal.Order.Read(orderId)
-                    ?? throw new BlDoesNotExistException("Order not found");
-                var courier = s_dal.Courier.Read(courierId)
-                    ?? throw new BlDoesNotExistException("Courier not found");
+                // 1. בדיקת קיום ישויות ב-DAL
+                var doOrder = s_dal.Order.Read(orderId)
+                    ?? throw new BlDoesNotExistException($"Order {orderId} not found");
+                var doCourier = s_dal.Courier.Read(courierId)
+                    ?? throw new BlDoesNotExistException($"Courier {courierId} not found");
 
-                // יצירת רשומת משלוח חדשה
-                double airDistance = OrderManager.GetAirDistance(order);
+                // 2. אימות הרשאות (שלב 6)
+                // רק אדמין או השליח עצמו יכולים לבצע את ההקצאה
+                //if (requesterId != 0 && requesterId != courierId)
+                //    throw new BlInvalidActionException("You are not authorized to assign this order");
+
+                // 3. בדיקת סטטוס השליח
+                if (!doCourier.IsActive)
+                    throw new BlInvalidActionException("Cannot assign order to an inactive courier");
+
+                // 4. בדיקת זמינות השליח - האם יש לו כבר משלוח פעיל?
+                bool hasActiveDelivery = s_dal.Delivery.ReadAll(d => d.CourierId == courierId && d.DeliveryEndTime == null).Any();
+                if (hasActiveDelivery)
+                    throw new BlInvalidActionException("Courier already has an active delivery in progress");
+
+                // 5. בדיקת סטטוס ההזמנה - האם היא פתוחה?
+                if (OrderManager.GetOrderStatus(orderId) != BO.OrderStatus.Open)
+                    throw new BlInvalidActionException("Order is not available for pickup (Status is not Open)");
+
+                // 6. בדיקת מרחק (דרישת חובה ב-BL)
+                double distance = OrderManager.GetAirDistance(doOrder);
+                if (distance > doCourier.MaximumDistanceToDelivery)
+                    throw new BlInvalidActionException($"Order is too far ({distance:F2} km) for this courier's limit");
+
+                // --- שלב הביצוע ב-DAL ---
+
+                // 7. עדכון סטטוס ההזמנה ל-InProgress ושמירה ב-DAL
+           
+                // 8. יצירת רשומת משלוח (Delivery) חדשה ב-DAL
                 s_dal.Delivery.Create(new DO.Delivery(
-                    id: 0,
-                    orderId: order.Id,
-                    courierId: courier.Id,
-                    deliveryType: (DO.TransportType)courier.OrderType,
+                    id: 0, // מספר רץ ייווצר ב-DAL
+                    orderId: orderId,
+                    courierId: courierId,
+                    deliveryType: null, // delivery takes ENUM! but what enum so i put null!
                     deliveryStartTime: AdminManager.GetClock(),
-                    actualDistance: airDistance,
+                    actualDistance: distance, // בשלב האיסוף מחשבים מרחק אווירי/משוער
                     deliveryFinalState: null,
                     deliveryEndTime: null
                 ));
 
-            }
-            catch (DO.DalAlreadyExistException ex)
-            {
-                throw new BlAlreadyExistsException("Delivery already exists", ex);
-            }
-            catch (Exception ex)
-            {
-                throw new BlInvalidActionException("Failed to assign order to courier", ex);
-            }
-            Observers.NotifyItemUpdated(orderId);
-            Observers.NotifyItemUpdated(courierId);
-        }
-
-        internal static void CompleteOrder(int requesterId, int courierId, int deliveryId)
-        {
-            try
-            {
-                var delivery = s_dal.Delivery.Read(deliveryId)
-                    ?? throw new BlDoesNotExistException("Delivery not found");
-
-                // עדכון זמני סיום
-                DateTime endTime = AdminManager.GetClock();
-                double processingTime = (endTime - delivery.DeliveryStartTime).TotalMinutes;
-
-                // עדכון הסטטוס
-                delivery.DeliveryEndTime = endTime;
-                delivery.DeliveryFinalState = BO.DeliveryFinalStatus.Delivered;
-
-                // עדכון הזמנה מתאימה
-                var order = s_dal.Order.Read(delivery.OrderId);
-                if (order != null)
-                {
-                    // כאן נוכל לחשב עמידה בלו"ז
-                    OrderStatus status = OrderStatus.Delivered;
-                    s_dal.Order.Update(order with { OrderType = order.OrderType });
-                }
+                // 9. הודעה למשקיפים לעדכון ה-UI בזמן אמת
+                Observers.NotifyItemUpdated(orderId);
+                Observers.NotifyItemUpdated(courierId);
             }
             catch (DO.DalDoesNotExistException ex)
             {
-                throw new BlDoesNotExistException("Delivery not found", ex);
+                throw new BlDoesNotExistException("Data inconsistency error", ex);
             }
-            catch (Exception ex)
+
+        }
+
+        internal static void CompleteOrder(int requesterId, int courierId, int deliveryId, BO.OrderStatus finalStatus)
+        {
+            try
             {
-                throw new BlInvalidActionException("Failed to complete order", ex);
+                // 1. שליפת המשלוח ובדיקת קיום
+                var doDelivery = s_dal.Delivery.Read(deliveryId)
+                    ?? throw new BO.BlDoesNotExistException("Delivery not found");
+
+                // 2. אימות: רק השליח המשויך (או מנהל) יכול לסגור את ההזמנה
+                if (requesterId != 0 && doDelivery.CourierId != courierId)
+                    throw new BO.BlInvalidActionException("You are not authorized to complete this delivery");
+
+                // 3. אימות: האם המשלוח כבר סגור?
+                if (doDelivery.DeliveryEndTime != null)
+                    throw new BO.BlInvalidActionException("This delivery is already completed");
+
+                // --- שלב הביצוע ב-DAL ---
+
+                // 4. עדכון ישות המשלוח (Delivery) עם זמן סיום וסטטוס סופי
+                var updatedDelivery = doDelivery with
+                {
+                    DeliveryEndTime = AdminManager.GetClock(),
+                    DeliveryFinalState = (DO.OrderStatus)finalStatus
+                };
+                s_dal.Delivery.Update(updatedDelivery);
+
+                // 5. עדכון ישות ההזמנה (Order) - קריטי לחישוב הסטטוס ב-BL
+                var doOrder = s_dal.Order.Read(doDelivery.OrderId)
+                    ?? throw new BO.BlDoesNotExistException("Order associated with delivery not found");
+
+
+                // 6. הודעה למשקיפים כדי לרענן את ה-UI
+                Observers.NotifyItemUpdated(courierId);
+                Observers.NotifyItemUpdated(doDelivery.OrderId);
+            }
+            catch (DO.DalDoesNotExistException ex)
+            {
+                throw new BO.BlDoesNotExistException("Data inconsistency error", ex);
             }
 
         }
@@ -254,16 +288,21 @@ namespace Helpers
             }
         }
 
+        // Modified: return only orders whose current BL status is OPEN
         internal static IEnumerable<OpenOrderInList> GetOpenOrders(int requesterId, int courierId, OrderStatus? filterBy = null, OrderStatus? sortBy = null)
         {
             try
             {
-                var orders = s_dal.Order.ReadAll();
+                // read all orders once
+                var orders = s_dal.Order.ReadAll()
+                    .Where(o => OrderManager.GetOrderStatus(o.Id) == BO.OrderStatus.Open);
 
                 var list = orders.Select(o => new OpenOrderInList
                 {
                     OrderId = o.Id,
-                    BurgerOrderType = (BurgerOrderType)o.OrderType,
+                    DeliveryAddress = o.address,
+                    Status = OrderManager.GetOrderStatus(o.Id),
+                    CustomerName = o.OrdererFullName,
                     AirDistance = OrderManager.GetAirDistance(o),
                     ActualDistance = OrderManager.CalculateActualDistance(o), /// כאן צריך להשתמש ב Google map
                     TimeRemaining = OrderManager.GetTimeRemaining(o, null),
@@ -362,7 +401,7 @@ namespace Helpers
 
         /// <summary>
         /// חישוב מרחק אווירי לפי כתובת הלקוח וכתובת החברה.
-        /// </summary>
+            /// </summary>
         internal static double GetAirDistance(DO.Order o)
     {
         if (s_dal.Config.Latitude == null || s_dal.Config.Longtitude == null)
@@ -438,10 +477,10 @@ namespace Helpers
 
         /// <summary>
         /// Returns total processing time for an order.
-        /// Definition: if the order has at least one completed delivery (DeliveryEndTime != null),
-        /// processing time = time between order.OrderTimeStart and the latest delivery end time.
-        /// If there are no completed deliveries, returns TimeSpan.Zero.
-        /// </summary>
+            /// Definition: if the order has at least one completed delivery (DeliveryEndTime != null),
+            /// processing time = time between order.OrderTimeStart and the latest delivery end time.
+            /// If there are no completed deliveries, returns TimeSpan.Zero.
+            /// </summary>
         internal static TimeSpan GetProcessingTime(int orderId)
         {
             try
