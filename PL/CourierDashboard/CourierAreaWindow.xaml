@@ -55,16 +55,20 @@
                     <TextBlock Text="{Binding CurrentCourier.CurrentOrder.ExpectedSupplyTime, StringFormat=t}"/>
                 </UniformGrid>
 
-                <TextBlock Text="Delivery Status:" Margin="0,15,0,5" FontWeight="SemiBold"/>
-                <TextBlock Text="{Binding CurrentCourier.CurrentOrder.Status}" TextWrapping="Wrap" />
-
+                <StackPanel>
+                    <UniformGrid Columns="2">
+                        <TextBlock Text="Delivery Status:" Margin="0,15,0,5" FontWeight="SemiBold"/>
+                        <TextBlock Text="{Binding CurrentCourier.CurrentOrder.Status}" FontWeight="Bold" Margin="0,15,0,5" VerticalAlignment="Center"></TextBlock>
+                    </UniformGrid>
+                </StackPanel>
+                
 
                 <StackPanel>
                     <UniformGrid Columns="2">
                         <TextBlock Text="Closing Reason:" VerticalAlignment="Center" Margin="0,5"/>
                         <ComboBox ItemsSource="{Binding ClosingStatuses}" 
-                  SelectedItem="{Binding SelectedClosingStatus, Mode=TwoWay}"
-                  Margin="0,5"/>
+                            SelectedItem="{Binding SelectedClosingStatus, Mode=TwoWay}"
+                                     Margin="0,5" VerticalAlignment="Center"/>
                     </UniformGrid>
 
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,15,0,0">

@@ -16,8 +16,8 @@
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,20">
             <TextBlock Text="Filter by Status:" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="SemiBold"/>
-            <ComboBox x:Name="StatusFilter" Width="180" 
-                      ItemsSource="{Binding StatusOptions}"
+            <ComboBox  Width="180" 
+                      ItemsSource="{Binding StatusOptions}"  SelectedValue="{Binding SelectedStatusFilterInComboBox, Mode=TwoWay}"
                       SelectionChanged="Filter_SelectionChanged"/>
             <Button Content="Clear Filter" Margin="15,0,0,0" Width="100" Click="ClearFilter_Click"/>
         </StackPanel>
@@ -38,7 +38,7 @@
                 <DataGridTextColumn Header="Burger" Binding="{Binding BurgerOrderType}" Width="100"/>
                 <DataGridTextColumn Header="Transport" Binding="{Binding DeliveryTransportType}" Width="100"/>
                 <DataGridTextColumn Header="Distance (km)" Binding="{Binding ActualDistance, StringFormat=N2}" Width="100"/>
-                <DataGridTextColumn Header="Processing Time" Binding="{Binding ProcessingTime, StringFormat=\{0:hh\\:mm\\:ss\}}" Width="120"/>
+                <DataGridTextColumn Header="Processing Time" Binding="{Binding ProcessingTime, StringFormat=\{:hh\\:mm\\:ss\}}" Width="120"/>
             </DataGrid.Columns>
         </DataGrid>
     </Grid>

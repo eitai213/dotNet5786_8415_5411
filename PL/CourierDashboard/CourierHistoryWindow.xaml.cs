@@ -17,6 +17,12 @@ public partial class CourierHistoryWindow : Window
     public static readonly DependencyProperty HistoryListProperty =
         DependencyProperty.Register("HistoryList", typeof(IEnumerable<BO.ClosedDeliveryInList>), typeof(CourierHistoryWindow));
 
+    public static BO.OrderStatus? SelectedStatusFilterInComboBox
+    {
+        get { return (BO.OrderStatus?)Application.Current.Properties["SelectedStatusFilterInComboBox"]; }
+        set { Application.Current.Properties["SelectedStatusFilterInComboBox"] = value; }
+    }
+
     public Array StatusOptions { get; } = new[] { BO.OrderStatus.Delivered, BO.OrderStatus.Cancelled, BO.OrderStatus.CustomerRefused };
     #endregion
 
@@ -33,7 +39,7 @@ public partial class CourierHistoryWindow : Window
         try
         {
             // קריאה למתודה החדשה ב-BL
-            HistoryList = _bl.Order.GetClosedDeliveries(_courierId, _courierId);
+            HistoryList = _bl.Order.GetClosedDeliveries(_courierId, _courierId, SelectedStatusFilterInComboBox);
         }
         catch (Exception ex)
         {
@@ -45,7 +51,7 @@ public partial class CourierHistoryWindow : Window
 
     private void Filter_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (StatusFilter.SelectedItem is BO.OrderStatus selected)
+        if (SelectedStatusFilterInComboBox is BO.OrderStatus selected)
         {
             RefreshHistory(selected);
         }
@@ -53,7 +59,7 @@ public partial class CourierHistoryWindow : Window
 
     private void ClearFilter_Click(object sender, RoutedEventArgs e)
     {
-        StatusFilter.SelectedItem = null;
+        SelectedStatusFilterInComboBox = null;
         RefreshHistory();
     }
 }
