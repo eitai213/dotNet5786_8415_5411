@@ -85,8 +85,12 @@ public enum BurgerOrderType
  
 public enum CourierSortField
 {
-    byId = 0 , byName = 1 , byDistanceFromTheResturant = 2 , All = 3
+    byID = 0 , byName = 1 , byDistanceFromTheResturant = 2 , All = 3
 }
 
+public enum OrderSortField
+{
+    byID = 0, byName = 1, byDistanceFromTheResturant = 2, All = 3
+}
 
 public enum TimeUnit { MINUTE, HOUR, DAY, YEAR }

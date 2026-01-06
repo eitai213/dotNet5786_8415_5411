@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Windows;
+using System.Windows.Input;
 using BO;
 
 namespace PL.Order
@@ -16,20 +18,35 @@ namespace PL.Order
             InitializeComponent();
 
             _managerId = _bl.Admin.GetConfig().BossId;
-            OrderStatuses = Enum.GetValues(typeof(OrderStatus)).Cast<OrderStatus>().ToList();
 
-            LoadOrders();
+            // Lists for ComboBoxes (DataBinding)
+            OrderStatuses = Enum.GetValues(typeof(OrderStatus)).Cast<OrderStatus>().ToList();
+            OrderSortFields = Enum.GetValues(typeof(OrderSortField)).Cast<OrderSortField>().ToList();
         }
 
-        // ------------- Dependency Properties -------------
+        // ---------------- Dependency Properties ----------------
 
-        public List<OrderInList> Orders
+        public IEnumerable<OrderInList> Orders
         {
-            get => (List<OrderInList>)GetValue(OrdersProperty);
+            get => (IEnumerable<OrderInList>)GetValue(OrdersProperty);
             set => SetValue(OrdersProperty, value);
         }
         public static readonly DependencyProperty OrdersProperty =
-            DependencyProperty.Register("Orders", typeof(List<OrderInList>), typeof(OrderListWindow));
+            DependencyProperty.Register(nameof(Orders),
+                typeof(IEnumerable<OrderInList>),
+                typeof(OrderListWindow),
+                new PropertyMetadata(null));
+
+        public OrderInList SelectedOrder
+        {
+            get => (OrderInList)GetValue(SelectedOrderProperty);
+            set => SetValue(SelectedOrderProperty, value);
+        }
+        public static readonly DependencyProperty SelectedOrderProperty =
+            DependencyProperty.Register(nameof(SelectedOrder),
+                typeof(OrderInList),
+                typeof(OrderListWindow),
+                new PropertyMetadata(null));
 
         public List<OrderStatus> OrderStatuses
         {
@@ -37,88 +54,181 @@ namespace PL.Order
             set => SetValue(OrderStatusesProperty, value);
         }
         public static readonly DependencyProperty OrderStatusesProperty =
-            DependencyProperty.Register("OrderStatuses", typeof(List<OrderStatus>), typeof(OrderListWindow));
+            DependencyProperty.Register(nameof(OrderStatuses),
+                typeof(List<OrderStatus>),
+                typeof(OrderListWindow),
+                new PropertyMetadata(null));
 
-        public OrderStatus? SelectedStatus
+        public List<OrderSortField> OrderSortFields
         {
-            get => (OrderStatus?)GetValue(SelectedStatusProperty);
+            get => (List<OrderSortField>)GetValue(OrderSortFieldsProperty);
+            set => SetValue(OrderSortFieldsProperty, value);
+        }
+        public static readonly DependencyProperty OrderSortFieldsProperty =
+            DependencyProperty.Register(nameof(OrderSortFields),
+                typeof(List<OrderSortField>),
+                typeof(OrderListWindow),
+                new PropertyMetadata(null));
+
+        // ✅ Filter (DataBinding מלא)
+        public OrderStatus SelectedStatus
+        {
+            get => (OrderStatus)GetValue(SelectedStatusProperty);
             set => SetValue(SelectedStatusProperty, value);
         }
         public static readonly DependencyProperty SelectedStatusProperty =
-            DependencyProperty.Register("SelectedStatus", typeof(OrderStatus?), typeof(OrderListWindow));
+            DependencyProperty.Register(nameof(SelectedStatus),
+                typeof(OrderStatus),
+                typeof(OrderListWindow),
+                new PropertyMetadata(OrderStatus.All, OnFiltersChanged));
 
-        // ------------- Methods -------------
+        // ✅ Sort (DataBinding מלא)
+        public OrderSortField SelectedOrderSortField
+        {
+            get => (OrderSortField)GetValue(SelectedOrderSortFieldProperty);
+            set => SetValue(SelectedOrderSortFieldProperty, value);
+        }
+        public static readonly DependencyProperty SelectedOrderSortFieldProperty =
+            DependencyProperty.Register(nameof(SelectedOrderSortField),
+                typeof(OrderSortField),
+                typeof(OrderListWindow),
+                new PropertyMetadata(OrderSortField.All, OnFiltersChanged));
 
-        private void LoadOrders()
+        private static void OnFiltersChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            var win = (OrderListWindow)d;
+            if (win.IsLoaded)
+                win.RefreshList();
+        }
+
+        // ---------------- Core logic ----------------
+
+        private void RefreshList()
         {
             try
             {
-                var orders = _bl.Order.GetOrders(_managerId).ToList();
+                var list = _bl.Order.GetOrders(_managerId).ToList();
 
-                if (SelectedStatus != null)
-                    orders = orders.Where(o => o.Status == SelectedStatus).ToList();
+                // Filter
+                if (SelectedStatus != OrderStatus.All)
+                    list = list.Where(o => o.Status == SelectedStatus).ToList();
 
-                Orders = orders;
+                // Sort
+                if (SelectedOrderSortField != OrderSortField.All)
+                    list = SortOrders(list, SelectedOrderSortField).ToList();
+
+                Orders = list;
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error loading orders:\n{ex.Message}", "Error",
-                    MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Error loading orders:\n{ex.Message}",
+                    "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
-        private void RefreshButton_Click(object sender, RoutedEventArgs e)
+        private static IEnumerable<OrderInList> SortOrders(IEnumerable<OrderInList> orders, OrderSortField sortField)
         {
-            LoadOrders();
+            return sortField switch
+            {
+                OrderSortField.byID => orders.OrderBy(o => o.OrderId),
+                OrderSortField.byName => orders.OrderBy(o => o.CustomerName ?? string.Empty),
+                OrderSortField.byDistanceFromTheResturant => orders.OrderBy(o => o.AirDistance),
+                _ => orders
+            };
         }
+
+        // ---------------- Observer (Stage 5) ----------------
+
+        private void listObserver() => Dispatcher.Invoke(RefreshList);
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            TryAttachOrderObserver(listObserver);
+            RefreshList();
+        }
+
+        private void Window_Closed(object sender, EventArgs e)
+        {
+            TryDetachOrderObserver(listObserver);
+        }
+
+        private void TryAttachOrderObserver(Action observer)
+        {
+            try
+            {
+                // Try: _bl.Order.AddObserver(Action)
+                var orderObj = _bl.Order;
+                var mi = orderObj?.GetType().GetMethods()
+                    .FirstOrDefault(m => m.Name == "AddObserver"
+                                         && m.GetParameters().Length == 1
+                                         && typeof(Delegate).IsAssignableFrom(m.GetParameters()[0].ParameterType));
+
+                mi?.Invoke(orderObj, new object[] { observer });
+            }
+            catch { /* ignore */ }
+        }
+
+        private void TryDetachOrderObserver(Action observer)
+        {
+            try
+            {
+                // Try: _bl.Order.RemoveObserver(Action)
+                var orderObj = _bl.Order;
+                var mi = orderObj?.GetType().GetMethods()
+                    .FirstOrDefault(m => m.Name == "RemoveObserver"
+                                         && m.GetParameters().Length == 1
+                                         && typeof(Delegate).IsAssignableFrom(m.GetParameters()[0].ParameterType));
+
+                mi?.Invoke(orderObj, new object[] { observer });
+            }
+            catch { /* ignore */ }
+        }
+
+        // ---------------- UI events ----------------
 
         private void AddButton_Click(object sender, RoutedEventArgs e)
         {
             var window = new OrderWindow();
             window.ShowDialog();
-            LoadOrders();
+            RefreshList();
         }
 
-        private void OpenOrder_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        private void OpenOrder_Click(object sender, MouseButtonEventArgs e)
         {
-            if (OrdersGrid.SelectedItem is OrderInList selected)
-            {
-                var window = new OrderWindow(selected.OrderId);
-                window.ShowDialog();
-                LoadOrders();
-            }
+            if (SelectedOrder == null) return;
+
+            var window = new OrderWindow(SelectedOrder.OrderId);
+            window.ShowDialog();
+            RefreshList();
         }
 
         private void CancelButton_Click(object sender, RoutedEventArgs e)
         {
-            if (OrdersGrid.SelectedItem is not OrderInList selected)
+            if (SelectedOrder == null)
             {
                 MessageBox.Show("Please select an order to cancel.", "Info",
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
-            if (MessageBox.Show($"Are you sure you want to cancel order #{selected.OrderId}?",
-                "Confirm Cancel", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
+            if (MessageBox.Show($"Are you sure you want to cancel order #{SelectedOrder.OrderId}?",
+                "Confirm Cancel", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+                return;
+
+            try
             {
-                try
-                {
-                    _bl.Order.CancelOrder(_managerId, selected.OrderId);
-                    MessageBox.Show("Order cancelled successfully.", "Success",
-                        MessageBoxButton.OK, MessageBoxImage.Information);
-                    LoadOrders();
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Error cancelling order:\n{ex.Message}", "Error",
-                        MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                _bl.Order.CancelOrder(_managerId, SelectedOrder.OrderId);
+                MessageBox.Show("Order cancelled successfully.", "Success",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                RefreshList();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error cancelling order:\n{ex.Message}", "Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
-        private void CloseButton_Click(object sender, RoutedEventArgs e)
-        {
-            Close();
-        }
+        private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
     }
 }

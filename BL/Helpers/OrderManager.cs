@@ -81,7 +81,7 @@ namespace Helpers
         {
             return new Order
             {
-                
+
                 Id = o.Id,
                 BurgerOrderType = (BurgerOrderType)o.OrderType,
                 Description = o.OrderVerbalDscription,
@@ -194,7 +194,7 @@ namespace Helpers
                 // --- שלב הביצוע ב-DAL ---
 
                 // 7. עדכון סטטוס ההזמנה ל-InProgress ושמירה ב-DAL
-           
+
                 // 8. יצירת רשומת משלוח (Delivery) חדשה ב-DAL
                 s_dal.Delivery.Create(new DO.Delivery(
                     id: 0, // מספר רץ ייווצר ב-DAL
@@ -381,7 +381,7 @@ namespace Helpers
         {
             // 1. שליפת מיקום החברה מהקונפיגורציה
             double? shopLat = s_dal.Config.Latitude;
-            double? shopLon = s_dal.Config.Longtitude ; 
+            double? shopLon = s_dal.Config.Longtitude;
 
             // 2. בדיקות תקינות (אם חסר מיקום חברה או מיקום הזמנה - אי אפשר לחשב)
             if (shopLat == null || shopLon == null || order.Latitude == 0 || order.Longitude == 0)
@@ -390,7 +390,7 @@ namespace Helpers
             }
 
             // 3. קריאה לכלי שלנו
-            return Tools.GetActualDistance(shopLat.Value, shopLon.Value, order.Latitude, order.Longitude, (BO.TransportType)order.OrderType );
+            return Tools.GetActualDistance(shopLat.Value, shopLon.Value, order.Latitude, order.Longitude, (BO.TransportType)order.OrderType);
         }
 
         /// <summary>
@@ -458,31 +458,31 @@ namespace Helpers
 
         /// <summary>
         /// חישוב מרחק אווירי לפי כתובת הלקוח וכתובת החברה.
-            /// </summary>
+        /// </summary>
         internal static double GetAirDistance(DO.Order o)
-    {
-        if (s_dal.Config.Latitude == null || s_dal.Config.Longtitude == null)
-            return 0;
+        {
+            if (s_dal.Config.Latitude == null || s_dal.Config.Longtitude == null)
+                return 0;
 
-        return OrderManager.GetAirDistance(
-            s_dal.Config.Latitude.Value, s_dal.Config.Longtitude.Value,
-            o.Latitude, o.Longitude);
-    }
+            return OrderManager.GetAirDistance(
+                s_dal.Config.Latitude.Value, s_dal.Config.Longtitude.Value,
+                o.Latitude, o.Longitude);
+        }
 
         /// <summary>
         /// חישוב סטטוס עמידה בלו"ז לפי זמני מערכת והגדרות Config.
         /// </summary>
         internal static BO.ScheduleStatus GetScheduleStatus(DO.Order o)
-    {
-        var elapsed = s_dal.Config.Clock - o.OrderTimeStart;
-        var maxTime = s_dal.Config.MaxTimeSupllyRange;
-        var riskRange = s_dal.Config.RiskRange;
+        {
+            var elapsed = s_dal.Config.Clock - o.OrderTimeStart;
+            var maxTime = s_dal.Config.MaxTimeSupllyRange;
+            var riskRange = s_dal.Config.RiskRange;
 
-        if (elapsed > maxTime)
-            return BO.ScheduleStatus.Late;
-        if (elapsed > riskRange)
-            return BO.ScheduleStatus.InRisk;
-        return BO.ScheduleStatus.OnTime;
+            if (elapsed > maxTime)
+                return BO.ScheduleStatus.Late;
+            if (elapsed > riskRange)
+                return BO.ScheduleStatus.InRisk;
+            return BO.ScheduleStatus.OnTime;
         }
         /// <summary>
         /// Returns the OrderStatus for the given order id.
@@ -534,10 +534,10 @@ namespace Helpers
 
         /// <summary>
         /// Returns total processing time for an order.
-            /// Definition: if the order has at least one completed delivery (DeliveryEndTime != null),
-            /// processing time = time between order.OrderTimeStart and the latest delivery end time.
-            /// If there are no completed deliveries, returns TimeSpan.Zero.
-            /// </summary>
+        /// Definition: if the order has at least one completed delivery (DeliveryEndTime != null),
+        /// processing time = time between order.OrderTimeStart and the latest delivery end time.
+        /// If there are no completed deliveries, returns TimeSpan.Zero.
+        /// </summary>
         internal static TimeSpan GetProcessingTime(int orderId)
         {
             try
@@ -571,5 +571,44 @@ namespace Helpers
             }
         }
 
+
+
+        public static List<OrderInList> FilterOrdersByStatus(
+    IEnumerable<OrderInList> orders,
+    OrderStatus status)
+        {
+            if (orders == null) return new List<OrderInList>();
+
+            // אם יש לך ערך "All" ב-OrderStatus, אפשר להשאיר הכל:
+            if (status == OrderStatus.All)
+                return orders.ToList();
+
+            return orders
+                .Where(o => o.Status == status)
+                .ToList();
+        }
+
+
+
+        public static IEnumerable<OrderInList> SortOrders(
+    IEnumerable<OrderInList> orders,
+    OrderSortField sortField)
+        {
+            if (orders == null) return Enumerable.Empty<OrderInList>();
+
+            return sortField switch
+            {
+                OrderSortField.byID =>
+                    orders.OrderBy(o => o.OrderId),
+
+                OrderSortField.byName =>
+                    orders.OrderBy(o => o.CustomerName ?? string.Empty),
+
+                OrderSortField.byDistanceFromTheResturant =>
+                    orders.OrderBy(o => o.AirDistance),
+
+                _ => orders
+            };
+        }
     }
-}
+ }
