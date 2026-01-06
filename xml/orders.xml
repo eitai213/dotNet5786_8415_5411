@@ -10,7 +10,7 @@
     <OrdererFullName>דני</OrdererFullName>
     <OrdererPhoneNumber>0500000001</OrdererPhoneNumber>
     <OrderWeight>0.5</OrderWeight>
-    <OrderTimeStart>2025-12-31T14:49:00.2233352+02:00</OrderTimeStart>
+    <OrderTimeStart>2026-01-06T14:57:33.7669262+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1001</Id>
@@ -22,7 +22,7 @@
     <OrdererFullName>מיכל</OrdererFullName>
     <OrdererPhoneNumber>0500000002</OrdererPhoneNumber>
     <OrderWeight>0.3</OrderWeight>
-    <OrderTimeStart>2025-12-31T14:59:00.229144+02:00</OrderTimeStart>
+    <OrderTimeStart>2026-01-06T15:07:33.7711766+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1002</Id>
@@ -34,18 +34,6 @@
     <OrdererFullName>אורן</OrdererFullName>
     <OrdererPhoneNumber>0500000003</OrdererPhoneNumber>
     <OrderWeight>0.4</OrderWeight>
-    <OrderTimeStart>2025-12-31T15:09:00.2528581+02:00</OrderTimeStart>
-  </Order>
-  <Order>
-    <Id>1004</Id>
-    <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>דגשגדש</OrderVerbalDscription>
-    <address>גדשגשד</address>
-    <Latitude>22</Latitude>
-    <Longitude>0</Longitude>
-    <OrdererFullName>יוני</OrdererFullName>
-    <OrdererPhoneNumber>dsada</OrdererPhoneNumber>
-    <OrderWeight>0.5</OrderWeight>
-    <OrderTimeStart>2025-12-31T15:19:00.0903527+02:00</OrderTimeStart>
+    <OrderTimeStart>2026-01-06T15:17:33.7988751+02:00</OrderTimeStart>
   </Order>
 </ArrayOfOrder>

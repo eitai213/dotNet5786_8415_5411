@@ -262,4 +262,31 @@ internal static class CourierManager
         }
     }
 
+
+
+    internal static IEnumerable<CourierInList> SortCouriers(
+    IEnumerable<CourierInList> couriers,
+    CourierSortField sortField,
+    bool descending = false)
+    {
+        if (couriers == null) throw new ArgumentNullException(nameof(couriers));
+
+        if (sortField == CourierSortField.All)
+            return couriers;
+
+        Func<CourierInList, object> keySelector = sortField switch
+        {
+            CourierSortField.byId => c => c.Id,
+            CourierSortField.byName => c => c.Name ?? string.Empty,
+            CourierSortField.byDistanceFromTheResturant => c => c.MaxDistance,
+            _ => c => c.Id
+        };
+
+        // מיון + Tie-breaker יציב לפי Id
+        return descending
+            ? couriers.OrderByDescending(keySelector).ThenBy(c => c.Id)
+            : couriers.OrderBy(keySelector).ThenBy(c => c.Id);
+    }
+
+
 }

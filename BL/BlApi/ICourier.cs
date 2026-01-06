@@ -1,4 +1,6 @@
-﻿namespace BlApi;
+﻿using BO;
+
+namespace BlApi;
 
 /// <summary>
 /// ממשק שירות לוגי עבור ישות "שליח"
@@ -56,4 +58,12 @@ public interface ICourier : IObservable //stage 5 הרחבת ממשק
     /// <param name="requesterId">ת"ז של המשתמש המבקש (חייב להיות מנהל).</param>
     /// <param name="courierId">ת"ז של השליח למחיקה.</param>
     void DeleteCourier(int requesterId, int courierId);
+
+    /// <summary>
+    /// ממיין את הרשימה של הCourier לפי sortField
+    /// <param name="couriers"> הרשימה שצריך למיין </param>
+    /// <param name="sortField">הקריטריון למיון הרשימה</param>
+    /// <param name="descending">עולה או יורד</param>
+    /// <returns></returns>
+    public IEnumerable<CourierInList> SortCouriers(IEnumerable<CourierInList> couriers,CourierSortField sortField, bool descending = false);
 }

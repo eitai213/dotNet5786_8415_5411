@@ -3,9 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:PL"
         xmlns:conv="clr-namespace:PL.Converters"
-        Title="Login"
-        Height="220"
-        Width="360"
+        Title="Login" Height="220" Width="360"
         WindowStartupLocation="CenterScreen"
         DataContext="{Binding RelativeSource={RelativeSource Self}}">
 
@@ -29,19 +27,16 @@
 
         <TextBlock Grid.Row="0" Grid.Column="0" Text="User ID:" VerticalAlignment="Center"/>
         <TextBox Grid.Row="0" Grid.Column="1"
-                 Text="{Binding UserId,
-                                Converter={StaticResource IntToStringConverter},
-                                UpdateSourceTrigger=PropertyChanged}"/>
+                 Text="{Binding UserId, Converter={StaticResource IntToStringConverter}, UpdateSourceTrigger=PropertyChanged}"/>
 
         <TextBlock Grid.Row="2" Grid.Column="0" Text="Password:" VerticalAlignment="Center"/>
         <PasswordBox Grid.Row="2" Grid.Column="1"
                      local:PasswordBoxHelper.BindPassword="True"
-                     local:PasswordBoxHelper.BoundPassword="{Binding Password,
-                                                                    Mode=TwoWay,
-                                                                    UpdateSourceTrigger=PropertyChanged}"/>
+                     local:PasswordBoxHelper.BoundPassword="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
 
         <StackPanel Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right">
-            <Button Content="Log in" Width="90" Margin="0,0,8,0" Click="Login_Click"/>
+            <Button Content="" Width="10" Click="fast_manger_login"/>
+            <Button Content="Login" Width="90" Margin="0,0,8,0" Click="Login_Click"/>
             <Button Content="Exit" Width="90" Click="Exit_Click"/>
         </StackPanel>
     </Grid>

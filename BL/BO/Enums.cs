@@ -29,7 +29,11 @@ public enum OrderStatus
     /// <summary>
     /// בוטלה - ההזמנה סגורה (סוג סיום המשלוח האחרון: "בוטל")
     /// </summary>
-    Cancelled
+    Cancelled,
+    /// <summary>
+    /// בשביל הסינון במסכי ה  PL
+    /// </summary>
+    All
 }
 
 
@@ -87,9 +91,11 @@ public enum DeliveryFinalStatus
     Canceled            // המשלוח בוטל
 }
 
-
+ 
 public enum CourierSortField
 {
-    byId = 0 , byName = 1 , byDistance = 2
+    byId = 0 , byName = 1 , byDistanceFromTheResturant = 2 , All = 3
 }
+
+
 public enum TimeUnit { MINUTE, HOUR, DAY, YEAR }

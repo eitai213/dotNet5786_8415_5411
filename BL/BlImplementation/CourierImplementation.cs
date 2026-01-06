@@ -33,5 +33,5 @@ internal class CourierImplementation : BlApi.ICourier
             CourierManager.Observers.RemoveListObserver(listObserver); //stage 5
     public void RemoveObserver(int id, Action observer) =>
             CourierManager.Observers.RemoveObserver(id, observer); //stage 5
-
+    public IEnumerable<CourierInList> SortCouriers(IEnumerable<CourierInList> couriers, CourierSortField sortField, bool descending = false) => CourierManager.SortCouriers(couriers,sortField,descending);
 }

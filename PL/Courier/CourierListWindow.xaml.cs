@@ -4,6 +4,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace PL.Courier
 {
@@ -11,7 +13,6 @@ namespace PL.Courier
     {
         private static readonly IBl s_bl = BlApi.Factory.Get;
         private readonly int _managerId;
-        private readonly HashSet<int> _observedCourierIds = new();
 
         public CourierListWindow()
         {
@@ -19,28 +20,18 @@ namespace PL.Courier
             _managerId = s_bl.Admin.GetConfig().BossId;
         }
 
-        public sealed class ActiveFilterOption
-        {
-            public string Display { get; init; } = "";
-            public bool? Value { get; init; }
-        }
-
-        public IReadOnlyList<ActiveFilterOption> ActiveFilterOptions { get; } =
-            new List<ActiveFilterOption>
-            {
-                new ActiveFilterOption { Display = "All", Value = null },
-                new ActiveFilterOption { Display = "Active", Value = true },
-                new ActiveFilterOption { Display = "Inactive", Value = false }
-            };
+        // ---------------- Dependency Properties ----------------
 
         public IEnumerable<CourierInList> CourierList
         {
             get => (IEnumerable<CourierInList>)GetValue(CourierListProperty);
             set => SetValue(CourierListProperty, value);
         }
+
         public static readonly DependencyProperty CourierListProperty =
             DependencyProperty.Register(nameof(CourierList),
-                typeof(IEnumerable<CourierInList>), typeof(CourierListWindow),
+                typeof(IEnumerable<CourierInList>),
+                typeof(CourierListWindow),
                 new PropertyMetadata(null));
 
         public CourierInList SelectedCourier
@@ -48,86 +39,60 @@ namespace PL.Courier
             get => (CourierInList)GetValue(SelectedCourierProperty);
             set => SetValue(SelectedCourierProperty, value);
         }
+
         public static readonly DependencyProperty SelectedCourierProperty =
             DependencyProperty.Register(nameof(SelectedCourier),
-                typeof(CourierInList), typeof(CourierListWindow),
+                typeof(CourierInList),
+                typeof(CourierListWindow),
                 new PropertyMetadata(null));
 
-        public TransportType? SelectedTransportType
+        // ✅ TransportType filter (DataBinding מלא)
+        public TransportType SelectedTransportType
         {
-            get => (TransportType?)GetValue(SelectedTransportTypeProperty);
+            get => (TransportType)GetValue(SelectedTransportTypeProperty);
             set => SetValue(SelectedTransportTypeProperty, value);
         }
+
         public static readonly DependencyProperty SelectedTransportTypeProperty =
             DependencyProperty.Register(nameof(SelectedTransportType),
-                typeof(TransportType?), typeof(CourierListWindow),
-                new PropertyMetadata(TransportType.All, OnFilterChanged));
+                typeof(TransportType),
+                typeof(CourierListWindow),
+                new PropertyMetadata(TransportType.All, OnFiltersChanged));
 
+        // ✅ Active filter (DataBinding מלא)
         public bool? IsActiveFilter
         {
             get => (bool?)GetValue(IsActiveFilterProperty);
             set => SetValue(IsActiveFilterProperty, value);
         }
+
         public static readonly DependencyProperty IsActiveFilterProperty =
             DependencyProperty.Register(nameof(IsActiveFilter),
-                typeof(bool?), typeof(CourierListWindow),
-                new PropertyMetadata(null, OnFilterChanged));
+                typeof(bool?),
+                typeof(CourierListWindow),
+                new PropertyMetadata(null, OnFiltersChanged));
 
-        private static void OnFilterChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        // ✅ Sort field (DataBinding מלא)
+        public CourierSortField SelectedCourierSortField
+        {
+            get => (CourierSortField)GetValue(SelectedCourierSortFieldProperty);
+            set => SetValue(SelectedCourierSortFieldProperty, value);
+        }
+
+        public static readonly DependencyProperty SelectedCourierSortFieldProperty =
+            DependencyProperty.Register(nameof(SelectedCourierSortField),
+                typeof(CourierSortField),
+                typeof(CourierListWindow),
+                new PropertyMetadata(CourierSortField.All, OnFiltersChanged));
+
+        private static void OnFiltersChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             var win = (CourierListWindow)d;
             if (win.IsLoaded)
                 win.RefreshList();
         }
 
-        private void listObserver()
-        {
-            Dispatcher.Invoke(() => RefreshList());
-        }
-
-        private void Window_Loaded(object sender, RoutedEventArgs e)
-        {
-            s_bl.Courier.AddObserver(listObserver);
-            EnsureItemObserversRegistered();
-            RefreshList();
-        }
-
-        private void Window_Closed(object sender, EventArgs e)
-        {
-            try { s_bl.Courier.RemoveObserver(listObserver); } catch { }
-
-            foreach (var id in _observedCourierIds.ToList())
-            {
-                try { s_bl.Courier.RemoveObserver(id, listObserver); } catch { }
-                _observedCourierIds.Remove(id);
-            }
-        }
-
-        private void EnsureItemObserversRegistered()
-        {
-            IEnumerable<int> ids;
-            try
-            {
-                ids = s_bl.Courier.GetCouriers(_managerId, null).Select(c => c.Id);
-            }
-            catch
-            {
-                return;
-            }
-
-            var newIds = ids.ToHashSet();
-
-            foreach (var id in newIds.Except(_observedCourierIds))
-            {
-                try { s_bl.Courier.AddObserver(id, listObserver); _observedCourierIds.Add(id); } catch { }
-            }
-
-            foreach (var id in _observedCourierIds.Except(newIds).ToList())
-            {
-                try { s_bl.Courier.RemoveObserver(id, listObserver); } catch { }
-                _observedCourierIds.Remove(id);
-            }
-        }
+        // ---------------- Logic ----------------
 
         private void RefreshList()
         {
@@ -135,24 +100,45 @@ namespace PL.Courier
             {
                 var couriers = s_bl.Courier.GetCouriers(_managerId, IsActiveFilter);
 
-                if (SelectedTransportType != null && SelectedTransportType != TransportType.All)
+                if (SelectedTransportType != TransportType.All)
                     couriers = couriers.Where(c => c.TransportType == SelectedTransportType);
 
+                // מיון לפי שדה נבחר
+                if (SelectedCourierSortField != CourierSortField.All)
+                    couriers = s_bl.Courier.SortCouriers(couriers, SelectedCourierSortField);
+
                 CourierList = couriers.ToList();
-                EnsureItemObserversRegistered();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error loading couriers:\n{ex.Message}",
-                    "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Error loading list: {ex.Message}", "Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
-        private void RefreshButton_Click(object sender, RoutedEventArgs e) => RefreshList();
+        // ---------------- Observer ----------------
 
-        private void AddButton_Click(object sender, RoutedEventArgs e) => new CourierWindow().Show();
+        private void listObserver() => Dispatcher.Invoke(RefreshList);
 
-        private void OpenCourier_DoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            s_bl.Courier.AddObserver(listObserver);
+            RefreshList();
+        }
+
+        private void Window_Closed(object sender, EventArgs e)
+        {
+            s_bl.Courier.RemoveObserver(listObserver);
+        }
+
+        // ---------------- UI Events ----------------
+
+        private void AddButton_Click(object sender, RoutedEventArgs e)
+        {
+            new CourierWindow().Show();
+        }
+
+        private void OpenCourier_DoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (SelectedCourier != null)
                 new CourierWindow(SelectedCourier.Id).Show();
@@ -167,21 +153,26 @@ namespace PL.Courier
                 return;
             }
 
-            if (MessageBox.Show($"Delete courier '{SelectedCourier.Name}'?", "Confirm",
-                    MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+            if (MessageBox.Show(
+                    $"Are you sure you want to delete courier '{SelectedCourier.Name}' (ID: {SelectedCourier.Id})?",
+                    "Confirm Delete", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
                 return;
 
             try
             {
                 s_bl.Courier.DeleteCourier(_managerId, SelectedCourier.Id);
+                MessageBox.Show("Courier deleted successfully.", "Success",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
                 RefreshList();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error deleting courier:\n{ex.Message}",
-                    "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Error deleting courier:\n{ex.Message}", "Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+        private void RefreshButton_Click(object sender, RoutedEventArgs e) => RefreshList();
 
         private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
     }
