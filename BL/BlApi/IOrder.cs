@@ -1,4 +1,6 @@
-﻿namespace BlApi;
+﻿using BO;
+
+namespace BlApi;
 
 /// <summary>
 /// ממשק שירות לוגי עבור ישות "הזמנה"
@@ -60,7 +62,7 @@ public interface IOrder : IObservable //stage 5 הרחבת ממשק
     /// <param name="requesterId">ת"ז של המשתמש (חייב להיות השליח המבצע).</param>
     /// <param name="courierId">ת"ז של השליח המסיים את ההזמנה.</param>
     /// <param name="deliveryId">מזהה המשלוח שעליו מדווחים על סיום טיפול.</param>
-    void CompleteOrder(int requesterId, int courierId, int deliveryId);
+    void CompleteOrder(int requesterId, int courierId, int deliveryId, OrderStatus FinalStatusForOrder) ;
 
     /// <summary>
     /// שליח בוחר הזמנה לטיפול (הזמנה פתוחה בלבד).

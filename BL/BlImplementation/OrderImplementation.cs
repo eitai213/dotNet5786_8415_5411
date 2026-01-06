@@ -76,9 +76,9 @@ internal class OrderImplementation : BlApi.IOrder
     /// <summary>
     /// סיום טיפול בהזמנה (עדכון סוג סיום וזמני טיפול).
     /// </summary>
-    public void CompleteOrder(int requesterId, int courierId, int deliveryId)
+    public void CompleteOrder(int requesterId, int courierId, int deliveryId, OrderStatus FinalOrderStatusSelected)
     {
-       OrderManager.CompleteOrder(requesterId, courierId, deliveryId);
+       OrderManager.CompleteOrder(requesterId, courierId, deliveryId, FinalOrderStatusSelected);
     }
 
     /// <summary>

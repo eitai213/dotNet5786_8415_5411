@@ -1,13 +1,7 @@
 ﻿
 
 namespace DO;
-public enum Year
-{
-    FirstYear,
-    SecondYear,
-    ThirdYear,
-    ExtraYear
-}
+
 
 public enum TransportType
 {
@@ -17,10 +11,34 @@ public enum TransportType
     Car = 3
 }
 
-public enum OrderState
+public enum OrderStatus
 {
-    Open=0, Close=1, BeingHandlend=2
+    /// <summary>
+    /// פתוחה - לא נמצאת בטיפול של אף שליח כרגע ועוד לא נסגרה מסיבה כלשהי
+    /// </summary>
+    Open,
+
+    /// <summary>
+    /// בטיפול - בטיפול כרגע על ידי שליח (שויכה לשליח או נאספה)
+    /// </summary>
+    InProgress,
+
+    /// <summary>
+    /// סופקה - ההזמנה סגורה, נמסרה למזמין (סוג סיום המשלוח האחרון: "סופק")
+    /// </summary>
+    Delivered,
+
+    /// <summary>
+    /// מזמין סירב לקבל - ההזמנה סגורה (סוג סיום המשלוח האחרון: "מזמין סירב לקבל")
+    /// </summary>
+    CustomerRefused,
+
+    /// <summary>
+    /// בוטלה - ההזמנה סגורה (סוג סיום המשלוח האחרון: "בוטל")
+    /// </summary>
+    Cancelled
 }
+
 
 public enum BurgerOrderType
 {
@@ -34,16 +52,4 @@ public enum MainOptions
     Config = 6 , ResetAll = 7 
 }
 
-public enum DeliveryType
-{
-    City = 0,
-    Intercity = 1,
-    Express = 2
-}
 
-public enum FinalDeliveryState
-{
-    Open = 0,
-    Close = 1,
-    BeingHandlend = 2   // שומר את האיות כמו אצלך כדי להיות עקבי
-}

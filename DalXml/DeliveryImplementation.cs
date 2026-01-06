@@ -2,58 +2,55 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Xml.Linq;
 using DalApi;
 using DO;
 
 internal class DeliveryImplementation : IDelivery
 {
-    private static string FileName => Config.s_deliverys_xml;
+    static XElement Root() => XMLTools.LoadListFromXMLElement(Config.s_deliverys_xml);
 
-    private static XElement LoadRoot()
-    {
-        // מוודא שתמיד חוזרים עם root קיים
-        try
-        {
-            return XMLTools.LoadListFromXMLElement(FileName);
-        }
-        catch
-        {
-            var root = new XElement("ArrayOfDelivery");
-            XMLTools.SaveListToXMLElement(root, FileName);
-            return root;
-        }
-    }
+    // backward-compatible wrappers used elsewhere in file
+    static XElement LoadRoot() => Root();
+    static void SaveRoot(XElement root) => XMLTools.SaveListToXMLElement(root, Config.s_deliverys_xml);
+    static XElement MakeElem(Delivery d) => CreateElem(d);
 
-    private static void SaveRoot(XElement root) =>
-        XMLTools.SaveListToXMLElement(root, FileName);
-
-    private static XElement MakeElem(Delivery d) => new XElement("Delivery",
+    static XElement CreateElem(Delivery d) => new XElement("Delivery",
         new XElement("Id", d.Id),
         new XElement("OrderId", d.OrderId),
         new XElement("CourierId", d.CourierId),
-        new XElement("DeliveryType", d.DeliveryType?.ToString()),
-        new XElement("DeliveryStartTime", d.DeliveryStartTime),          // DateTime אצלך לא nullable – תמיד נכתב
+        d.DeliveryType is null ? null : new XElement("DeliveryType", d.DeliveryType.ToString()), // saved as string
+        d.DeliveryStartTime == default ? null : new XElement("DeliveryStartTime", d.DeliveryStartTime),
         d.ActualDistance is null ? null : new XElement("ActualDistance", d.ActualDistance),
         d.DeliveryFinalState is null ? null : new XElement("DeliveryFinalState", d.DeliveryFinalState!.ToString()),
-        new XElement("DeliveryEndTime", d.DeliveryEndTime)               // גם זה לא nullable אצלך – תמיד נכתב
+        d.DeliveryEndTime is null ? null : new XElement("DeliveryEndTime", d.DeliveryEndTime)
     );
 
-    private static Delivery Parse(XElement e)
+    // safe parser helper
+    private static DateTime? ParseNullableDateTime(XElement? el)
     {
-        int id = (int?)e.Element("Id") ?? 0;
+        if (el is null) return null;
+        var s = (string?)el;
+        if (string.IsNullOrWhiteSpace(s)) return null;
+        return DateTime.TryParse(s, out var dt) ? dt : throw new FormatException($"can't convert element '{el.Name}' value '{s}' to DateTime");
+    }
+
+    static Delivery Parse(XElement e)
+    {
+        int id = (int?)e.Element("Id") ?? throw new FormatException("Id missing");
         int orderId = (int?)e.Element("OrderId") ?? 0;
         int courierId = (int?)e.Element("CourierId") ?? 0;
 
         string? dtStr = (string?)e.Element("DeliveryType");
-        Enum? dType = string.IsNullOrEmpty(dtStr) ? null : (Enum)(object)Enum.Parse<DeliveryType>(dtStr);
+        Enum? dType = string.IsNullOrWhiteSpace(dtStr) ? null : (Enum)(object)Enum.Parse<TransportType>(dtStr!);
 
         string? fsStr = (string?)e.Element("DeliveryFinalState");
-        Enum? fState = string.IsNullOrEmpty(fsStr) ? null : (Enum)(object)Enum.Parse<FinalDeliveryState>(fsStr);
+        Enum? fState = string.IsNullOrWhiteSpace(fsStr) ? null : (Enum)(object)Enum.Parse<OrderStatus>(fsStr!);
 
-        DateTime start = (DateTime?)e.Element("DeliveryStartTime") ?? DateTime.MinValue;
+        DateTime? start = ParseNullableDateTime(e.Element("DeliveryStartTime"));
         double? actual = (double?)e.Element("ActualDistance");
-        DateTime end = (DateTime?)e.Element("DeliveryEndTime") ?? DateTime.MinValue;
+        DateTime? end = ParseNullableDateTime(e.Element("DeliveryEndTime"));
 
         return new Delivery(id, orderId, courierId, dType, start, actual, fState, end);
     }

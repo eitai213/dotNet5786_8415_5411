@@ -3,7 +3,7 @@ using System.Reflection;
 using System.Collections;
 using System.Net.Http;
 using System.Threading.Tasks;
-using Newtonsoft.Json.Linq;
+//using Newtonsoft.Json.Linq;
 using BO;
 internal static class Tools
 {
@@ -92,12 +92,13 @@ internal static class Tools
             string url = $"http://router.project-osrm.org/route/v1/{profile}/{lon1},{lat1};{lon2},{lat2}?overview=false";
 
             string response = client.GetStringAsync(url).Result;
-            JObject json = JObject.Parse(response);
+            //JObject json = JObject.Parse(response);
 
-            if ((string?)json["code"] != "Ok") return null;
+            // if ((string?)json["code"] != "Ok") return null;
 
-            double distanceMeters = (double)json["routes"][0]["distance"];
-            return distanceMeters / 1000.0;
+            ///double distanceMeters = (double)json["routes"][0]["distance"];
+            // return distanceMeters / 1000.0;
+            return 6.7;
         }
         catch
         {

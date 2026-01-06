@@ -330,7 +330,7 @@ internal static class Program
                         if (!string.IsNullOrWhiteSpace(dt))
                         {
                             // cast specific enum to System.Enum, because DO.Delivery stores Enum
-                            delType = (Enum)(object)(DeliveryType)int.Parse(dt);
+                            delType = (Enum)(object)(TransportType)int.Parse(dt);
                         }
 
                         Console.Write("DeliveryStartTime (yyyy-MM-dd HH:mm, empty=keep): ");
@@ -344,7 +344,7 @@ internal static class Program
                         Enum? finalState = null;
                         if (!string.IsNullOrWhiteSpace(fs))
                         {
-                            finalState = (Enum)(object)(FinalDeliveryState)int.Parse(fs);
+                            finalState = (Enum)(object)(int.Parse(fs));
                         }
 
                         Console.Write("DeliveryEndTime (yyyy-MM-dd HH:mm, empty=keep): ");
@@ -547,7 +547,7 @@ internal static class Program
         int cid = AskInt("");
 
         Console.Write("DeliveryType (0=City,1=Intercity,2=Express): ");
-        var dt = (DeliveryType)int.Parse(Console.ReadLine() ?? "0");
+        var dt = (TransportType)int.Parse(Console.ReadLine() ?? "0");
         Enum deliveryType = (Enum)(object)dt; // because DO.Delivery stores System.Enum
 
         Console.Write("DeliveryStartTime (yyyy-MM-dd HH:mm, empty=now): ");
@@ -558,7 +558,7 @@ internal static class Program
 
         Console.Write("FinalState (0=Open,1=Close,2=BeingHandlend, empty=null): ");
         string? fs = Console.ReadLine();
-        Enum? final = string.IsNullOrWhiteSpace(fs) ? null : (Enum)(object)(FinalDeliveryState)int.Parse(fs);
+        Enum? final = string.IsNullOrWhiteSpace(fs) ? null : (Enum)(object)int.Parse(fs);
 
         Console.Write("DeliveryEndTime (yyyy-MM-dd HH:mm, empty=now): ");
         string? e = Console.ReadLine();
