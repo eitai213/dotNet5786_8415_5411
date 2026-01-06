@@ -42,7 +42,7 @@ public class DeliveryPerOrderInList
     /// סוג סיום משלוח (סטטוס סופי: סופק/בוטל/וכו')
     /// (יכול להיות null אם המשלוח עדיין לא הסתיים)
     /// </summary>
-    public DeliveryFinalStatus? Status { get; init; }
+    public OrderStatus? Status { get; init; }
 
     /// <summary>
     /// זמן סיום משלוח

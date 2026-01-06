@@ -273,7 +273,7 @@ namespace Helpers
 
                     OrderId = d.OrderId,
 
-                    Status = (DeliveryFinalStatus)d.DeliveryFinalState!,
+                    Status = (OrderStatus)d.DeliveryFinalState!,
 
                     ActualDistance = OrderManager.CalculateActualDistance(null),
 
@@ -456,12 +456,12 @@ namespace Helpers
                     return BO.OrderStatus.InProgress;
 
                 // map final delivery state to order status
-                var final = (BO.DeliveryFinalStatus)last.DeliveryFinalState!;
+                var final = (BO.OrderStatus)last.DeliveryFinalState!;
                 return final switch
                 {
-                    BO.DeliveryFinalStatus.Delivered => BO.OrderStatus.Delivered,
-                    BO.DeliveryFinalStatus.CustomerRefused => BO.OrderStatus.CustomerRefused,
-                    BO.DeliveryFinalStatus.Canceled => BO.OrderStatus.Cancelled,
+                    BO.OrderStatus.Delivered => BO.OrderStatus.Delivered,
+                    BO.OrderStatus.CustomerRefused => BO.OrderStatus.CustomerRefused,
+                    BO.OrderStatus.Cancelled => BO.OrderStatus.Cancelled,
                     _ => BO.OrderStatus.Open
                 };
             }

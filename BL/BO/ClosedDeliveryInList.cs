@@ -45,7 +45,7 @@ public class ClosedDeliveryInList
     /// סוג סיום המשלוח (סטטוס סופי: סופק/בוטל/סירב)
     /// (מתוך DO.Delivery)
     /// </summary>
-    public DeliveryFinalStatus? Status { get; init; }
+    public OrderStatus? Status { get; init; }
 
     /// <summary>
     /// דריסה של ToString באמצעות מתודת העזר Tools

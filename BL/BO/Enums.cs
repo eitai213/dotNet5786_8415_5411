@@ -81,15 +81,6 @@ public enum BurgerOrderType
     NotChosen = 0,Fries = 1, singlePatty = 2, doublePatty = 3,
 }
 
-/// <summary>
-/// סטטוס סיום משלוח (מייצג כיצד הסתיים המשלוח)
-/// </summary>
-public enum DeliveryFinalStatus
-{
-    Delivered,          // סופק בהצלחה
-    CustomerRefused,    // הלקוח סירב לקבל
-    Canceled            // המשלוח בוטל
-}
 
  
 public enum CourierSortField
