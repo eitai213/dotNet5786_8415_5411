@@ -108,8 +108,9 @@ internal static class CourierManager
     {
         try
         {
-            if (requesterId != s_dal.Config.bossId)
-                throw new BlInvalidActionException("Only the manager can update courier");
+
+            if (requesterId != s_dal.Config.bossId && requesterId != courier.Id)
+                throw new BlInvalidActionException("Only the manager Or This Courier can update This Courier");
 
             s_dal.Courier.Update(new DO.Courier(
                 courier.Id, courier.Name, courier.PhoneNumber, courier.Email,

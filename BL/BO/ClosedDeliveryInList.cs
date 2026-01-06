@@ -17,7 +17,7 @@ public class ClosedDeliveryInList
     /// </summary>
     public int OrderId { get; init; }
 
-    public BurgerOrderType BurgerOrderType { get; init; }
+    public BurgerOrderType? BurgerOrderType { get; init; }
 
     /// <summary>
     /// כתובת מלאה של ההזמנה (מתוך DO.Order)

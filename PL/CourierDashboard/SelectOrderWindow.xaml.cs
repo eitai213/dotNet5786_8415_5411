@@ -34,7 +34,7 @@ namespace PL.CourierDashboard
             try
             {
                 // קריאה למתודה שמחזירה רק הזמנות פתוחות המתאימות למרחק של השליח
-                OpenOrdersList = s_bl.Order.GetOpenOrders(_managerId,_courierId,OrderStatus.Open,OrderStatus.Open);
+                OpenOrdersList = s_bl.Order.GetOpenOrders(_courierId, _courierId,OrderStatus.Open,OrderStatus.Open);
             }
             catch (Exception ex)
             {
@@ -51,7 +51,7 @@ namespace PL.CourierDashboard
                 try
                 {
                     // עדכון ב-BL שהשליח בחר לטפל בהזמנה זו [cite: 1820-1825]
-                    s_bl.Order.AssignOrderToCourier(_managerId,_courierId, selectedOrder.OrderId);
+                    s_bl.Order.AssignOrderToCourier(_courierId, _courierId, selectedOrder.OrderId);
 
                     MessageBox.Show($"Order {selectedOrder.OrderId} collected successfully!", "Success");
                     this.Close(); // סגירת החלון לאחר בחירה מוצלחת [cite: 2225]

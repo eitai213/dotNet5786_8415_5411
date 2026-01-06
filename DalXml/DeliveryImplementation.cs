@@ -43,10 +43,10 @@ internal class DeliveryImplementation : IDelivery
         int courierId = (int?)e.Element("CourierId") ?? 0;
 
         string? dtStr = (string?)e.Element("DeliveryType");
-        Enum? dType = string.IsNullOrWhiteSpace(dtStr) ? null : (Enum)(object)Enum.Parse<TransportType>(dtStr!);
+        TransportType? dType = string.IsNullOrWhiteSpace(dtStr) ? null : (TransportType)Enum.Parse<TransportType>(dtStr!);
 
         string? fsStr = (string?)e.Element("DeliveryFinalState");
-        Enum? fState = string.IsNullOrWhiteSpace(fsStr) ? null : (Enum)(object)Enum.Parse<OrderStatus>(fsStr!);
+        OrderStatus? fState = string.IsNullOrWhiteSpace(fsStr) ? null : (OrderStatus)Enum.Parse<OrderStatus>(fsStr!);
 
         DateTime? start = ParseNullableDateTime(e.Element("DeliveryStartTime"));
         double? actual = (double?)e.Element("ActualDistance");

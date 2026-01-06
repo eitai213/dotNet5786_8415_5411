@@ -83,7 +83,7 @@
                     Click="OpenSelectOrder_Click" Style="{StaticResource NavButtonStyle}"/>
 
             <Button Content="Delivery History" Height="45" Margin="5"
-                     Style="{StaticResource NavButtonStyle}"/>
+                     Style="{StaticResource NavButtonStyle}" Click="OpenHistory_Click"/>
         </UniformGrid>
     </Grid>
 </Window>

@@ -264,27 +264,84 @@ namespace Helpers
         {
             try
             {
+                // fetch DO deliveries that have a final state (use DO enum values)
+                var deliveries = s_dal.Delivery.ReadAll(d =>
+                    d.CourierId == courierId &&
+                    d.DeliveryFinalState != null);
 
-                var deliveries = s_dal.Delivery.ReadAll().Where(d => d.CourierId == courierId && d.DeliveryFinalState != null);
-                return deliveries.Select(d => new ClosedDeliveryInList
+                var list = deliveries.Select(d =>
                 {
+                    // safe read of related order (may be null in inconsistent data)
+                    var order = s_dal.Order.Read(d.OrderId);
 
-                    DeliveryId = d.Id,
+                    // safe mapping of DO delivery final state -> BO.OrderStatus (nullable)
+                    BO.OrderStatus? status = null;
+                    if (d.DeliveryFinalState != null)
+                    {
+                        try
+                        {
+                            status = (BO.OrderStatus)Convert.ToInt32(d.DeliveryFinalState);
+                        }
+                        catch
+                        {
+                            // try parse by name as fallback
+                            Enum.TryParse<BO.OrderStatus>(d.DeliveryFinalState.ToString(), out var st);
+                            status = st;
+                        }
+                    }
 
-                    OrderId = d.OrderId,
+                    // safe mapping of delivery transport type -> BO.TransportType
+                    BO.TransportType deliveryTransport = BO.TransportType.Foot; // default fallback
+                    if (d.DeliveryType != null)
+                    {
+                        try
+                        {
+                            // unbox numeric value then cast
+                            int underlying = Convert.ToInt32(d.DeliveryType);
+                            if (Enum.IsDefined(typeof(BO.TransportType), underlying))
+                                deliveryTransport = (BO.TransportType)underlying;
+                            else
+                            {
+                                // fallback by name
+                                Enum.TryParse<BO.TransportType>(d.DeliveryType.ToString(), out deliveryTransport);
+                            }
+                        }
+                        catch
+                        {
+                            // ignore and keep default
+                        }
+                    }
 
-                    Status = (OrderStatus)d.DeliveryFinalState!,
+                    // actual distance: use stored value if present, otherwise null or 0 per your UI needs
+                    double? actualDistance = d.ActualDistance;
 
-                    ActualDistance = OrderManager.CalculateActualDistance(null),
+                    // processing time: if end time present compute diff, otherwise zero
+                    TimeSpan processing = TimeSpan.Zero;
+                    if (d.DeliveryEndTime != null)
+                        processing = d.DeliveryEndTime.Value - d.DeliveryStartTime;
 
-                    ProcessingTime = OrderManager.GetProcessingTime(d.OrderId)
-
+                    return new ClosedDeliveryInList
+                    {
+                        DeliveryId = d.Id,
+                        OrderId = d.OrderId,
+                        Status = status,
+                        Address = order?.address ?? string.Empty,
+                        BurgerOrderType = order != null ? (BO.BurgerOrderType?)order.OrderType : null,
+                        DeliveryTransportType = deliveryTransport,
+                        ActualDistance = actualDistance,
+                        ProcessingTime = processing
+                    };
                 });
 
+                // optional filter by final order status (BO)
+                if (filterBy.HasValue)
+                    list = list.Where(d => d.Status == filterBy.Value);
+
+                return list.ToList();
             }
             catch (Exception ex)
             {
-                throw new BlInvalidActionException("Failed to load closed deliveries", ex);
+                throw new BO.BlInvalidActionException("Failed to load closed deliveries", ex);
             }
         }
 

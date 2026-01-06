@@ -8,7 +8,8 @@ public enum TransportType
     Foot = 0,
     Bicycle = 1,
     Motorcycle = 2,
-    Car = 3
+    Car = 3,
+    All = 4,
 }
 
 public enum OrderStatus

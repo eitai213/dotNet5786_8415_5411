@@ -70,7 +70,7 @@ namespace PL.CourierDashboard // חייב להיות תואם ל-x:Class ב-XAML
             try
             {
                 // שליפת השליח המעודכן (כולל ה-CurrentOrder המחושב ב-BL)
-                CurrentCourier = s_bl.Courier.GetCourier(_managerId, _courierId);
+                CurrentCourier = s_bl.Courier.GetCourier(_courierId, _courierId);
 
                 // עדכון משתני העזר עבור ה-Bindings ב-XAML
                 HasNoActiveOrder = (CurrentCourier.CurrentOrder == null); //
@@ -92,7 +92,7 @@ namespace PL.CourierDashboard // חייב להיות תואם ל-x:Class ב-XAML
         {
             try
             {
-                s_bl.Courier.UpdateCourier(_managerId, CurrentCourier); //
+                s_bl.Courier.UpdateCourier(_courierId, CurrentCourier); //
                 MessageBox.Show("Details updated.");
                 // אין צורך לקרוא ל-refresh ידנית אם ה-Update ב-BL מפעיל את ה-Observer
             }
@@ -133,7 +133,7 @@ namespace PL.CourierDashboard // חייב להיות תואם ל-x:Class ב-XAML
                 if (CurrentCourier.CurrentOrder == null) return;
 
                 // שליחת הבקשה ל-BL: מזהה שליח, מזהה משלוח, והסטטוס הנבחר
-                s_bl.Order.CompleteOrder(_managerId, _courierId  ,
+                s_bl.Order.CompleteOrder(_courierId, _courierId,
                     CurrentCourier.CurrentOrder.DeliveryId, SelectedClosingStatus
                 );
 
@@ -145,6 +145,13 @@ namespace PL.CourierDashboard // חייב להיות תואם ל-x:Class ב-XAML
             {
                 MessageBox.Show(ex.Message, "Error Finishing Delivery", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+
+        }
+
+        private void OpenHistory_Click(object sender, RoutedEventArgs e)
+        {
+            // פתיחת חלון ההיסטוריה והעברת ה-Id שקיבלנו בבנאי
+            new CourierHistoryWindow(_courierId).Show();
         }
     }
 }

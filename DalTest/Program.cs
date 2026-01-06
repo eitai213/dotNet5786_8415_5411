@@ -326,11 +326,11 @@ internal static class Program
 
                         Console.Write("DeliveryType (0=City,1=Intercity,2=Express, empty=keep): ");
                         string? dt = Console.ReadLine();
-                        Enum? delType = null;
+                        TransportType? delType = null;
                         if (!string.IsNullOrWhiteSpace(dt))
                         {
                             // cast specific enum to System.Enum, because DO.Delivery stores Enum
-                            delType = (Enum)(object)(TransportType)int.Parse(dt);
+                            delType = (TransportType)(object)(TransportType)int.Parse(dt);
                         }
 
                         Console.Write("DeliveryStartTime (yyyy-MM-dd HH:mm, empty=keep): ");
@@ -341,10 +341,10 @@ internal static class Program
 
                         Console.Write("FinalState (0=Open,1=Close,2=BeingHandlend, empty=keep): ");
                         string? fs = Console.ReadLine();
-                        Enum? finalState = null;
+                        OrderStatus? finalState = null;
                         if (!string.IsNullOrWhiteSpace(fs))
                         {
-                            finalState = (Enum)(object)(int.Parse(fs));
+                            finalState = (OrderStatus)(int.Parse(fs));
                         }
 
                         Console.Write("DeliveryEndTime (yyyy-MM-dd HH:mm, empty=keep): ");
@@ -548,7 +548,7 @@ internal static class Program
 
         Console.Write("DeliveryType (0=City,1=Intercity,2=Express): ");
         var dt = (TransportType)int.Parse(Console.ReadLine() ?? "0");
-        Enum deliveryType = (Enum)(object)dt; // because DO.Delivery stores System.Enum
+        TransportType deliveryType = (TransportType)(object)dt; // because DO.Delivery stores System.Enum
 
         Console.Write("DeliveryStartTime (yyyy-MM-dd HH:mm, empty=now): ");
         string? s = Console.ReadLine();
@@ -558,7 +558,7 @@ internal static class Program
 
         Console.Write("FinalState (0=Open,1=Close,2=BeingHandlend, empty=null): ");
         string? fs = Console.ReadLine();
-        Enum? final = string.IsNullOrWhiteSpace(fs) ? null : (Enum)(object)int.Parse(fs);
+        OrderStatus? final = string.IsNullOrWhiteSpace(fs) ? null : (OrderStatus)int.Parse(fs);
 
         Console.Write("DeliveryEndTime (yyyy-MM-dd HH:mm, empty=now): ");
         string? e = Console.ReadLine();

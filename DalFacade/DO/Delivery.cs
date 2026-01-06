@@ -28,7 +28,7 @@ public record Delivery
     /// Stored as System.Enum here to allow multiple enum types; prefer using a concrete enum
     /// type if the domain has a single delivery-type enum (see <see cref="Enums.cs"/> if present).
     /// </remarks>
-    public Enum? DeliveryType;
+    public TransportType? DeliveryType;
 
     /// <summary>
     /// The timestamp when the delivery started. Mutable field.
@@ -46,7 +46,7 @@ public record Delivery
     /// <remarks>
     /// Stored as System.Enum; consider using a concrete enum type for better type-safety.
     /// </remarks>
-    public Enum? DeliveryFinalState;
+    public OrderStatus? DeliveryFinalState;
 
     /// <summary>
     /// The timestamp when the delivery ended. Mutable field.
@@ -87,10 +87,10 @@ public record Delivery
         int id = 0,
         int orderId = 0,
         int courierId = 1,
-        Enum? deliveryType = null,
+        TransportType? deliveryType = null,
         DateTime? deliveryStartTime = null,
         double? actualDistance = null,
-        Enum? deliveryFinalState = null,
+        OrderStatus? deliveryFinalState = null,
         DateTime? deliveryEndTime = null)
     {
         Id = id;
