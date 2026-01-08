@@ -32,8 +32,8 @@
                 <TextBlock Text="TalBazBurger" FontSize="24" FontWeight="Bold" Foreground="White" 
                            HorizontalAlignment="Center" Margin="0,0,0,40"/>
 
-                <Button x:Name="BtnCouriers" Content="Couriers 🚚" Style="{StaticResource NavButtonStyle}" Click="BtnCouriers_Click"/>
-                <Button x:Name="BtnOrders" Content="Orders 📦" Style="{StaticResource NavButtonStyle}" Click="BtnOrders_Click"/>
+                <Button  Content="Couriers 🚚" Style="{StaticResource NavButtonStyle}" Click="BtnCouriers_Click"/>
+                <Button  Content="Orders 📦" Style="{StaticResource NavButtonStyle}" Click="BtnOrders_Click"/>
                 
                 <Border Background="#2F455F" CornerRadius="8" Padding="7" Margin="0,20,0,0" BorderBrush="#E3E8EE" BorderThickness="1">
                     <StackPanel VerticalAlignment="Bottom" Margin="0,0,0,0">
@@ -124,7 +124,7 @@
 
                     <!-- Save / Reload -->
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="RIGHT" Margin="0,6,0,0">
-                        <Button x:Name="BtnSaveConfig" Content="Update Configuration" Margin="0,10,10,0" Width="202" Height="31" Click="BtnSaveConfig_Click" Style="{StaticResource NavButtonStyle}" Background="#a111" />
+                        <Button  Content="Update Configuration" Margin="0,10,10,0" Width="202" Height="31" Click="BtnSaveConfig_Click" Style="{StaticResource NavButtonStyle}" Background="#a111" />
                         <Button Content="Reload Config" Width="120" Height="31" Click="BtnReloadConfig_Click" Style="{StaticResource NavButtonStyle}"  Background="#a111" />
                     </StackPanel>
 
