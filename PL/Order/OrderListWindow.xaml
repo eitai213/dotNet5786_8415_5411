@@ -81,11 +81,11 @@
                 <DataGridTextColumn Header="Order ID" Binding="{Binding OrderId}" Width="80"/>
                 <DataGridTextColumn Header="Customer" Binding="{Binding CustomerName}" Width="180"/>
                 <DataGridTextColumn Header="Burger Type" Binding="{Binding BurgerOrderType}" Width="150"/>
-                <DataGridTextColumn Header="Air Distance (km)" Binding="{Binding AirDistance}" Width="130"/>
+                <DataGridTextColumn Header="Air Distance (km)" Binding="{Binding AirDistance, StringFormat={}{0:F3}}" Width="130"/>
                 <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100"/>
                 <DataGridTextColumn Header="Schedule Status" Binding="{Binding ScheduleStatus}" Width="130"/>
-                <DataGridTextColumn Header="Time Remaining" Binding="{Binding TimeRemaining}" Width="140"/>
-                <DataGridTextColumn Header="Processing Time" Binding="{Binding ProcessingTime}" Width="140"/>
+                <DataGridTextColumn Header="Time Remaining" Binding="{Binding TimeRemaining.TotalMinutes ,StringFormat={}{0:F3}}" Width="140"/>
+                <DataGridTextColumn Header="Processing Time" Binding="{Binding ProcessingTime.TotalMinutes ,StringFormat={}{0:F3}}" Width="140"/>
                 <DataGridTextColumn Header="Deliveries" Binding="{Binding AmountOfDeliveries}" Width="120"/>
             </DataGrid.Columns>
         </DataGrid>

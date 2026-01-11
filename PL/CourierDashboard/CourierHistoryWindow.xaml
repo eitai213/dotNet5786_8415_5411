@@ -37,8 +37,8 @@
                 <DataGridTextColumn Header="Target Address" Binding="{Binding Address}" Width="*"/>
                 <DataGridTextColumn Header="Burger" Binding="{Binding BurgerOrderType}" Width="100"/>
                 <DataGridTextColumn Header="Transport" Binding="{Binding DeliveryTransportType}" Width="100"/>
-                <DataGridTextColumn Header="Distance (km)" Binding="{Binding ActualDistance, StringFormat=N2}" Width="100"/>
-                <DataGridTextColumn Header="Processing Time" Binding="{Binding ProcessingTime, StringFormat=\{:hh\\:mm\\:ss\}}" Width="120"/>
+                <DataGridTextColumn Header="Distance (km)" Binding="{Binding ActualDistance, StringFormat={}{0:F3}}" Width="100"/>
+                <DataGridTextColumn Header="Processing Time" Binding="{Binding ProcessingTime.TotalMinutes ,StringFormat={}{0:F3}}" Width="120"/>
             </DataGrid.Columns>
         </DataGrid>
     </Grid>

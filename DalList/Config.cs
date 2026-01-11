@@ -22,7 +22,7 @@ public static class Config
     internal static string? companyAdress { get; set; } = "jerusalem, 21 havad halumi street";
     internal static double? Latitude { get; set; } = 31.76495100094258;
     internal static double? Longtitude { get; set; } = 35.1901441;
-    internal static double? MaxAirDistance { get; set; } = 8;
+    internal static double? MaxAirDistance { get; set; } = 800;
     internal static double AvrageCarSpeed { get; set; } = 50; 
     internal static double AvrageMCSpeed { get; set; } = 45; 
     internal static double AvrageBCSpeed { get; set; } = 20; 
@@ -46,10 +46,10 @@ public static class Config
         // מזהי לא רץ|
 
     // כתובת/מיקום חברה
-    companyAdress = null;
-        Latitude = null;
-        Longtitude = null;     // (איות "Longitude" אבל משאיר לפי השם אצלך)
-        MaxAirDistance = null;
+    companyAdress = "jerusalem, 21 havad halumi street";
+        Latitude = 31.76495100094258;
+        Longtitude = 35.1901441;     // (איות "Longitude" אבל משאיר לפי השם אצלך)
+        MaxAirDistance = 800;
 
         // מהירויות ממוצעות
         AvrageCarSpeed = 50;

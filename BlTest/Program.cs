@@ -645,7 +645,7 @@ namespace BlTest
                 return;
             }
 
-            s_bl.Order.CompleteOrder(managerId, cid, did);
+            s_bl.Order.CompleteOrder(managerId, cid, did,OrderStatus.Delivered);
             Console.WriteLine("Order completed (delivery finished).");
         }
 

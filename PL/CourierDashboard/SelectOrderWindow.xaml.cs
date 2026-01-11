@@ -44,21 +44,32 @@ namespace PL.CourierDashboard
 
         private void CollectOrder_Click(object sender, RoutedEventArgs e)
         {
-            // שליפת האובייקט מהשורה שנלחצה דרך ה-DataContext של הכפתור
-            var button = sender as Button;
-            if (button?.DataContext is BO.OpenOrderInList selectedOrder)
+            // הערה: לפי חוק 8, עדיף להשתמש ב-Command. 
+            // אם בכל זאת משתמשים ב-Event, נשלוף את הנתון מה-SelectedItem של הרשימה (DataBinding)
+            // ולא דרך ה-Sender של הכפתור.
+
+            if (sender is Button button && button.CommandParameter is BO.OpenOrderInList selectedOrder)
             {
                 try
                 {
-                    // עדכון ב-BL שהשליח בחר לטפל בהזמנה זו [cite: 1820-1825]
                     s_bl.Order.AssignOrderToCourier(_courierId, _courierId, selectedOrder.OrderId);
 
-                    MessageBox.Show($"Order {selectedOrder.OrderId} collected successfully!", "Success");
-                    this.Close(); // סגירת החלון לאחר בחירה מוצלחת [cite: 2225]
+                    MessageBox.Show($"Order {selectedOrder.OrderId} collected successfully!",
+                                    "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                    // חוק 4: מסך העדכון ייסגר לאחר הצלחה
+                    this.Close();
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(ex.Message, "Selection Failed", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    // עמידה בחוק 1 ו-2: תפיסת השגיאה והצגתה בשפה אנושית
+                    // אנחנו לוקחים את ה-Message מה-BL כי הוא מכיל את הסיבה העסקית לכישלון
+                    string userFriendlyMessage = $"פעולת האיסוף נכשלה: {ex.Message}";
+
+                    MessageBox.Show(userFriendlyMessage,
+                                    "שגיאת איסוף",
+                                    MessageBoxButton.OK,
+                                    MessageBoxImage.Warning);
                 }
             }
         }

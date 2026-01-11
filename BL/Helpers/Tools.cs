@@ -1,10 +1,11 @@
 ﻿namespace Helpers;
-using System.Reflection;
+using DalApi;
 using System.Collections;
 using System.Net.Http;
-using System.Threading.Tasks;
-//using Newtonsoft.Json.Linq;
-using BO;
+using System.Reflection;
+using System.Text.Json; // לטיפול ב-JSON של התשובה
+
+
 internal static class Tools
 {
     /// <summary>
@@ -59,52 +60,102 @@ internal static class Tools
     //////////////////////////////////////////////////////////////////// GET JSON FROM URL ////////////////////////////////////////////////////////////////////
     ///
 
-    private static readonly HttpClient client = new HttpClient();
 
-    /// <summary>
-    /// מחזיר את מחרוזת הפרופיל המתאימה ל-OSRM לפי סוג כלי הרכב
-    /// </summary>
-    private static string GetOsrmProfile(TransportType type)
+    public static async Task<(double lat, double lon)?> GetCoordinatesAsync(string address)
     {
-        return type switch
-        {
-            // אופנוע ורכב משתמשים בכבישים -> driving
-            TransportType.Car or TransportType.Motorcycle => "driving",
-            TransportType.Foot=>"walking",
-            // ברירת מחדל
-            _ => "driving"
-        };
-    }
+        // הגדרת ה-HttpClient (עדיף להשתמש במופע סטטי אחד באפליקציה)
+        using HttpClient client = new HttpClient();
 
-    /// <summary>
-    /// מחשב מרחק ומקבל גם את סוג כלי הרכב כדי להתאים את המסלול
-    /// </summary>
-    public static double? GetActualDistance(double lat1, double lon1, double lat2, double lon2, TransportType type)
-    {
+        // חובה להוסיף User-Agent לפי חוקי OSM
+        client.DefaultRequestHeaders.Add("User-Agent", "TalBazBurgerApp/1.0");
+
         try
         {
- 
+            // 1. בניית ה-URL עם הכתובת (קידוד התווים חשוב לכתובות בעברית)
+            string url = $"https://nominatim.openstreetmap.org/search?q={Uri.EscapeDataString(address)}&format=json&limit=1";
 
-            // קבלת הפרופיל המתאים (driving / walking / cycling)
-            string profile = GetOsrmProfile(type);
+            // 2. שליחת בקשת ה-GET
+            string response = await client.GetStringAsync(url);
 
-            // שינוי ה-URL דינמית לפי הפרופיל
-            string url = $"http://router.project-osrm.org/route/v1/{profile}/{lon1},{lat1};{lon2},{lat2}?overview=false";
+            // 3. פענוח ה-JSON שחזר
+            using var doc = JsonDocument.Parse(response);
+            var root = doc.RootElement;
 
-            string response = client.GetStringAsync(url).Result;
-            //JObject json = JObject.Parse(response);
+            if (root.GetArrayLength() > 0)
+            {
+                // לוקחים את התוצאה הראשונה ברשימה
+                var firstResult = root[0];
+                double lat = double.Parse(firstResult.GetProperty("lat").GetString()!);
+                double lon = double.Parse(firstResult.GetProperty("lon").GetString()!);
 
-            // if ((string?)json["code"] != "Ok") return null;
-
-            ///double distanceMeters = (double)json["routes"][0]["distance"];
-            // return distanceMeters / 1000.0;
-            return 6.7;
+                return (lat, lon);
+            }
         }
-        catch
+        catch (Exception ex)
         {
-            return null;
+            // לפי כלל 1 ו-2: לא נזרוק סתם שגיאה, אלא ננהל אותה
+            throw new Exception("לא ניתן היה למצוא את הקואורדינטות עבור הכתובת שהוזנה.", ex);
         }
+
+        return null; // אם לא נמצאו תוצאות
     }
+
+
+    internal static double? GetActualDistance(double? shopLat, double? shopLon, double? customerLat, double? customerLon, BO.TransportType transportType)
+    {
+        // חזרה ל-null אם אין קואורדינטות (כדי שלא יוצג 0 מטעה)
+        if (shopLat == null || customerLat == null || customerLat == 0) return null;
+
+        string apiKey = "pk.592b4258472af2d086cfd92082edb4a6";
+
+        try
+        {
+            string profile = transportType switch
+            {
+                BO.TransportType.Foot => "walking",
+                BO.TransportType.Bicycle => "cycling",
+                _ => "driving"
+            };
+
+            string url = $"https://us1.locationiq.com/v1/directions/driving/{shopLon},{shopLat};{customerLon},{customerLat}?key={apiKey}&overview=false";
+
+            // פתרון סופי לבעיית ה-SSL בדיבאגר
+            var handler = new HttpClientHandler()
+            {
+                ServerCertificateCustomValidationCallback = (m, c, ch, e) => true
+            };
+
+            using (HttpClient client = new HttpClient(handler))
+            {
+                client.DefaultRequestHeaders.Add("User-Agent", "TalBazBurgerApp");
+                var response = Task.Run(() => client.GetAsync(url)).Result;
+
+                if (response.IsSuccessStatusCode)
+                {
+                    string jsonString = response.Content.ReadAsStringAsync().Result;
+                    using (JsonDocument doc = JsonDocument.Parse(jsonString))
+                    {
+                        var routes = doc.RootElement.GetProperty("routes");
+                        if (routes.GetArrayLength() > 0)
+                        {
+                            return routes[0].GetProperty("distance").GetDouble() / 1000.0;
+                        }
+                    }
+                }
+            }
+        }
+        catch (Exception)
+        {
+            // עמידה בכלל מס' 2: הודעה ברורה בשפה אנושית
+            throw new Exception("לא ניתן היה לחשב את המרחק עקב בעיית תקשורת. המרחק בטבלה יישאר ריק.");
+        }
+
+        return null; // אם ה-API נכשל, נחזיר null ולא 0
+    }
+
+
+
+
 
 
 

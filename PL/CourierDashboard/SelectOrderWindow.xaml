@@ -25,7 +25,7 @@
                 <DataGridTextColumn Header="Order ID" Binding="{Binding OrderId}" Width="80"/>
                 <DataGridTextColumn Header="Customer" Binding="{Binding CustomerName}" Width="150"/>
                 <DataGridTextColumn Header="Address" Binding="{Binding DeliveryAddress}" Width="*"/>
-                <DataGridTextColumn Header="Distance (km)" Binding="{Binding AirDistance, StringFormat={}{0:F2}}" Width="100"/>
+                <DataGridTextColumn Header="Distance (km)" Binding="{Binding ActualDistance, StringFormat={}{0:F2}}" Width="100"/>
                 <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100"/>
 
                 <DataGridTemplateColumn Width="100">

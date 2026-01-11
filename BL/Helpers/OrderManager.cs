@@ -105,6 +105,14 @@ namespace Helpers
                 if (existing == null)
                     throw new BlDoesNotExistException("Order not found for update");
 
+
+              
+                //קוד שבודק שסטטוס ההזמנה או לא הסתיים כי אחרת אי אפשר לשנות
+                if (order.CurrentStatus != OrderStatus.Open)
+                {
+                    throw new BlInvalidActionException("Only open orders can be updated");
+                }
+
                 s_dal.Order.Update(new DO.Order(order.Id,
                     (DO.BurgerOrderType)order.BurgerOrderType, order.Description,
                     order.DeliveryAddress, order.Latitude, order.Longitude,
@@ -187,9 +195,9 @@ namespace Helpers
                     throw new BlInvalidActionException("Order is not available for pickup (Status is not Open)");
 
                 // 6. בדיקת מרחק (דרישת חובה ב-BL)
-                double distance = OrderManager.GetAirDistance(doOrder);
+                double? distance = OrderManager.CalculateActualDistance(doOrder, (BO.TransportType)doCourier.OrderType);
                 if (distance > doCourier.MaximumDistanceToDelivery)
-                    throw new BlInvalidActionException($"Order is too far ({distance:F2} km) for this courier's limit");
+                    throw new BlInvalidActionException($"Order is too far {distance-(doCourier.MaximumDistanceToDelivery)}  km for this courier's limit");
 
                 // --- שלב הביצוע ב-DAL ---
 
@@ -200,7 +208,7 @@ namespace Helpers
                     id: 0, // מספר רץ ייווצר ב-DAL
                     orderId: orderId,
                     courierId: courierId,
-                    deliveryType: null, // delivery takes ENUM! but what enum so i put null!
+                    deliveryType: doCourier.OrderType, //
                     deliveryStartTime: AdminManager.GetClock(),
                     actualDistance: distance, // בשלב האיסוף מחשבים מרחק אווירי/משוער
                     deliveryFinalState: null,
@@ -350,9 +358,17 @@ namespace Helpers
         {
             try
             {
+
+                BO.Courier thisCourier = CourierManager.GetCourier(requesterId, courierId);
                 // read all orders once
                 var orders = s_dal.Order.ReadAll()
-                    .Where(o => OrderManager.GetOrderStatus(o.Id) == BO.OrderStatus.Open);
+                .Where(o => OrderManager.GetOrderStatus(o.Id) == BO.OrderStatus.Open)
+                .Where(o => {
+                    double? dist = OrderManager.CalculateActualDistance(o, thisCourier.TransportType);
+                    return dist <= thisCourier.MaxDistance; // חוק 6: הצגת רק מה שמתחת למגבלה
+                });
+
+
 
                 var list = orders.Select(o => new OpenOrderInList
                 {
@@ -361,7 +377,7 @@ namespace Helpers
                     Status = OrderManager.GetOrderStatus(o.Id),
                     CustomerName = o.OrdererFullName,
                     AirDistance = OrderManager.GetAirDistance(o),
-                    ActualDistance = OrderManager.CalculateActualDistance(o), /// כאן צריך להשתמש ב Google map
+                    ActualDistance = OrderManager.CalculateActualDistance(o,thisCourier.TransportType), /// כאן צריך להשתמש ב Google map
                     TimeRemaining = OrderManager.GetTimeRemaining(o, null),
                 });
 
@@ -377,20 +393,18 @@ namespace Helpers
         /// <summary>
         /// מחשב את מרחק הנסיעה בפועל מהחברה לכתובת ההזמנה.
         /// </summary>
-        internal static double? CalculateActualDistance(DO.Order order)
+        internal static double? CalculateActualDistance(DO.Order order, BO.TransportType transportType)
         {
             // 1. שליפת מיקום החברה מהקונפיגורציה
             double? shopLat = s_dal.Config.Latitude;
             double? shopLon = s_dal.Config.Longtitude;
 
-            // 2. בדיקות תקינות (אם חסר מיקום חברה או מיקום הזמנה - אי אפשר לחשב)
-            if (shopLat == null || shopLon == null || order.Latitude == 0 || order.Longitude == 0)
-            {
-                return null;
-            }
+            // 2. קואורדינטות היעד מההזמנה
+            double customerLat = order.Latitude;
+            double customerLon = order.Longitude;
 
-            // 3. קריאה לכלי שלנו
-            return Tools.GetActualDistance(shopLat.Value, shopLon.Value, order.Latitude, order.Longitude, (BO.TransportType)order.OrderType);
+            // 3. שליחה לחישוב עם סוג התחבורה
+            return Tools.GetActualDistance(shopLat, shopLon, customerLat, customerLon, transportType);
         }
 
         /// <summary>
