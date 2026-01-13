@@ -61,46 +61,6 @@ internal static class Tools
     ///
 
 
-    public static async Task<(double lat, double lon)?> GetCoordinatesAsync(string address)
-    {
-        // הגדרת ה-HttpClient (עדיף להשתמש במופע סטטי אחד באפליקציה)
-        using HttpClient client = new HttpClient();
-
-        // חובה להוסיף User-Agent לפי חוקי OSM
-        client.DefaultRequestHeaders.Add("User-Agent", "TalBazBurgerApp/1.0");
-
-        try
-        {
-            // 1. בניית ה-URL עם הכתובת (קידוד התווים חשוב לכתובות בעברית)
-            string url = $"https://nominatim.openstreetmap.org/search?q={Uri.EscapeDataString(address)}&format=json&limit=1";
-
-            // 2. שליחת בקשת ה-GET
-            string response = await client.GetStringAsync(url);
-
-            // 3. פענוח ה-JSON שחזר
-            using var doc = JsonDocument.Parse(response);
-            var root = doc.RootElement;
-
-            if (root.GetArrayLength() > 0)
-            {
-                // לוקחים את התוצאה הראשונה ברשימה
-                var firstResult = root[0];
-                double lat = double.Parse(firstResult.GetProperty("lat").GetString()!);
-                double lon = double.Parse(firstResult.GetProperty("lon").GetString()!);
-
-                return (lat, lon);
-            }
-        }
-        catch (Exception ex)
-        {
-            // לפי כלל 1 ו-2: לא נזרוק סתם שגיאה, אלא ננהל אותה
-            throw new Exception("לא ניתן היה למצוא את הקואורדינטות עבור הכתובת שהוזנה.", ex);
-        }
-
-        return null; // אם לא נמצאו תוצאות
-    }
-
-
     internal static double? GetActualDistance(double? shopLat, double? shopLon, double? customerLat, double? customerLon, BO.TransportType transportType)
     {
         // חזרה ל-null אם אין קואורדינטות (כדי שלא יוצג 0 מטעה)

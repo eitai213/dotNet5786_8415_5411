@@ -223,7 +223,4 @@ internal static class AdminManager
             ConfigUpdatedObservers?.Invoke();
     }
 
-
-  
-    
 }

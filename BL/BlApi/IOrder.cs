@@ -1,4 +1,5 @@
 ﻿using BO;
+using System.Text.Json;
 
 namespace BlApi;
 
@@ -62,7 +63,7 @@ public interface IOrder : IObservable //stage 5 הרחבת ממשק
     /// <param name="requesterId">ת"ז של המשתמש (חייב להיות השליח המבצע).</param>
     /// <param name="courierId">ת"ז של השליח המסיים את ההזמנה.</param>
     /// <param name="deliveryId">מזהה המשלוח שעליו מדווחים על סיום טיפול.</param>
-    void CompleteOrder(int requesterId, int courierId, int deliveryId, OrderStatus FinalStatusForOrder) ;
+    void CompleteOrder(int requesterId, int courierId, int deliveryId, OrderStatus FinalStatusForOrder);
 
     /// <summary>
     /// שליח בוחר הזמנה לטיפול (הזמנה פתוחה בלבד).
@@ -93,6 +94,15 @@ public interface IOrder : IObservable //stage 5 הרחבת ממשק
     /// <param name="sortBy">מיון לפי שדה נבחר (nullable).</param>
     /// <returns>אוסף של BO.OpenOrderInList – הזמנות פתוחות רלוונטיות לשליח.</returns>
     IEnumerable<BO.OpenOrderInList> GetOpenOrders(int requesterId, int courierId, BO.OrderStatus? filterBy = null, BO.OrderStatus? sortBy = null);
+
+    /// <summary>
+    /// מחזירה קואורדינטות גיאוגרפיות מתוך כתובת.
+    /// </summary>
+    /// <param name="address">כתובת מלאה.</param>
+    /// <returns>קואורדינטות (רוחב, אורך) או null אם לא נמצא.</returns>
+    (double lat, double lon)? GetCoordinatesFromAddress(string address);
+   
+    //Task<(double? lat, double? lon)> GetCoordinatesAsync(string address);
 
 
 }

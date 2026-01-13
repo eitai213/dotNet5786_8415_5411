@@ -3,6 +3,7 @@ using BlApi;
 using BO;
 using DalApi;
 using Helpers;
+using System.Text.Json;
 
 namespace BlImplementation;
 
@@ -99,6 +100,13 @@ internal class OrderImplementation : BlApi.IOrder
       return  OrderManager.GetOpenOrders(requesterId, courierId, filterBy, sortBy);
     }
 
+    //Task<(double? lat, double? lon)> GetCoordinatesAsync(string address)
+    //    => OrderManager.GetCoordinatesAsync(address);
+
+    public (double lat, double lon)? GetCoordinatesFromAddress(string address)
+    {
+        return OrderManager.GetCoordinatesFromAddress(address);
+    }
 
     public void AddObserver(Action listObserver) =>
               OrderManager.Observers.AddListObserver(listObserver); //stage 5

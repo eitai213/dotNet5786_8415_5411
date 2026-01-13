@@ -126,6 +126,21 @@ namespace PL.Order
         {
             try
             {
+                // 1. המרת הכתובת לקואורדינטות בעזרת המתודה שיצרנו ב-Tools
+                var coords = _bl.Order.GetCoordinatesFromAddress(DeliveryAddress);
+
+                // 2. בדיקה אם המיקום נמצא (מניעת שגיאות לוגיות לפי חוק 1)
+                if (coords == null)
+                {
+                    MessageBox.Show("לא ניתן היה למצוא את המיקום עבור הכתובת שהוזנה. אנא בדוק את הכתובת ונסה שוב.",
+                                    "שגיאת כתובת", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return; // עצירה לפני השמירה
+                }
+
+                // 3. פירוק התוצאה למשתנים נפרדים (Deconstruction)
+                var (lat, lon) = coords.Value;
+
+                // 4. אתחול אובייקט ה-BO.Order עם הערכים החדשים
                 var order = new BO.Order
                 {
                     Id = Id,
@@ -134,31 +149,33 @@ namespace PL.Order
                     BurgerOrderType = BurgerOrderType,
                     Description = Description,
                     DeliveryAddress = DeliveryAddress,
-                    Latitude = Latitude,
-                    Longitude = Longitude,
+                    Latitude = lat,  // הצבת ה-Latitude שחזר מה-API
+                    Longitude = lon, // הצבת ה-Longitude שחזר מה-API
                     WeightOfDelivery = WeightOfDelivery,
-                    OrderCreationTime = DateTime.Now,
+                    OrderCreationTime = _bl.Admin.GetClock(),
                     CurrentStatus = CurrentStatus,
                     ScheduleStatus = ScheduleStatus
                 };
 
+                // 5. שמירה ב-BL
                 if (Id == 0)
                 {
                     _bl.Order.AddOrder(_managerId, order);
-                    MessageBox.Show("Order added successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show("ההזמנה נוספה בהצלחה!", "הצלחה", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 else
                 {
                     _bl.Order.UpdateOrder(_managerId, order);
-                    MessageBox.Show("Order updated successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show("ההזמנה עודכנה בהצלחה!", "הצלחה", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
 
-                Close();
+                Close(); // סגירת החלון לאחר הצלחה
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error saving order:\n{ex.Message}", "Error",
-                    MessageBoxButton.OK, MessageBoxImage.Error);
+                // חוק 2: הצגת הודעה ברורה בשפה אנושית
+                MessageBox.Show($"חלה שגיאה בעת שמירת ההזמנה: {ex.Message}", "שגיאה",
+                                MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

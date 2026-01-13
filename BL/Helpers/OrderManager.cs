@@ -2,6 +2,7 @@
 using BO;
 using DalApi;
 using System.Linq;
+using System.Text.Json;
 
 namespace Helpers
 {
@@ -106,7 +107,7 @@ namespace Helpers
                     throw new BlDoesNotExistException("Order not found for update");
 
 
-              
+
                 //קוד שבודק שסטטוס ההזמנה או לא הסתיים כי אחרת אי אפשר לשנות
                 if (order.CurrentStatus != OrderStatus.Open)
                 {
@@ -138,13 +139,12 @@ namespace Helpers
                     (DO.BurgerOrderType)order.BurgerOrderType, order.Description,
                     order.DeliveryAddress, order.Latitude, order.Longitude,
                     order.CustomerName, order.CustomerPhone,
-                    order.WeightOfDelivery, s_dal.Config.Clock));
+                    order.WeightOfDelivery, AdminManager.GetClock()));
             }
             catch (DO.DalAlreadyExistException ex)
             {
                 throw new BlAlreadyExistsException("Order already exists", ex);
             }
-
             Observers.NotifyListUpdated();
         }
 
@@ -197,7 +197,7 @@ namespace Helpers
                 // 6. בדיקת מרחק (דרישת חובה ב-BL)
                 double? distance = OrderManager.CalculateActualDistance(doOrder, (BO.TransportType)doCourier.OrderType);
                 if (distance > doCourier.MaximumDistanceToDelivery)
-                    throw new BlInvalidActionException($"Order is too far {distance-(doCourier.MaximumDistanceToDelivery)}  km for this courier's limit");
+                    throw new BlInvalidActionException($"Order is too far {distance - (doCourier.MaximumDistanceToDelivery)}  km for this courier's limit");
 
                 // --- שלב הביצוע ב-DAL ---
 
@@ -363,7 +363,8 @@ namespace Helpers
                 // read all orders once
                 var orders = s_dal.Order.ReadAll()
                 .Where(o => OrderManager.GetOrderStatus(o.Id) == BO.OrderStatus.Open)
-                .Where(o => {
+                .Where(o =>
+                {
                     double? dist = OrderManager.CalculateActualDistance(o, thisCourier.TransportType);
                     return dist <= thisCourier.MaxDistance; // חוק 6: הצגת רק מה שמתחת למגבלה
                 });
@@ -377,7 +378,7 @@ namespace Helpers
                     Status = OrderManager.GetOrderStatus(o.Id),
                     CustomerName = o.OrdererFullName,
                     AirDistance = OrderManager.GetAirDistance(o),
-                    ActualDistance = OrderManager.CalculateActualDistance(o,thisCourier.TransportType), /// כאן צריך להשתמש ב Google map
+                    ActualDistance = OrderManager.CalculateActualDistance(o, thisCourier.TransportType), /// כאן צריך להשתמש ב Google map
                     TimeRemaining = OrderManager.GetTimeRemaining(o, null),
                 });
 
@@ -624,5 +625,61 @@ namespace Helpers
                 _ => orders
             };
         }
+
+
+
+        public static (double lat, double lon)? GetCoordinatesFromAddress(string address)
+        {
+            // הגנה: אם הכתובת ריקה, אין טעם לפנות לשרת
+            if (string.IsNullOrWhiteSpace(address)) return null;
+
+
+
+            string apiKey = "pk.592b4258472af2d086cfd92082edb4a6";
+
+            // חשוב: קידוד הכתובת כדי לטפל ברווחים ותווים מיוחדים ב-URL
+            string encodedAddress = Uri.EscapeDataString(address);
+            string url = $"https://us1.locationiq.com/v1/search?key={apiKey}&q={encodedAddress}&format=json";
+
+            try
+            {
+                // שימוש ב-handler שעוקף בעיות SSL כפי שעשית במתודה הקודמת
+                var handler = new HttpClientHandler() { ServerCertificateCustomValidationCallback = (m, c, ch, e) => true };
+
+                using (HttpClient client = new HttpClient(handler))
+                {
+                    client.DefaultRequestHeaders.Add("User-Agent", "TalBazBurgerApp");
+                    var response = Task.Run(() => client.GetAsync(url)).Result;
+
+                    if (response.IsSuccessStatusCode)
+                    {
+                        string jsonString = response.Content.ReadAsStringAsync().Result;
+                        using (JsonDocument doc = JsonDocument.Parse(jsonString))
+                        {
+                            // LocationIQ מחזיר מערך של תוצאות. ניקח את הראשונה
+                            var firstResult = doc.RootElement[0];
+
+                            // המרת המחרוזות "lat" ו-"lon" למספרים מסוג double
+                            double lat = double.Parse(firstResult.GetProperty("lat").GetString(), System.Globalization.CultureInfo.InvariantCulture);
+                            double lon = double.Parse(firstResult.GetProperty("lon").GetString(), System.Globalization.CultureInfo.InvariantCulture);
+
+                            return (lat, lon);
+                        }
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                // חוק 2: הודעה ברורה בשפה אנושית
+                throw new Exception("לא ניתן היה לאתר את המיקום הגיאוגרפי של הכתובת שהוזנה. וודא שהכתובת תקינה.");
+            }
+
+            return null;
+        }
+
+        //internal static async Task<(double? lat, double? lon)> GetCoordinatesAsync(string address)
+        //{
+
+        //}
     }
- }
+}

@@ -40,6 +40,7 @@ public interface IAdmin
     /// <param name="config">אובייקט BO.Config עם ערכים חדשים לעדכון.</param>
     void SetConfig(BO.Config config);
 
+
     #region Stage 5
     void AddConfigObserver(Action configObserver);
     void RemoveConfigObserver(Action configObserver);
