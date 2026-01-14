@@ -15,6 +15,7 @@ namespace PL
         {
             InitializeComponent();
             Loaded += MainWindow_OnLoaded;
+            RefreshOrderSummary();   ///update orders summerys 
         }
 
         // Loaded event handler — runs once when the Window is fully loaded
@@ -27,6 +28,7 @@ namespace PL
             Configuration = _bl.Admin.GetConfig();
 
             // 3) register observers through Admin interface
+
             try
             {
                 _bl.Admin.AddClockObserver(clockObserver);
@@ -85,6 +87,8 @@ namespace PL
         {
             var win = new Order.OrderListWindow();
             win.ShowDialog();
+
+            RefreshOrderSummary();   ///update orders summerys 
         }
 
 
@@ -147,6 +151,8 @@ namespace PL
             var logicalClock = _bl.Admin.GetClock();
             CurrentTime = logicalClock;
 
+            RefreshOrderSummary();   ///update orders summerys 
+
         }
 
         // --- Configuration buttons: Save / Reload ---
@@ -189,6 +195,10 @@ namespace PL
 
         private void BtnResetDB_Click(object sender, RoutedEventArgs e)
         {
+
+            RefreshOrderSummary();   ///update orders summerys 
+
+
             var result = MessageBox.Show("האם אתה בטוח שברצונך לאפס את מסד הנתונים? פעולה זו תמחק נתונים קיימים.", "Confirm Reset DB", MessageBoxButton.YesNo, MessageBoxImage.Warning);
             if (result != MessageBoxResult.Yes) return;
 
@@ -224,7 +234,12 @@ namespace PL
 
         private void BtnInitializeDB_Click(object sender, RoutedEventArgs e)
         {
+            RefreshOrderSummary();   ///update orders summerys 
+
+
             var result = MessageBox.Show("האם אתה בטוח שברצונך לאתחל את מסד הנתונים עם נתוני דמו? פעולה זו תחליף את התוכן הנוכחי.", "Confirm Initialize DB", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+
             if (result != MessageBoxResult.Yes) return;
 
             // change cursor to wait
@@ -277,5 +292,90 @@ namespace PL
             _bl.Admin.RemoveConfigObserver(configObserver);
         }
 
+
+
+
+
+
+
+        // ==================== Order Summary Section ====================
+
+        public int TotalOrders
+        {
+            get => (int)GetValue(TotalOrdersProperty);
+            set => SetValue(TotalOrdersProperty, value);
+        }
+        public static readonly DependencyProperty TotalOrdersProperty =
+            DependencyProperty.Register(nameof(TotalOrders), typeof(int), typeof(MainWindow));
+
+        public int OpenOrders
+        {
+            get => (int)GetValue(OpenOrdersProperty);
+            set => SetValue(OpenOrdersProperty, value);
+        }
+        public static readonly DependencyProperty OpenOrdersProperty =
+            DependencyProperty.Register(nameof(OpenOrders), typeof(int), typeof(MainWindow));
+
+        public int InProgressOrders
+        {
+            get => (int)GetValue(InProgressOrdersProperty);
+            set => SetValue(InProgressOrdersProperty, value);
+        }
+        public static readonly DependencyProperty InProgressOrdersProperty =
+            DependencyProperty.Register(nameof(InProgressOrders), typeof(int), typeof(MainWindow));
+
+        public int DeliveredOrders
+        {
+            get => (int)GetValue(DeliveredOrdersProperty);
+            set => SetValue(DeliveredOrdersProperty, value);
+        }
+        public static readonly DependencyProperty DeliveredOrdersProperty =
+            DependencyProperty.Register(nameof(DeliveredOrders), typeof(int), typeof(MainWindow));
+
+        public int CancelledOrders
+        {
+            get => (int)GetValue(CancelledOrdersProperty);
+            set => SetValue(CancelledOrdersProperty, value);
+        }
+        public static readonly DependencyProperty CancelledOrdersProperty =
+            DependencyProperty.Register(nameof(CancelledOrders), typeof(int), typeof(MainWindow));
+
+        public int CustomerRefusedOrders
+        {
+            get => (int)GetValue(CustomerRefusedOrdersProperty);
+            set => SetValue(CustomerRefusedOrdersProperty, value);
+        }
+        public static readonly DependencyProperty CustomerRefusedOrdersProperty =
+            DependencyProperty.Register(nameof(CustomerRefusedOrders), typeof(int), typeof(MainWindow));
+
+        // === פונקציה שמעדכנת את הנתונים ===
+        private void RefreshOrderSummary()
+        {
+            try
+            {
+                var managerId = _bl.Admin.GetConfig().BossId;
+                var orders = _bl.Order.GetOrders(managerId).ToList();
+
+                TotalOrders = orders.Count;
+                OpenOrders = orders.Count(o => o.Status == BO.OrderStatus.Open);
+                InProgressOrders = orders.Count(o => o.Status == BO.OrderStatus.InProgress);
+                DeliveredOrders = orders.Count(o => o.Status == BO.OrderStatus.Delivered);
+                CancelledOrders = orders.Count(o => o.Status == BO.OrderStatus.Cancelled);
+                CustomerRefusedOrders = orders.Count(o => o.Status == BO.OrderStatus.CustomerRefused);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error loading order summary:\n{ex.Message}", "Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+
+
     }
 }
+
+
+
+
+

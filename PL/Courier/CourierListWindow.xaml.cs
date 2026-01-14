@@ -47,7 +47,7 @@ namespace PL.Courier
                 new PropertyMetadata(null));
 
         // ✅ TransportType filter (DataBinding מלא)
-        public TransportType SelectedTransportType
+        public BO.TransportType SelectedTransportType
         {
             get => (TransportType)GetValue(SelectedTransportTypeProperty);
             set => SetValue(SelectedTransportTypeProperty, value);
