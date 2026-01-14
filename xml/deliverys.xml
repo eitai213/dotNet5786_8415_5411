@@ -2,12 +2,12 @@
 <ArrayOfDelivery>
   <Delivery>
     <Id>10000</Id>
-    <OrderId>1011</OrderId>
-    <CourierId>215948415</CourierId>
-    <DeliveryType>Foot</DeliveryType>
-    <DeliveryStartTime>2026-01-14T16:15:22.6113624+02:00</DeliveryStartTime>
-    <ActualDistance>149.9822</ActualDistance>
-    <DeliveryFinalState>CustomerRefused</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-14T16:15:22.6113624+02:00</DeliveryEndTime>
+    <OrderId>1017</OrderId>
+    <CourierId>111111111</CourierId>
+    <DeliveryType>Car</DeliveryType>
+    <DeliveryStartTime>2026-01-14T20:25:49.5028133+02:00</DeliveryStartTime>
+    <ActualDistance>171.48829999999998</ActualDistance>
+    <DeliveryFinalState>Delivered</DeliveryFinalState>
+    <DeliveryEndTime>2026-01-14T20:25:49.5028133+02:00</DeliveryEndTime>
   </Delivery>
 </ArrayOfDelivery>

@@ -2,13 +2,16 @@
 <config>
   <NextOrderId>1020</NextOrderId>
   <NextDeliveryId>10001</NextDeliveryId>
+  <Clock>2026-01-18T20:25:49.5028133+02:00</Clock>
+  <NextOrderId>1020</NextOrderId>
+  <NextDeliveryId>10001</NextDeliveryId>
   <Clock>2026-01-15T16:15:22.6113624+02:00</Clock>
   <bossId>1234</bossId>
   <bossPassword>111</bossPassword>
-  <companyAdress></companyAdress>
-  <Latitude>32</Latitude>
-  <Longtitude>34</Longtitude>
-  <MaxAirDistance></MaxAirDistance>
+  <companyAdress>המרכז האקדמי לב</companyAdress>
+  <Latitude>31.77467922621765</Latitude>
+  <Longtitude>35.19386629387787</Longtitude>
+  <MaxAirDistance>500</MaxAirDistance>
   <AvrageCarSpeed>50</AvrageCarSpeed>
   <AvrageMCSpeed>45</AvrageMCSpeed>
   <AvrageBCSpeed>20</AvrageBCSpeed>

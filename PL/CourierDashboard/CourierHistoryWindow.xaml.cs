@@ -23,7 +23,7 @@ public partial class CourierHistoryWindow : Window
         set { Application.Current.Properties["SelectedStatusFilterInComboBox"] = value; }
     }
 
-    public Array StatusOptions { get; } = new[] { BO.OrderStatus.Delivered, BO.OrderStatus.Cancelled, BO.OrderStatus.CustomerRefused };
+    public Array StatusOptions { get; } = new[] { BO.OrderStatus.Delivered, BO.OrderStatus.CustomerRefused };
     #endregion
 
     public CourierHistoryWindow(int courierId)

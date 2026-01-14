@@ -131,10 +131,10 @@ internal static class Config
         bossPassword = "111";
 
         // כתובת/מיקום חברה
-        companyAdress = null;
-        Latitude = 32;
-        Longtitude = 34;
-        MaxAirDistance = null;
+        companyAdress = "המרכז האקדמי לב";
+        Latitude = 31.77467922621765;
+        Longtitude = 35.19386629387787;
+        MaxAirDistance = 500;
 
         // מהירויות ממוצעות
         AvrageCarSpeed = 50;
