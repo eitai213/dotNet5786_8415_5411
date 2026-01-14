@@ -10,6 +10,9 @@
         DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}">
 
     <Window.Resources>
+        <pl:TransportTypeCollection x:Key="TransportTypeCollectionKey"/>
+
+
         <Style TargetType="Border" x:Key="ActiveBorderStyle">
             <Style.Triggers>
                 <DataTrigger Binding="{Binding Path=IsCourierActive, Mode=TwoWay, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
@@ -65,9 +68,10 @@
                         <TextBox Margin="5" Text="{Binding MaxDistance, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
 
                         <TextBlock Text="Vehicle Type:"/>
-                        <ComboBox Margin="5"
-                                  ItemsSource="{Binding TransportTypes}"
-                                  SelectedItem="{Binding TransportType, Mode=TwoWay}"/>
+                        
+                        <ComboBox ItemsSource="{Binding Source={StaticResource TransportTypeCollectionKey}}"
+                            SelectedItem="{Binding TransportType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    
                     </UniformGrid>
                 </Border>
 
