@@ -1,4 +1,7 @@
-﻿using BL;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using BL;
 using BO;
 using DalApi;
 
@@ -48,65 +51,100 @@ internal static class AdminManager
         {
             ResetDB();
 
-            // --- הוספת 20 שליחים לדוגמה ---
+            // --- 1. הוספת לפחות 20 שליחים (דרישה: image_18b747.png) ---
+            List<int> courierIds = new();
             for (int i = 1; i <= 20; i++)
             {
-                // יצירת ID בן 9 ספרות החל מ-200000000
-                int courierId = 200000000 + i;
-
-                // יצירת מספר טלפון תקין (05********)
+                int cId = 200000000 + i;
+                courierIds.Add(cId);
                 string phone = $"05{rand.Next(10000000, 99999999)}";
-
-                // בחירת סוג תחבורה אקראי
-                DO.TransportType vehicle = (DO.TransportType)rand.Next(0, 3);
+                // הבטחת כיסוי של כל סוגי התחבורה
+                DO.TransportType vehicle = (DO.TransportType)(i % 3);
 
                 s_dal.Courier.Create(new DO.Courier(
-                    id: courierId,
-                    name: $"CourierName{i}", // שם המכיל רק תווים
+                    id: cId,
+                    name: $"CourierName{i}",
                     phone: phone,
-                    email: $"courier{i}@gmail.com", // מייל תקין המסתיים ב-gmail
-                    password: rand.Next(1000, 999999999).ToString(), // סיסמה רק ספרות באורך תקין
-                    isActive: true,
-                    maxDistance: rand.Next(5, 50),
+                    email: $"courier{i}@gmail.com",
+                    password: rand.Next(1000, 99999).ToString(),
+                    isActive: rand.NextDouble() > 0.1, // רובם פעילים
+                    maxDistance: rand.Next(10, 50),
                     startTime: DateTime.Now.AddMonths(-rand.Next(1, 12)),
                     OrderTypeVehcile: vehicle
                 ));
             }
 
-            // --- הוספת 20 הזמנות לדוגמה ---
+            // --- 2. הוספת לפחות 50 הזמנות (דרישה: image_18b747.png) ---
             string[] cities = { "Tel Aviv", "Ramat Gan", "Herzliya", "Jerusalem", "Haifa" };
-            string[] streets = { "Herzl", "Jabotinsky", "Ben Gurion", "Bialik", "Rothschild" };
+            List<int> orderIds = new();
 
-            for (int j = 1; j <= 20; j++)
+            for (int j = 1; j <= 50; j++)
             {
-                // בחירת נתונים אקראיים להזמנה
                 DO.BurgerOrderType burgerType = (DO.BurgerOrderType)rand.Next(0, 3);
-                string address = $"{cities[rand.Next(cities.Length)]}, {streets[rand.Next(streets.Length)]} {rand.Next(1, 150)}";
-                string customerPhone = $"05{rand.Next(10000000, 99999999)}";
+                string address = $"{cities[rand.Next(cities.Length)]}, Street {rand.Next(1, 100)}";
 
-                // Use parameter names matching the existing DO.Order constructor
-                s_dal.Order.Create(new DO.Order(
-                    id: 0, // מזהה רץ ייווצר ב-DAL
+                // יצירת הזמנה ושמירת ה-ID שנוצר אוטומטית
+                 s_dal.Order.Create(new DO.Order(
+                    id: 0,
                     orderType: burgerType,
-                    orderVerbalDscription: $"Standard {burgerType} Order",
+                    orderVerbalDscription: $"Order #{j} - {burgerType}",
                     address: address,
-                    latitude: 31.77292800513271 + rand.NextDouble(), // קואורדינטות באזור המרכז
-                    longitude: 35.193179648396985 + rand.NextDouble(),
-                    ordererFullName: $"Customer{j}",
-                    ordererPhoneNumber: customerPhone,
-                    orderTimeStart: DateTime.Now.AddMinutes(-rand.Next(10, 20))
+                    latitude: 31.7 + rand.NextDouble(),
+                    longitude: 35.1 + rand.NextDouble(),
+                    ordererFullName: $"Customer {j}",
+                    ordererPhoneNumber: $"05{rand.Next(10000000, 99999999)}",
+                    orderTimeStart: DateTime.Now.AddMinutes(-rand.Next(1, 72))
                 ));
+
+                // read back the created id and add to orderIds
+                // using Max is robust in case DAL implementations append items or assign ids differently
+                int createdOrderId = s_dal.Order.ReadAll().Max(o => o.Id);
+                orderIds.Add(createdOrderId);
+            }
+
+            // --- 3. יצירת משלוחים לשינוי סטטוסים (דרישה: image_18b780.png) ---
+            // ניקח 30 הזמנות ונהפוך אותן ל"בטיפול" או "סגורות"
+            // guard against case where fewer orders were created for any reason
+            int deliveriesToCreate = Math.Min(30, orderIds.Count);
+            for (int k = 0; k < deliveriesToCreate; k++)
+            {
+                int currentOrderId = orderIds[k];
+                int randomCourierId = courierIds[rand.Next(courierIds.Count)];
+                DateTime startTime = DateTime.Now.AddMinutes(-rand.Next(30, 120));
+
+                // יצירת המשלוח
+                DO.Delivery delivery = new DO.Delivery(
+                    id: 0,
+                    orderId: currentOrderId,
+                    courierId: randomCourierId,
+                    deliveryType: (DO.TransportType)rand.Next(0, 3),
+                    deliveryStartTime: startTime,
+                    actualDistance: rand.NextDouble() * 10,
+                    deliveryFinalState: null,
+                    deliveryEndTime: null
+                );
+
+                // 20 הראשונות יהיו "סגורות"
+                if (k < 20)
+                {
+                    delivery = delivery with
+                    {
+                        DeliveryEndTime = startTime.AddMinutes(rand.Next(15, 45)),
+                        DeliveryFinalState = (DO.OrderStatus)rand.Next(1, 4) // Delivered/Refused/Cancelled
+                    };
+                }
+                // 10 הבאות יישארו "בטיפול" (EndTime = null)
+
+                s_dal.Delivery.Create(delivery);
             }
         }
         catch (DO.DalAlreadyExistException ex)
         {
-            // חוק 2: המרה להודעה ברורה בשפה אנושית
-            throw new BlAlreadyExistsException("חלק מהנתונים שנוצרו כבר קיימים במערכת. אנא נסה לאתחל שוב.", ex);
+            throw new BlAlreadyExistsException("שגיאת אתחול: נתונים קיימים.", ex);
         }
         catch (Exception ex)
         {
-            // חוק 1: תפיסת שגיאה כללית ומניעת קריסה
-            throw new BlInvalidActionException($"חלה שגיאה לא צפויה בעת אתחול בסיס הנתונים: {ex.Message}", ex);
+            throw new BlInvalidActionException($"שגיאת אתחול לא צפויה: {ex.Message}", ex);
         }
     }
 
