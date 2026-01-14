@@ -37,7 +37,6 @@ public record Order
         Longitude = 0;
         OrdererFullName = "";
         OrdererPhoneNumber = "";
-        OrderWeight = 0;
         OrderTimeStart = DateTime.Now;
     }
 
@@ -56,7 +55,7 @@ public record Order
     /// <param name="orderTimeStart">Timestamp when the order was placed/started.</param>
     public Order(int id, BurgerOrderType orderType, string? orderVerbalDscription,
                  string address, double latitude, double longitude,
-                 string ordererFullName, string ordererPhoneNumber, double? orderWeight, 
+                 string ordererFullName, string ordererPhoneNumber, 
                  DateTime orderTimeStart)
     {
         Id = id;
@@ -67,7 +66,6 @@ public record Order
         Longitude = longitude;
         OrdererFullName = ordererFullName;
         OrdererPhoneNumber = ordererPhoneNumber;
-        OrderWeight = orderWeight;
         OrderTimeStart = orderTimeStart;
     }
 

@@ -32,7 +32,6 @@ internal class OrderImplementation : IOrder
             new XElement("Longitude", o.Longitude),
             new XElement("OrdererFullName", o.OrdererFullName),
             new XElement("OrdererPhoneNumber", o.OrdererPhoneNumber),
-            o.OrderWeight is null ? null : new XElement("OrderWeight", o.OrderWeight),
             new XElement("OrderTimeStart", o.OrderTimeStart)
         );
         return e;
@@ -43,21 +42,21 @@ internal class OrderImplementation : IOrder
         // בלי LINQ; גישה ישירה לאלמנטים
         int id = (int?)e.Element("Id") ?? 0;
         string? typeStr = (string?)e.Element("OrderType");
-        BurgerOrderType type = BurgerOrderType.Fries;
+        DO.BurgerOrderType type = BurgerOrderType.Fries;
         if (!string.IsNullOrEmpty(typeStr))
             type = Enum.Parse<BurgerOrderType>(typeStr);
 
+        // Use positional parameters as per the record definition
         return new Order(
-            id: id,
-            orderType: type,
-            orderVerbalDscription: (string?)e.Element("OrderVerbalDscription"),
-            address: (string?)e.Element("address") ?? "",
-            latitude: (double?)e.Element("Latitude") ?? 0,
-            longitude: (double?)e.Element("Longitude") ?? 0,
-            ordererFullName: (string?)e.Element("OrdererFullName") ?? "",
-            ordererPhoneNumber: (string?)e.Element("OrdererPhoneNumber") ?? "",
-            orderWeight: (double?)e.Element("OrderWeight"),
-            orderTimeStart: (DateTime?)e.Element("OrderTimeStart") ?? DateTime.MinValue
+            id,
+            type,
+            (string?)e.Element("OrderVerbalDscription"),
+            (string?)e.Element("address") ?? "",
+            (double?)e.Element("Latitude") ?? 0,
+            (double?)e.Element("Longitude") ?? 0,
+            (string?)e.Element("OrdererFullName") ?? "",
+            (string?)e.Element("OrdererPhoneNumber") ?? "",
+            (DateTime?)e.Element("OrderTimeStart") ?? DateTime.MinValue
         );
     }
 
@@ -65,17 +64,17 @@ internal class OrderImplementation : IOrder
     {
         var root = LoadRoot();
 
+        // Use positional parameters as per the record definition
         var withId = new Order(
-            id: Config.NextOrderId,                // ← מזהה רץ
-            orderType: item.OrderType,
-            orderVerbalDscription: item.OrderVerbalDscription,
-            address: item.address,
-            latitude: item.Latitude,
-            longitude: item.Longitude,
-            ordererFullName: item.OrdererFullName,
-            ordererPhoneNumber: item.OrdererPhoneNumber,
-            orderWeight: item.OrderWeight,
-            orderTimeStart: item.OrderTimeStart
+            Config.NextOrderId,                // ← מזהה רץ
+            item.OrderType,
+            item.OrderVerbalDscription,
+            item.address,
+            item.Latitude,
+            item.Longitude,
+            item.OrdererFullName,
+            item.OrdererPhoneNumber,
+            item.OrderTimeStart
         );
 
         foreach (var el in root.Elements("Order"))

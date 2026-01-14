@@ -22,6 +22,16 @@ namespace PL.CourierDashboard
         public static readonly DependencyProperty OpenOrdersListProperty =
             DependencyProperty.Register("OpenOrdersList", typeof(IEnumerable<BO.OpenOrderInList>), typeof(SelectOrderWindow), new PropertyMetadata(null));
 
+        // המאפיין שיחזיק את השורה שנבחרה כרגע ב-DataGrid
+        public BO.OpenOrderInList SelectedOrder
+        {
+            get { return (BO.OpenOrderInList)GetValue(SelectedOrderProperty); }
+            set { SetValue(SelectedOrderProperty, value); }
+        }
+
+        public static readonly DependencyProperty SelectedOrderProperty =
+            DependencyProperty.Register("SelectedOrder", typeof(BO.OpenOrderInList), typeof(SelectOrderWindow), new PropertyMetadata(null));
+
         public SelectOrderWindow(int courierId)
         {
             InitializeComponent();
@@ -44,33 +54,31 @@ namespace PL.CourierDashboard
 
         private void CollectOrder_Click(object sender, RoutedEventArgs e)
         {
-            // הערה: לפי חוק 8, עדיף להשתמש ב-Command. 
-            // אם בכל זאת משתמשים ב-Event, נשלוף את הנתון מה-SelectedItem של הרשימה (DataBinding)
-            // ולא דרך ה-Sender של הכפתור.
-
-            if (sender is Button button && button.CommandParameter is BO.OpenOrderInList selectedOrder)
+            // הבדיקה אם נבחר פריט מתבצעת כאן באופן בטוח
+            if (SelectedOrder is BO.OpenOrderInList selectedItem)
             {
                 try
                 {
-                    s_bl.Order.AssignOrderToCourier(_courierId, _courierId, selectedOrder.OrderId);
+                    // שימוש ב-selectedItem המקומי שנוצר מה-Pattern Matching
+                    s_bl.Order.AssignOrderToCourier(_courierId, _courierId, selectedItem.OrderId);
 
-                    MessageBox.Show($"Order {selectedOrder.OrderId} collected successfully!",
+                    MessageBox.Show($"Order {selectedItem.OrderId} collected successfully!",
                                     "Success", MessageBoxButton.OK, MessageBoxImage.Information);
 
-                    // חוק 4: מסך העדכון ייסגר לאחר הצלחה
-                    this.Close();
+                    this.Close(); // חוק 4: סגירה לאחר הצלחה
                 }
                 catch (Exception ex)
                 {
-                    // עמידה בחוק 1 ו-2: תפיסת השגיאה והצגתה בשפה אנושית
-                    // אנחנו לוקחים את ה-Message מה-BL כי הוא מכיל את הסיבה העסקית לכישלון
-                    string userFriendlyMessage = $"פעולת האיסוף נכשלה: {ex.Message}";
-
-                    MessageBox.Show(userFriendlyMessage,
-                                    "שגיאת איסוף",
-                                    MessageBoxButton.OK,
-                                    MessageBoxImage.Warning);
+                    // חוק 2: הודעה ברורה בשפה אנושית
+                    MessageBox.Show($"פעולת האיסוף נכשלה: {ex.Message}", "שגיאת איסוף",
+                                    MessageBoxButton.OK, MessageBoxImage.Warning);
                 }
+            }
+            else
+            {
+                // חוק 2: הסבר למשתמש מה חסר
+                MessageBox.Show("נא לבחור הזמנה מהרשימה לפני לחיצה על איסוף.", "שימת לב",
+                                MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 

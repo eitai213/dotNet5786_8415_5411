@@ -243,7 +243,6 @@ internal static class Program
                         Console.Write("OrdererPhoneNumber (empty=keep): ");
                         string? phone = Console.ReadLine();
 
-                        double? weight = AskNullableDouble("OrderWeight (empty=keep/null=blank): ", old.OrderWeight);
 
                         Console.Write("OrderTimeStart (yyyy-MM-dd HH:mm, empty=keep): ");
                         string? ots = Console.ReadLine();
@@ -262,7 +261,6 @@ internal static class Program
                             longitude: lon ?? old.Longitude,
                             ordererFullName: string.IsNullOrWhiteSpace(fullName) ? old.OrdererFullName : fullName!,
                             ordererPhoneNumber: string.IsNullOrWhiteSpace(phone) ? old.OrdererPhoneNumber : phone!,
-                            orderWeight: weight,
                             orderTimeStart: start ?? old.OrderTimeStart
                         );
 
@@ -534,7 +532,7 @@ internal static class Program
         DateTime start = AskDateTime("");
 
         // Id is auto (via Config.NextOrderId) in your DAL implementation
-        return new Order(0, t, desc, address, lat, lon, full, phone, weight, start);
+        return new Order(0, t, desc, address, lat, lon, full, phone,  start);
     }
 
     private static Delivery InputDelivery()

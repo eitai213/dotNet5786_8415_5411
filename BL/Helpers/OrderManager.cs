@@ -91,7 +91,6 @@ namespace Helpers
                 Longitude = o.Longitude,
                 CustomerName = o.OrdererFullName,
                 CustomerPhone = o.OrdererPhoneNumber,
-                WeightOfDelivery = (int)(o.OrderWeight ?? 0),
                 OrderCreationTime = o.OrderTimeStart,
                 CurrentStatus = OrderManager.GetOrderStatus(o.Id),
                 ScheduleStatus = OrderManager.GetScheduleStatus(o)
@@ -117,8 +116,7 @@ namespace Helpers
                 s_dal.Order.Update(new DO.Order(order.Id,
                     (DO.BurgerOrderType)order.BurgerOrderType, order.Description,
                     order.DeliveryAddress, order.Latitude, order.Longitude,
-                    order.CustomerName, order.CustomerPhone,
-                    order.WeightOfDelivery, order.OrderCreationTime));
+                    order.CustomerName, order.CustomerPhone ,order.OrderCreationTime));
             }
             catch (DO.DalDoesNotExistException ex)
             {
@@ -138,8 +136,7 @@ namespace Helpers
                 s_dal.Order.Create(new DO.Order(0,
                     (DO.BurgerOrderType)order.BurgerOrderType, order.Description,
                     order.DeliveryAddress, order.Latitude, order.Longitude,
-                    order.CustomerName, order.CustomerPhone,
-                    order.WeightOfDelivery, AdminManager.GetClock()));
+                    order.CustomerName, order.CustomerPhone, AdminManager.GetClock()));
             }
             catch (DO.DalAlreadyExistException ex)
             {
@@ -216,6 +213,12 @@ namespace Helpers
                 ));
 
                 // 9. הודעה למשקיפים לעדכון ה-UI בזמן אמת
+                // Notify both CourierManager's observers (UI registers here) and OrderManager's observers
+                // so any listeners on either manager will be updated.
+                BL.CourierManager.Observers.NotifyItemUpdated(courierId);
+                BL.CourierManager.Observers.NotifyItemUpdated(orderId);
+
+                // also keep OrderManager's notifications for listeners registered there
                 Observers.NotifyItemUpdated(orderId);
                 Observers.NotifyItemUpdated(courierId);
             }
@@ -255,6 +258,7 @@ namespace Helpers
                 // 5. עדכון ישות ההזמנה (Order) - קריטי לחישוב הסטטוס ב-BL
                 var doOrder = s_dal.Order.Read(doDelivery.OrderId)
                     ?? throw new BO.BlDoesNotExistException("Order associated with delivery not found");
+
 
 
                 // 6. הודעה למשקיפים כדי לרענן את ה-UI

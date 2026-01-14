@@ -132,20 +132,25 @@ namespace PL.CourierDashboard // חייב להיות תואם ל-x:Class ב-XAML
             {
                 if (CurrentCourier.CurrentOrder == null) return;
 
-                // שליחת הבקשה ל-BL: מזהה שליח, מזהה משלוח, והסטטוס הנבחר
                 s_bl.Order.CompleteOrder(_courierId, _courierId,
                     CurrentCourier.CurrentOrder.DeliveryId, SelectedClosingStatus
                 );
 
-                MessageBox.Show($"Order finished as: {SelectedClosingStatus}", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                // עדכון מקומי: כדי ש-WPF יזהה את השינוי ב-CurrentOrder, 
+                // לפעמים צריך לרענן את האובייקט הראשי אם אין לו NotifyPropertyChanged
+                var tempCourier = CurrentCourier;
+                tempCourier.CurrentOrder = null;
+                CurrentCourier = null; // "ניקוי" זמני
+                CurrentCourier = tempCourier; // הצבה מחדש גורמת ל-Binding לפעול
 
-                // ה-Observer ירענן את המסך אוטומטית כי ה-Assign השתנה ב-DAL
+                MessageBox.Show($"המשלוח נסגר בהצלחה בסטטוס: {SelectedClosingStatus}", "הצלחה", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Error Finishing Delivery", MessageBoxButton.OK, MessageBoxImage.Error);
+                // חוק 2: אסור להשתמש ב-ex.Message הטכני בלבד
+                MessageBox.Show("חלה שגיאה בעת סגירת המשלוח. אנא וודא שבחרת סיבת סגירה ונסה שוב.",
+                                "שגיאה בעדכון", MessageBoxButton.OK, MessageBoxImage.Error);
             }
-
         }
 
         private void OpenHistory_Click(object sender, RoutedEventArgs e)

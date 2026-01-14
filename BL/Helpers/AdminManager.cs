@@ -43,40 +43,70 @@ internal static class AdminManager
     /// </summary>
     internal static void InitializeDB()
     {
+        Random rand = new Random();
         try
         {
             ResetDB();
 
-            // הוספת שליחים לדוגמה
-            s_dal.Courier.Create(new DO.Courier(
-                id: 1001, name: "שליח 1", phone: "0501234567", email: "courier1@mail.com",
-                password: "1234", isActive: true, maxDistance: 15,
-                startTime: DateTime.Now.AddMonths(-6), OrderTypeVehcile: DO.TransportType.Motorcycle
-            ));
+            // --- הוספת 20 שליחים לדוגמה ---
+            for (int i = 1; i <= 20; i++)
+            {
+                // יצירת ID בן 9 ספרות החל מ-200000000
+                int courierId = 200000000 + i;
 
-            s_dal.Courier.Create(new DO.Courier(
-                id: 1002, name: "שליח 2", phone: "0507654321", email: "courier2@mail.com",
-                password: "abcd", isActive: true, maxDistance: 10,
-                startTime: DateTime.Now.AddMonths(-3), OrderTypeVehcile: DO.TransportType.Bicycle
-            ));
+                // יצירת מספר טלפון תקין (05********)
+                string phone = $"05{rand.Next(10000000, 99999999)}";
 
-            // הוספת הזמנות לדוגמה
-            s_dal.Order.Create(new DO.Order(0, DO.BurgerOrderType.doublePatty, "Double Burger",
-                "תל אביב, דיזנגוף 100", 32.08, 34.78, "דני", "0500000001", 0.5, DateTime.Now.AddMinutes(-30)));
+                // בחירת סוג תחבורה אקראי
+                DO.TransportType vehicle = (DO.TransportType)rand.Next(0, 3);
 
-            s_dal.Order.Create(new DO.Order(0, DO.BurgerOrderType.Fries, "Large Fries",
-                "הרצליה, בן גוריון 25", 32.16, 34.82, "מיכל", "0500000002", 0.3, DateTime.Now.AddMinutes(-20)));
+                s_dal.Courier.Create(new DO.Courier(
+                    id: courierId,
+                    name: $"CourierName{i}", // שם המכיל רק תווים
+                    phone: phone,
+                    email: $"courier{i}@gmail.com", // מייל תקין המסתיים ב-gmail
+                    password: rand.Next(1000, 999999999).ToString(), // סיסמה רק ספרות באורך תקין
+                    isActive: true,
+                    maxDistance: rand.Next(5, 50),
+                    startTime: DateTime.Now.AddMonths(-rand.Next(1, 12)),
+                    OrderTypeVehcile: vehicle
+                ));
+            }
 
-            s_dal.Order.Create(new DO.Order(0, DO.BurgerOrderType.singlePatty, "Single Burger",
-                "רמת גן, ביאליק 10", 32.07, 34.81, "אורן", "0500000003", 0.4, DateTime.Now.AddMinutes(-10)));
+            // --- הוספת 20 הזמנות לדוגמה ---
+            string[] cities = { "Tel Aviv", "Ramat Gan", "Herzliya", "Jerusalem", "Haifa" };
+            string[] streets = { "Herzl", "Jabotinsky", "Ben Gurion", "Bialik", "Rothschild" };
+
+            for (int j = 1; j <= 20; j++)
+            {
+                // בחירת נתונים אקראיים להזמנה
+                DO.BurgerOrderType burgerType = (DO.BurgerOrderType)rand.Next(0, 3);
+                string address = $"{cities[rand.Next(cities.Length)]}, {streets[rand.Next(streets.Length)]} {rand.Next(1, 150)}";
+                string customerPhone = $"05{rand.Next(10000000, 99999999)}";
+
+                // Use parameter names matching the existing DO.Order constructor
+                s_dal.Order.Create(new DO.Order(
+                    id: 0, // מזהה רץ ייווצר ב-DAL
+                    orderType: burgerType,
+                    orderVerbalDscription: $"Standard {burgerType} Order",
+                    address: address,
+                    latitude: 31.77292800513271 + rand.NextDouble(), // קואורדינטות באזור המרכז
+                    longitude: 35.193179648396985 + rand.NextDouble(),
+                    ordererFullName: $"Customer{j}",
+                    ordererPhoneNumber: customerPhone,
+                    orderTimeStart: DateTime.Now.AddMinutes(-rand.Next(10, 20))
+                ));
+            }
         }
         catch (DO.DalAlreadyExistException ex)
         {
-            throw new BlAlreadyExistsException("Entity already exists during DB init", ex);
+            // חוק 2: המרה להודעה ברורה בשפה אנושית
+            throw new BlAlreadyExistsException("חלק מהנתונים שנוצרו כבר קיימים במערכת. אנא נסה לאתחל שוב.", ex);
         }
         catch (Exception ex)
         {
-            throw new BlInvalidActionException("Unexpected error during DB initialization", ex);
+            // חוק 1: תפיסת שגיאה כללית ומניעת קריסה
+            throw new BlInvalidActionException($"חלה שגיאה לא צפויה בעת אתחול בסיס הנתונים: {ex.Message}", ex);
         }
     }
 

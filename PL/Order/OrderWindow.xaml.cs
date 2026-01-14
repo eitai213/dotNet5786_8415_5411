@@ -126,6 +126,26 @@ namespace PL.Order
         {
             try
             {
+                // בדיקת קלט: שם הלקוח חייב להכיל רק אותיות (כולל עברית ורווחים)
+                if (string.IsNullOrWhiteSpace(CustomerName) || !System.Text.RegularExpressions.Regex.IsMatch(CustomerName, @"^[a-zA-Zא-ת\s]+$"))
+                {
+                    MessageBox.Show("שם הלקוח חייב להכיל אותיות בלבד.", "שגיאת קלט", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                // בדיקת קלט: מספר טלפון חייב להתחיל ב-05 ולהכיל בדיוק 10 ספרות
+                if (string.IsNullOrWhiteSpace(CustomerPhone) || !System.Text.RegularExpressions.Regex.IsMatch(CustomerPhone, @"^05\d{8}$"))
+                {
+                    MessageBox.Show("מספר הטלפון חייב להיות בן 10 ספרות ולהתחיל ב-05 (פורמט: 05XXXXXXXX).", "שגיאת קלט", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                if(BurgerOrderType == BurgerOrderType.NotChosen)
+                {
+                    MessageBox.Show("יש לבחור סוג מאכל.", "שגיאת קלט", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
                 // 1. המרת הכתובת לקואורדינטות בעזרת המתודה שיצרנו ב-Tools
                 var coords = _bl.Order.GetCoordinatesFromAddress(DeliveryAddress);
 
@@ -173,7 +193,6 @@ namespace PL.Order
             }
             catch (Exception ex)
             {
-                // חוק 2: הצגת הודעה ברורה בשפה אנושית
                 MessageBox.Show($"חלה שגיאה בעת שמירת ההזמנה: {ex.Message}", "שגיאה",
                                 MessageBoxButton.OK, MessageBoxImage.Error);
             }

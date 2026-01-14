@@ -19,7 +19,6 @@ internal class OrderImplementation : IOrder
             item.Longitude,
             item.OrdererFullName,
             item.OrdererPhoneNumber,
-            item.OrderWeight,
             item.OrderTimeStart
         );
 

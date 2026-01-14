@@ -152,15 +152,54 @@ namespace PL.Courier
         {
             try
             {
+                // 1. בדיקת תקינות תעודת זהות (בדיוק 9 ספרות)
+                if (!System.Text.RegularExpressions.Regex.IsMatch(Id.ToString(), @"^\d{9}$"))
+                {
+                    MessageBox.Show("תעודת הזהות חייבת להכיל בדיוק 9 ספרות.", "שגיאת קלט", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                // 2. בדיקת שם (רק אותיות בעברית/אנגלית ורווחים)
+                if (string.IsNullOrWhiteSpace(Name) || !System.Text.RegularExpressions.Regex.IsMatch(Name, @"^[a-zA-Zא-ת\s]+$"))
+                {
+                    MessageBox.Show("שם השליח חייב להכיל אותיות בלבד.", "שגיאת קלט", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                // 3. בדיקת מייל (חייב להסתיים ב-@gmail.com)
+                if (string.IsNullOrWhiteSpace(Email) || !Email.ToLower().EndsWith("@gmail.com"))
+                {
+                    MessageBox.Show("כתובת המייל חייבת להיות תקינה ולהסתיים ב-@gmail.com.", "שגיאת קלט", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                // 4. בדיקת מספר טלפון (מתחיל ב-05 ובדיוק 10 ספרות)
+                if (string.IsNullOrWhiteSpace(PhoneNumber) || !System.Text.RegularExpressions.Regex.IsMatch(PhoneNumber, @"^05\d{8}$"))
+                {
+                    MessageBox.Show("מספר הטלפון חייב להיות בן 10 ספרות ולהתחיל ב-05.", "שגיאת קלט", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                // 5. בדיקת סיסמה (רק ספרות, אורך 1 עד 9)
+                if (string.IsNullOrWhiteSpace(Password) || !System.Text.RegularExpressions.Regex.IsMatch(Password, @"^\d{1,9}$"))
+                {
+                    MessageBox.Show("הסיסמה חייבת להכיל ספרות בלבד ובאורך של עד 9 תווים.", "שגיאת קלט", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                // אם כל הבדיקות עברו - נבצע את השמירה
                 bool created = SaveCourier();
-                MessageBox.Show(created ? "Courier added successfully!" : "Courier updated successfully!",
-                    "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-                Close();
+
+                MessageBox.Show(created ? "השליח נוסף בהצלחה!" : "פרטי השליח עודכנו בהצלחה!",
+                    "הצלחה", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                Close(); // סגירת החלון לאחר הצלחה
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error saving courier:\n{ex.Message}",
-                    "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                // חוק 2: הצגת הודעה ברורה בשפה אנושית
+                MessageBox.Show($"חלה שגיאה בעת שמירת נתוני השליח: {ex.Message}",
+                    "שגיאה", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

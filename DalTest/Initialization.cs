@@ -59,7 +59,6 @@ public static class Initialization
                 longitude: Longitude,
                 ordererFullName: OrdererFullName,
                 ordererPhoneNumber: OrdererPhone,
-                orderWeight: orderWeight,
                 orderTimeStart: randomStartTime);
 
             s_dal.Order.Create(newOrder);
