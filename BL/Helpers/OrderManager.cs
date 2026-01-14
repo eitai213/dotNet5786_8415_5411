@@ -493,14 +493,35 @@ namespace Helpers
         /// </summary>
         internal static BO.ScheduleStatus GetScheduleStatus(DO.Order o)
         {
-            var elapsed = s_dal.Config.Clock - o.OrderTimeStart;
+            // 1. קביעת "נקודת הסיום" לחישוב באופן בטוח
+            DateTime effectiveEndTime = s_dal.Config.Clock; // ברירת מחדל: השעון הנוכחי
+
+            int? deliveryId = GetDeliveryId(o.Id);
+
+            if (deliveryId.HasValue)
+            {
+                var delivery = s_dal.Delivery.Read(deliveryId.Value);
+
+                // בדיקה שהמשלוח אכן קיים ב-DAL ושיש לו זמן סיום
+                if (delivery != null && delivery.DeliveryEndTime.HasValue)
+                {
+                    effectiveEndTime = delivery.DeliveryEndTime.Value;
+                }
+            }
+
+            // 2. חישוב משך הזמן שעבר מרגע תחילת ההזמנה ועד נקודת הסיום
+            var elapsed = effectiveEndTime - o.OrderTimeStart;
+
             var maxTime = s_dal.Config.MaxTimeSupllyRange;
             var riskRange = s_dal.Config.RiskRange;
 
+            // 3. החזרת הסטטוס לפי הספים (שימוש ב-Logic הקיים)
             if (elapsed > maxTime)
                 return BO.ScheduleStatus.Late;
+
             if (elapsed > riskRange)
                 return BO.ScheduleStatus.InRisk;
+
             return BO.ScheduleStatus.OnTime;
         }
         /// <summary>
