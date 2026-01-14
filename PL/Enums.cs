@@ -10,7 +10,7 @@ public class TransportTypeCollection : IEnumerable
     static readonly IEnumerable<BO.TransportType> s_enums =
      Enum.GetValues(typeof(BO.TransportType))
          .Cast<BO.TransportType>() // המרה לטיפוס ספציפי כדי שנוכל לסנן
-         .Where(t => t != BO.TransportType.All).Where(t => t != BO.TransportType.Motorcycle); // סינון הערך 'All'
+         .Where(t => t != BO.TransportType.All); // סינון הערך 'All'
 
     public IEnumerator GetEnumerator() => s_enums.GetEnumerator();
 }

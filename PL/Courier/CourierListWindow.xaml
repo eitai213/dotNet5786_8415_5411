@@ -15,7 +15,14 @@
         Closed="Window_Closed">
 
     <Window.Resources>
-        <pl:TransportTypeCollection x:Key="TransportTypeCollectionKey"/>
+        <ObjectDataProvider x:Key="BoTransportTypes"
+                    MethodName="GetValues"
+                    ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="BO:TransportType"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+
 
         <!-- ✅ Enum values for CourierSortField (BO נמצא בתוך BL, לכן assembly=BL) -->
         <data:ObjectDataProvider x:Key="CourierSortFieldValues"
@@ -25,9 +32,11 @@
                 <x:Type TypeName="BO:CourierSortField"/>
             </data:ObjectDataProvider.MethodParameters>
         </data:ObjectDataProvider>
+        
 
         <!-- ✅ Converter for Late column -->
         <conv:LateToColorConverter x:Key="LateToColorConverter"/>
+        <!--<BO:TransportType x:Key="TransportTypes"/>-->
     </Window.Resources>
 
     <Grid Margin="20">
@@ -47,9 +56,10 @@
             <TextBlock Text="Filter by Transport Type:" VerticalAlignment="Center" Margin="0,0,10,0"/>
 
             <!-- ✅ FULL DataBinding (no SelectionChanged) -->
-            <ComboBox ItemsSource="{Binding Source={StaticResource TransportTypeCollectionKey}}"
-                      SelectedItem="{Binding SelectedTransportType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                      Width="200" Margin="0,0,10,0"/>
+            <ComboBox ItemsSource="{Binding Source={StaticResource BoTransportTypes}}"
+                SelectedItem="{Binding SelectedTransportType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                Width="200" Margin="0,0,10,0"/>
+
 
             <TextBlock Text="Sort by:" VerticalAlignment="Center" Margin="10,0,10,0"/>
 

@@ -14,9 +14,7 @@ namespace PL.Courier
 
         public CourierWindow(int? courierId = null)
         {
-            InitializeComponent();
-            TransportTypes = Enum.GetValues(typeof(TransportType)).Cast<TransportType>().ToList();
-
+            InitializeComponent(); 
             _managerId = _bl.Admin.GetConfig().BossId;
             _courierId = courierId;
 
