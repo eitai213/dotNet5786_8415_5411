@@ -1,13 +1,2 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ArrayOfDelivery>
-  <Delivery>
-    <Id>10000</Id>
-    <OrderId>1017</OrderId>
-    <CourierId>111111111</CourierId>
-    <DeliveryType>Car</DeliveryType>
-    <DeliveryStartTime>2026-01-14T20:25:49.5028133+02:00</DeliveryStartTime>
-    <ActualDistance>171.48829999999998</ActualDistance>
-    <DeliveryFinalState>Delivered</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-14T20:25:49.5028133+02:00</DeliveryEndTime>
-  </Delivery>
-</ArrayOfDelivery>
+<ArrayOfDelivery />
