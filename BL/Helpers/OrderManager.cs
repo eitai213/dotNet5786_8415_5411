@@ -328,9 +328,7 @@ namespace Helpers
                     double? actualDistance = d.ActualDistance;
 
                     // processing time: if end time present compute diff, otherwise zero
-                    TimeSpan processing = TimeSpan.Zero;
-                    if (d.DeliveryEndTime != null)
-                        processing = d.DeliveryEndTime.Value - d.DeliveryStartTime;
+                    TimeSpan processing = OrderManager.GetProcessingTime(d.OrderId);
 
                     return new ClosedDeliveryInList
                     {
