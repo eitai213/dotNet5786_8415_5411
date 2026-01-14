@@ -25,9 +25,11 @@
                 <x:Type TypeName="BO:CourierSortField"/>
             </data:ObjectDataProvider.MethodParameters>
         </data:ObjectDataProvider>
+        
 
         <!-- ✅ Converter for Late column -->
         <conv:LateToColorConverter x:Key="LateToColorConverter"/>
+        <!--<BO:TransportType x:Key="TransportTypes"/>-->
     </Window.Resources>
 
     <Grid Margin="20">
@@ -47,7 +49,7 @@
             <TextBlock Text="Filter by Transport Type:" VerticalAlignment="Center" Margin="0,0,10,0"/>
 
             <!-- ✅ FULL DataBinding (no SelectionChanged) -->
-            <ComboBox ItemsSource="{Binding Source={StaticResource TransportTypeCollectionKey}}"
+            <ComboBox ItemsSource="{Binding   Source={StaticResource TransportTypeCollectionKey}}"
                       SelectedItem="{Binding SelectedTransportType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                       Width="200" Margin="0,0,10,0"/>
 
