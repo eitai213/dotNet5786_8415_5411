@@ -146,78 +146,37 @@
   <Order>
     <Id>1013</Id>
     <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Standard doublePatty Order</OrderVerbalDscription>
-    <address>Haifa, Jabotinsky 3</address>
-    <Latitude>32.3438152388363</Latitude>
-    <Longitude>36.104089630190884</Longitude>
-    <OrdererFullName>Customer14</OrdererFullName>
-    <OrdererPhoneNumber>0556578913</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-14T17:03:31.5823334+02:00</OrderTimeStart>
+    <OrderVerbalDscription>Double Burger</OrderVerbalDscription>
+    <address>תל אביב, דיזנגוף 100</address>
+    <Latitude>32.08</Latitude>
+    <Longitude>34.78</Longitude>
+    <OrdererFullName>דני</OrdererFullName>
+    <OrdererPhoneNumber>0500000001</OrdererPhoneNumber>
+    <OrderWeight>0.5</OrderWeight>
+    <OrderTimeStart>2026-01-06T18:25:47.7132465+02:00</OrderTimeStart>
   </Order>
   <Order>
-    <Id>1014</Id>
-    <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Standard doublePatty Order</OrderVerbalDscription>
-    <address>Ramat Gan, Rothschild 1</address>
-    <Latitude>32.69391936512619</Latitude>
-    <Longitude>35.77230390134219</Longitude>
-    <OrdererFullName>Customer15</OrdererFullName>
-    <OrdererPhoneNumber>0537064831</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-14T17:04:31.5981251+02:00</OrderTimeStart>
-  </Order>
-  <Order>
-    <Id>1015</Id>
+    <Id>1001</Id>
     <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Standard Fries Order</OrderVerbalDscription>
-    <address>Jerusalem, Bialik 44</address>
-    <Latitude>31.856895412678057</Latitude>
-    <Longitude>35.28187281751643</Longitude>
-    <OrdererFullName>Customer16</OrdererFullName>
-    <OrdererPhoneNumber>0538980409</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-14T17:03:31.6143882+02:00</OrderTimeStart>
+    <OrderVerbalDscription>Large Fries</OrderVerbalDscription>
+    <address>הרצליה, בן גוריון 25</address>
+    <Latitude>32.16</Latitude>
+    <Longitude>34.82</Longitude>
+    <OrdererFullName>מיכל</OrdererFullName>
+    <OrdererPhoneNumber>0500000002</OrdererPhoneNumber>
+    <OrderWeight>0.3</OrderWeight>
+    <OrderTimeStart>2026-01-06T18:35:47.7186429+02:00</OrderTimeStart>
   </Order>
   <Order>
-    <Id>1016</Id>
-    <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Standard doublePatty Order</OrderVerbalDscription>
-    <address>Herzliya, Ben Gurion 43</address>
-    <Latitude>31.91231915677932</Latitude>
-    <Longitude>35.28448375423701</Longitude>
-    <OrdererFullName>Customer17</OrdererFullName>
-    <OrdererPhoneNumber>0541173748</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-14T17:03:31.6323565+02:00</OrderTimeStart>
-  </Order>
-  <Order>
-    <Id>1017</Id>
+    <Id>1002</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Standard singlePatty Order</OrderVerbalDscription>
-    <address>Tel Aviv, Herzl 60</address>
-    <Latitude>31.926645769212016</Latitude>
-    <Longitude>35.68868308003401</Longitude>
-    <OrdererFullName>Customer18</OrdererFullName>
-    <OrdererPhoneNumber>0510235978</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-14T17:04:31.6474918+02:00</OrderTimeStart>
-  </Order>
-  <Order>
-    <Id>1018</Id>
-    <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Standard singlePatty Order</OrderVerbalDscription>
-    <address>Haifa, Bialik 100</address>
-    <Latitude>31.858699565948083</Latitude>
-    <Longitude>35.94823907157606</Longitude>
-    <OrdererFullName>Customer19</OrdererFullName>
-    <OrdererPhoneNumber>0538448205</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-14T17:05:31.6625065+02:00</OrderTimeStart>
-  </Order>
-  <Order>
-    <Id>1019</Id>
-    <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Standard doublePatty Order</OrderVerbalDscription>
-    <address>Ramat Gan, Jabotinsky 147</address>
-    <Latitude>32.701150598375406</Latitude>
-    <Longitude>35.34466195800244</Longitude>
-    <OrdererFullName>Customer20</OrdererFullName>
-    <OrdererPhoneNumber>0556614148</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-14T17:02:31.6787253+02:00</OrderTimeStart>
+    <OrderVerbalDscription>Single Burger</OrderVerbalDscription>
+    <address>רמת גן, ביאליק 10</address>
+    <Latitude>32.07</Latitude>
+    <Longitude>34.81</Longitude>
+    <OrdererFullName>אורן</OrdererFullName>
+    <OrdererPhoneNumber>0500000003</OrdererPhoneNumber>
+    <OrderWeight>0.4</OrderWeight>
+    <OrderTimeStart>2026-01-06T18:45:47.7419112+02:00</OrderTimeStart>
   </Order>
 </ArrayOfOrder>

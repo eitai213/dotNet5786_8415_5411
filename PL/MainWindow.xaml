@@ -34,18 +34,53 @@
 
                 <Button x:Name="BtnCouriers" Content="Couriers 🚚" Style="{StaticResource NavButtonStyle}" Click="BtnCouriers_Click"/>
                 <Button x:Name="BtnOrders" Content="Orders 📦" Style="{StaticResource NavButtonStyle}" Click="BtnOrders_Click"/>
-                
-                <Border Background="#2F455F" CornerRadius="8" Padding="7" Margin="0,20,0,0" BorderBrush="#E3E8EE" BorderThickness="1">
-                    <StackPanel VerticalAlignment="Bottom" Margin="0,0,0,0">
-                    <TextBlock Text="Order Summary by Status:" Foreground="White" FontSize="15" HorizontalAlignment="Center" />
-                    <TextBlock Text="Open:" Foreground="White" FontSize="12" HorizontalAlignment="left" />
-                    <TextBlock Text="InProgress:" Foreground="White" FontSize="12" HorizontalAlignment="left" />
-                    <TextBlock Text="Delivered:" Foreground="White" FontSize="12" HorizontalAlignment="left" />
-                    <TextBlock Text="CustomerRefused:" Foreground="White" FontSize="12" HorizontalAlignment="left" />
-                    <TextBlock Text="Cancelled:" Foreground="White" FontSize="12" HorizontalAlignment="left" />
-                </StackPanel>
-                    </Border>
-                
+
+                <!-- === Order Summary by Status (updated DataBinding version) === -->
+                <Border Grid.Row="2"
+        Margin="10,15,10,0"
+        Padding="10"
+        CornerRadius="10"
+        Background="CadetBlue"
+        BorderBrush="#DDE3EB"
+        BorderThickness="1"
+        VerticalAlignment="Top">
+
+                    <StackPanel>
+                        <TextBlock Text="📊 Order Summary by Status:"
+                   FontWeight="Bold"
+                   FontSize="11"
+                   Foreground="#223A5E"
+                   Margin="0,0,0,8"/>
+
+                        <StackPanel Orientation="Vertical" Margin="4,0,0,0">
+                            <TextBlock Text="{Binding TotalOrders, StringFormat='Total Orders: {0}'}"
+                       FontWeight="SemiBold"
+                       Foreground="#223A5E"/>
+
+                            <TextBlock Text="{Binding OpenOrders, StringFormat='🕓 Open: {0}'}"
+                       Margin="0,4,0,0"
+                       Foreground="#1C7C54"/>
+
+                            <TextBlock Text="{Binding InProgressOrders, StringFormat='⚙️ In Progress: {0}'}"
+                       Margin="0,4,0,0"
+                       Foreground="#1C7C54"/>
+
+                            <TextBlock Text="{Binding DeliveredOrders, StringFormat='📦 Delivered: {0}'}"
+                       Margin="0,4,0,0"
+                       Foreground="#223A5E"/>
+
+                            <TextBlock Text="{Binding CustomerRefusedOrders, StringFormat='🚫 Refused: {0}'}"
+                       Margin="0,4,0,0"
+                       Foreground="#E8A317"/>
+
+                            <TextBlock Text="{Binding CancelledOrders, StringFormat='❌ Cancelled: {0}'}"
+                       Margin="0,4,0,0"
+                       Foreground="#B93131"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+
                 <StackPanel VerticalAlignment="Bottom" Margin="0,20,0,0">
                     <TextBlock Text="© TalBazBurger" Foreground="White" FontSize="12" HorizontalAlignment="Center" />
                 </StackPanel>
