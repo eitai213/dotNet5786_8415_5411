@@ -43,6 +43,9 @@ internal static class AdminManager
     /// <summary>
     /// מאתחל את בסיס הנתונים בנתונים התחלתיים.
     /// ⚠️ לצורכי דוגמה בלבד – הנתונים כאן הם דמה (Demo).
+    /// 
+    /// Fix: ensure created order IDs are collected and closed deliveries get a non-null end time
+    /// so processing time is computed correctly in BL.
     /// </summary>
     internal static void InitializeDB()
     {
@@ -83,8 +86,8 @@ internal static class AdminManager
                 DO.BurgerOrderType burgerType = (DO.BurgerOrderType)rand.Next(0, 3);
                 string address = $"{cities[rand.Next(cities.Length)]}, Street {rand.Next(1, 100)}";
 
-                // יצירת הזמנה ושמירת ה-ID שנוצר אוטומטית
-                 s_dal.Order.Create(new DO.Order(
+                // יצירת הזמנה (Id אוטומטי ב-DAL)
+                s_dal.Order.Create(new DO.Order(
                     id: 0,
                     orderType: burgerType,
                     orderVerbalDscription: $"Order #{j} - {burgerType}",
@@ -96,15 +99,17 @@ internal static class AdminManager
                     orderTimeStart: DateTime.Now.AddMinutes(-rand.Next(1, 72))
                 ));
 
-                // read back the created id and add to orderIds
-                // using Max is robust in case DAL implementations append items or assign ids differently
-                int createdOrderId = s_dal.Order.ReadAll().Max(o => o.Id);
-                orderIds.Add(createdOrderId);
+                // read back the created id and add to orderIds (robust across DAL implementations)
+                var allOrders = s_dal.Order.ReadAll();
+                if (allOrders.Any())
+                {
+                    int createdOrderId = allOrders.Max(o => o.Id);
+                    orderIds.Add(createdOrderId);
+                }
             }
 
             // --- 3. יצירת משלוחים לשינוי סטטוסים (דרישה: image_18b780.png) ---
-            // ניקח 30 הזמנות ונהפוך אותן ל"בטיפול" או "סגורות"
-            // guard against case where fewer orders were created for any reason
+            // ניקח עד 30 הזמנות ונהפוך אותן ל"בטיפול" או "סגורות"
             int deliveriesToCreate = Math.Min(30, orderIds.Count);
             for (int k = 0; k < deliveriesToCreate; k++)
             {
@@ -112,25 +117,27 @@ internal static class AdminManager
                 int randomCourierId = courierIds[rand.Next(courierIds.Count)];
                 DateTime startTime = DateTime.Now.AddMinutes(-rand.Next(30, 120));
 
-                // יצירת המשלוח
+                // יצירת המשלוח עם StartTime תקין
                 DO.Delivery delivery = new DO.Delivery(
                     id: 0,
                     orderId: currentOrderId,
                     courierId: randomCourierId,
                     deliveryType: (DO.TransportType)rand.Next(0, 3),
                     deliveryStartTime: startTime,
-                    actualDistance: rand.NextDouble() * 10,
+                    actualDistance: Math.Round(rand.NextDouble() * 10, 3),
                     deliveryFinalState: null,
                     deliveryEndTime: null
                 );
 
-                // 20 הראשונות יהיו "סגורות"
+                // 20 הראשונות יהיו "סגורות" — מבטיחים ש-DeliveryEndTime != null וגדול מ-StartTime
                 if (k < 20)
                 {
+                    DateTime endTime = startTime.AddMinutes(rand.Next(15, 45));
+                    if (endTime <= startTime) endTime = startTime.AddMinutes(1); // safety
                     delivery = delivery with
                     {
-                        DeliveryEndTime = startTime.AddMinutes(rand.Next(15, 45)),
-                        DeliveryFinalState = (DO.OrderStatus)rand.Next(1, 4) // Delivered/Refused/Cancelled
+                        DeliveryEndTime = endTime,
+                        DeliveryFinalState = (DO.OrderStatus)new[] { DO.OrderStatus.Delivered, DO.OrderStatus.CustomerRefused, DO.OrderStatus.Cancelled }[rand.Next(3)]
                     };
                 }
                 // 10 הבאות יישארו "בטיפול" (EndTime = null)
