@@ -29,7 +29,8 @@ internal static class CourierManager
                     TransportType = (TransportType)c.OrderType,
                     StartTime = c.StartTimeOfWork,
                     TotalLateOrders = CourierManager.TotalLateOrders(c.Id),
-                    TotalOnTimeOrders = CourierManager.TotalOnTimeOrders(c.Id)
+                    TotalOnTimeOrders = CourierManager.TotalOnTimeOrders(c.Id),
+                    Salary = Helpers.SecurityAndSalary.CalculateCourierSalary(s_dal, c.Id),
                 });
 
             if (isActiveFilter.HasValue)
@@ -46,7 +47,7 @@ internal static class CourierManager
     public static BO.Courier GetCourier(int requesterId, int courierId)
     {
         // א. שליפת נתוני השליח היבשים מה-DAL
-        var c = s_dal.Courier.Read(courierId) 
+        var c = s_dal.Courier.Read(courierId)
             ?? throw new BO.BlDoesNotExistException("Courier not found");
 
         // ב. בניית אובייקט ה-BO הבסיסי
@@ -56,12 +57,17 @@ internal static class CourierManager
             Name = c.Name,
             PhoneNumber = c.PhoneNumber,
             Email = c.Email,
-            Password = c.Password,
+            //Password = c.Password,
+            Password = "", // חלק מהתוספת של ההצפנה....
             IsActive = c.IsActive,
             MaxDistance = c.MaximumDistanceToDelivery,
             TransportType = (TransportType)c.OrderType,
-            StartTime = c.StartTimeOfWork
+            StartTime = c.StartTimeOfWork,
+            Salary = SecurityAndSalary.CalculateCourierSalary(s_dal, courierId)//תוספת
         };
+
+        courierBO.Salary = SecurityAndSalary.CalculateCourierSalary(s_dal, courierId); //תוספת
+
 
         // ג. כאן קורה ה"קסם": חישוב ההזמנה הנוכחית
         // אנחנו מחפשים ב-DAL משלוח של השליח הזה שעדיין לא הסתיים (EndTime הוא null)
@@ -69,32 +75,32 @@ internal static class CourierManager
                                            .FirstOrDefault();
 
         if (activeDelivery != null)
+        {
+            var fullOrder = OrderManager.GetOrder(requesterId, activeDelivery.OrderId);
+            courierBO.CurrentOrder = new BO.OrderInProgress
             {
-                var fullOrder = OrderManager.GetOrder(requesterId, activeDelivery.OrderId);
-                courierBO.CurrentOrder = new BO.OrderInProgress
-                {
-                    DeliveryId = activeDelivery.Id,
-                    OrderId = activeDelivery.OrderId,
-                    ActualDistance = activeDelivery.ActualDistance,
-                    PickUpTime = activeDelivery.DeliveryStartTime, // זמן תחילת המשלוח
+                DeliveryId = activeDelivery.Id,
+                OrderId = activeDelivery.OrderId,
+                ActualDistance = activeDelivery.ActualDistance,
+                PickUpTime = activeDelivery.DeliveryStartTime, // זמן תחילת המשלוח
 
-                    // נתונים מתוך ישות ההזמנה המלאה (BO)
-                    BurgerOrderType = fullOrder.BurgerOrderType,
-                    Description = fullOrder.Description,
-                    DeliveryAddress = fullOrder.DeliveryAddress,
-                    AirDistance = fullOrder.AirDistance,
-                    CustomerName = fullOrder.CustomerName,
-                    CustomerPhone = fullOrder.CustomerPhone,
-                    OrderCreationTime = fullOrder.OrderCreationTime,
-                    ExpectedSupplyTime = fullOrder.ExpectedSupplyTime,
-                    MaxSupplyTime = fullOrder.MaxSupplyTime,
-                    Status = fullOrder.CurrentStatus,
-                    ScheduleStatus = fullOrder.ScheduleStatus,
-                    TimeRemaining = fullOrder.TimeRemaining
+                // נתונים מתוך ישות ההזמנה המלאה (BO)
+                BurgerOrderType = fullOrder.BurgerOrderType,
+                Description = fullOrder.Description,
+                DeliveryAddress = fullOrder.DeliveryAddress,
+                AirDistance = fullOrder.AirDistance,
+                CustomerName = fullOrder.CustomerName,
+                CustomerPhone = fullOrder.CustomerPhone,
+                OrderCreationTime = fullOrder.OrderCreationTime,
+                ExpectedSupplyTime = fullOrder.ExpectedSupplyTime,
+                MaxSupplyTime = fullOrder.MaxSupplyTime,
+                Status = fullOrder.CurrentStatus,
+                ScheduleStatus = fullOrder.ScheduleStatus,
+                TimeRemaining = fullOrder.TimeRemaining
 
-                };
-                // אם נמצא משלוח פעיל, אנחנו הופכים את ה-OrderId לאובייקט הזמנה מלא (BO.Order)
-                // ומציבים אותו בתוך ה-CurrentOrder
+            };
+            // אם נמצא משלוח פעיל, אנחנו הופכים את ה-OrderId לאובייקט הזמנה מלא (BO.Order)
+            // ומציבים אותו בתוך ה-CurrentOrder
         }
         else
         {
@@ -103,18 +109,23 @@ internal static class CourierManager
         }
 
         return courierBO;
-}
+    }
     public static void UpdateCourier(int requesterId, Courier courier)
     {
         try
         {
+
+            var existing = s_dal.Courier.Read(courier.Id) ?? throw new BlDoesNotExistException("Courier not found");
+            string passwordToStore = Helpers.SecurityAndSalary.PrepareCourierPasswordForStorage(courier.Password, existing.Password);
+
+
 
             if (requesterId != s_dal.Config.bossId && requesterId != courier.Id)
                 throw new BlInvalidActionException("Only the manager Or This Courier can update This Courier");
 
             s_dal.Courier.Update(new DO.Courier(
                 courier.Id, courier.Name, courier.PhoneNumber, courier.Email,
-                courier.Password, courier.IsActive, courier.MaxDistance,
+                passwordToStore, courier.IsActive, courier.MaxDistance,
                 courier.StartTime, (DO.TransportType)courier.TransportType
             ));
 
@@ -137,9 +148,15 @@ internal static class CourierManager
             if (requesterId != s_dal.Config.bossId)
                 throw new BlInvalidActionException("Only the manager can add a courier");
 
+            if (string.IsNullOrWhiteSpace(courier.Password))
+                throw new BlInvalidActionException("Initial courier password is required.");
+
+            string hashed = Helpers.SecurityAndSalary.HashPassword(courier.Password);
+
+
             s_dal.Courier.Create(new DO.Courier(
                 courier.Id, courier.Name, courier.PhoneNumber, courier.Email,
-                courier.Password, courier.IsActive, courier.MaxDistance,
+                hashed, courier.IsActive, courier.MaxDistance,
                 courier.StartTime, (DO.TransportType)courier.TransportType
             ));
         }
@@ -189,7 +206,7 @@ internal static class CourierManager
                  }
                  catch (Exception)
                  {
-                    
+
                  }
              });
         Observers.NotifyListUpdated(); // stage 5
@@ -209,15 +226,31 @@ internal static class CourierManager
     {
         try
         {
-            if (id == s_dal.Config.bossId && password == s_dal.Config.bossPassword)
+            Helpers.SecurityAndSalary.EnsureManagerInitialPassword(s_dal);//תוספת
+
+            if (id == s_dal.Config.bossId && Helpers.SecurityAndSalary.VerifyPassword(password, s_dal.Config.bossPassword))
+            {
+                // אם במקרה נשמר plain ישן – אפשר למגר ל-hash (כבר כמעט לא יהיה)
+                if (!Helpers.SecurityAndSalary.IsHashed(s_dal.Config.bossPassword) && !string.IsNullOrEmpty(password))
+                    s_dal.Config.bossPassword = Helpers.SecurityAndSalary.HashPassword(password);
+
                 return "Manager";
+            }
+
 
             var courier = s_dal.Courier.Read(id);
             if (courier == null)
                 throw new BlDoesNotExistException("Courier not found");
 
-            if (!string.IsNullOrEmpty(password) && courier.Password != password)
+            if (!Helpers.SecurityAndSalary.VerifyPassword(password, courier.Password))
                 throw new BlInvalidActionException("Wrong password");
+
+            // מיגרציה אם נשמר Plain:
+            if (!Helpers.SecurityAndSalary.IsHashed(courier.Password) && !string.IsNullOrEmpty(password))
+            {
+                var migrated = Helpers.SecurityAndSalary.HashPassword(password);
+                s_dal.Courier.Update(courier with { Password = migrated });
+            }
 
             return "Courier";
         }
@@ -319,5 +352,23 @@ internal static class CourierManager
             : couriers.OrderBy(keySelector).ThenBy(c => c.Id);
     }
 
+
+
+
+
+    internal static void ChangePassword(int courierId, string oldPassword, string newPassword)//תוספת
+    {
+        var courier = s_dal.Courier.Read(courierId) ?? throw new BlDoesNotExistException("Courier not found");
+
+        if (!Helpers.SecurityAndSalary.VerifyPassword(oldPassword, courier.Password))
+            throw new BlInvalidActionException("Old password is incorrect");
+
+        // בדיקת חוזק + Hash
+        var hashed = Helpers.SecurityAndSalary.HashPassword(newPassword);
+
+        s_dal.Courier.Update(courier with { Password = hashed });
+
+        Observers.NotifyItemUpdated(courierId);
+    }
 
 }

@@ -34,4 +34,8 @@ internal class CourierImplementation : BlApi.ICourier
     public void RemoveObserver(int id, Action observer) =>
             CourierManager.Observers.RemoveObserver(id, observer); //stage 5
     public IEnumerable<CourierInList> SortCouriers(IEnumerable<CourierInList> couriers, CourierSortField sortField, bool descending = false) => CourierManager.SortCouriers(couriers,sortField,descending);
+
+    public void ChangePassword(int courierId, string oldPassword, string newPassword)=> CourierManager.ChangePassword(courierId, oldPassword, newPassword);
+
+
 }

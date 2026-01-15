@@ -189,10 +189,14 @@ internal static class AdminManager
     {
         try
         {
+            SecurityAndSalary.EnsureManagerInitialPassword(s_dal); // תוספת
+
+
             return new BO.Config
             {
                 BossId = s_dal.Config.bossId,
-                BossPassword = s_dal.Config.bossPassword,
+               // BossPassword = s_dal.Config.bossPassword,
+                BossPassword = "", // חלק מהתוספת
                 CompanyAddress = s_dal.Config.companyAdress,
                 Latitude = s_dal.Config.Latitude,
                 Longitude = s_dal.Config.Longtitude,
@@ -223,13 +227,16 @@ internal static class AdminManager
                 configChanged = true;
             }
 
-            if (s_dal.Config.bossPassword != configuration.BossPassword)
+            if (!string.IsNullOrWhiteSpace(configuration.BossPassword))
             {
-                s_dal.Config.bossPassword = configuration.BossPassword;
+                // בדיקת חוזק + Hash
+                var hashed = SecurityAndSalary.HashPassword(configuration.BossPassword);
+                s_dal.Config.bossPassword = hashed;
                 configChanged = true;
             }
 
-            if (s_dal.Config.companyAdress != configuration.CompanyAddress)
+
+           if (s_dal.Config.companyAdress != configuration.CompanyAddress)
             {
                 s_dal.Config.companyAdress = configuration.CompanyAddress;
                 configChanged = true;

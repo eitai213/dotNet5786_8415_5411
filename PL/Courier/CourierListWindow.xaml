@@ -102,6 +102,10 @@
                 <DataGridTextColumn Header="Start Date" Binding="{Binding StartTime, StringFormat=d}" Width="100"/>
 
                 <DataGridTextColumn Header="Max Dist" Binding="{Binding MaxDistance}" Width="80"/>
+                 
+                <!--תוספת-->
+                <DataGridTextColumn Header="Salary" Binding="{Binding Salary}" Width="90"/>
+
 
                 <DataGridTextColumn Header="On Time" Binding="{Binding TotalOnTimeOrders}" Width="80"/>
                 <DataGridTextColumn Header="Late" Binding="{Binding TotalLateOrders}" Width="80">

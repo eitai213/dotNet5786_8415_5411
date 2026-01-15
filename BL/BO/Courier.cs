@@ -67,6 +67,13 @@ public class Courier
     /// </summary>
     public OrderInProgress? CurrentOrder { get; set; }
 
+
+    /// <summary>
+    /// משכורת של השליח
+    /// </summary>
+    public double Salary { get; set; }
+
+
     /// <summary>
     /// דריסה של ToString באמצעות מתודת העזר
     /// </summary>

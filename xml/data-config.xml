@@ -7,7 +7,7 @@
   <NextDeliveryId>10001</NextDeliveryId>
   <Clock>2026-01-15T16:15:22.6113624+02:00</Clock>
   <bossId>1234</bossId>
-  <bossPassword>111</bossPassword>
+  <bossPassword>PBKDF2$100000$PoP1BwUTUNhQGYi3rmsemQ==$5/A1APZhdmC/Aon8nqKa6IYp/FPXigixEDEBbZp9o78=</bossPassword>
   <companyAdress>המרכז האקדמי לב</companyAdress>
   <Latitude>31.77467922621765</Latitude>
   <Longtitude>35.19386629387787</Longtitude>
