@@ -178,7 +178,7 @@ namespace Helpers
                     var last = deliveries
                         .OrderBy(d => d.DeliveryEndTime ?? d.DeliveryStartTime)
                         .Last();
-
+                   
                     last.DeliveryFinalState = DO.OrderStatus.Cancelled;
                     s_dal.Delivery.Update(last);
 
