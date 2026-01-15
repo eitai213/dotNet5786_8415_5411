@@ -1,28 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ArrayOfCourier>
   <Courier>
-    <Id>200000001</Id>
-    <Name>CourierName1</Name>
-    <PhoneNumber>0513207054</PhoneNumber>
-    <Email>courier1@gmail.com</Email>
-    <Password>48477</Password>
-    <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>19</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-04-14T21:05:59.8620508+03:00</StartTimeOfWork>
-    <OrderType>Bicycle</OrderType>
-  </Courier>
-  <Courier>
-    <Id>200000002</Id>
-    <Name>CourierName2</Name>
-    <PhoneNumber>0574667219</PhoneNumber>
-    <Email>courier2@gmail.com</Email>
-    <Password>80561</Password>
-    <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>43</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-02-14T21:05:59.8679415+02:00</StartTimeOfWork>
-    <OrderType>Motorcycle</OrderType>
-  </Courier>
-  <Courier>
     <Id>200000003</Id>
     <Name>CourierName3</Name>
     <PhoneNumber>0553106220</PhoneNumber>
@@ -219,5 +197,16 @@
     <MaximumDistanceToDelivery>39</MaximumDistanceToDelivery>
     <StartTimeOfWork>2025-07-14T21:06:00.4505624+03:00</StartTimeOfWork>
     <OrderType>Motorcycle</OrderType>
+  </Courier>
+  <Courier>
+    <Id>200000002</Id>
+    <Name>CourierName</Name>
+    <PhoneNumber>0574667219</PhoneNumber>
+    <Email>courier2@gmail.com</Email>
+    <Password>123</Password>
+    <IsActive>true</IsActive>
+    <MaximumDistanceToDelivery>432222</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2026-01-15T13:37:59.0918258+02:00</StartTimeOfWork>
+    <OrderType>Car</OrderType>
   </Courier>
 </ArrayOfCourier>

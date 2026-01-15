@@ -1,17 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ArrayOfOrder>
   <Order>
-    <Id>1000</Id>
-    <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Order #1 - doublePatty</OrderVerbalDscription>
-    <address>Herzliya, Street 51</address>
-    <Latitude>31.852180324542545</Latitude>
-    <Longitude>35.19642423775596</Longitude>
-    <OrdererFullName>Customer 1</OrdererFullName>
-    <OrdererPhoneNumber>0545996921</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-14T20:07:00.487386+02:00</OrderTimeStart>
-  </Order>
-  <Order>
     <Id>1001</Id>
     <OrderType>singlePatty</OrderType>
     <OrderVerbalDscription>Order #2 - singlePatty</OrderVerbalDscription>
@@ -21,17 +10,6 @@
     <OrdererFullName>Customer 2</OrdererFullName>
     <OrdererPhoneNumber>0531535492</OrdererPhoneNumber>
     <OrderTimeStart>2026-01-14T20:36:00.5358212+02:00</OrderTimeStart>
-  </Order>
-  <Order>
-    <Id>1002</Id>
-    <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #3 - singlePatty</OrderVerbalDscription>
-    <address>Haifa, Street 29</address>
-    <Latitude>32.37010206970206</Latitude>
-    <Longitude>35.56635858260428</Longitude>
-    <OrdererFullName>Customer 3</OrdererFullName>
-    <OrdererPhoneNumber>0540062841</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-14T20:09:00.5685531+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1003</Id>
@@ -54,17 +32,6 @@
     <OrdererFullName>Customer 5</OrdererFullName>
     <OrdererPhoneNumber>0557807217</OrdererPhoneNumber>
     <OrderTimeStart>2026-01-14T20:46:00.6343702+02:00</OrderTimeStart>
-  </Order>
-  <Order>
-    <Id>1005</Id>
-    <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Order #6 - doublePatty</OrderVerbalDscription>
-    <address>Jerusalem, Street 10</address>
-    <Latitude>32.17569591281993</Latitude>
-    <Longitude>35.59834371519367</Longitude>
-    <OrdererFullName>Customer 6</OrdererFullName>
-    <OrdererPhoneNumber>0574856364</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-14T20:03:00.6611933+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1006</Id>
@@ -549,5 +516,16 @@
     <OrdererFullName>Customer 50</OrdererFullName>
     <OrdererPhoneNumber>0581630525</OrdererPhoneNumber>
     <OrderTimeStart>2026-01-14T20:18:01.9866414+02:00</OrderTimeStart>
+  </Order>
+  <Order>
+    <Id>1050</Id>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>עם גבינה</OrderVerbalDscription>
+    <address>קריית שמואל, חיפה</address>
+    <Latitude>32.8343797</Latitude>
+    <Longitude>35.0677767</Longitude>
+    <OrdererFullName>נריה </OrdererFullName>
+    <OrdererPhoneNumber>0512312311</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-14T21:05:59.7719816+02:00</OrderTimeStart>
   </Order>
 </ArrayOfOrder>
