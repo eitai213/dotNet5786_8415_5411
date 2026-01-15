@@ -178,12 +178,7 @@ namespace PL.Courier
                     return;
                 }
 
-                // 5. בדיקת סיסמה (רק ספרות, אורך 1 עד 9)
-                if (string.IsNullOrWhiteSpace(Password) || !System.Text.RegularExpressions.Regex.IsMatch(Password, @"^\d{1,9}$"))
-                {
-                    MessageBox.Show("הסיסמה חייבת להכיל ספרות בלבד ובאורך של עד 9 תווים.", "שגיאת קלט", MessageBoxButton.OK, MessageBoxImage.Warning);
-                    return;
-                }
+                // 5. בדיקת סיסמה (רק ספרות, אורך 1 עד 9
 
                 // אם כל הבדיקות עברו - נבצע את השמירה
                 bool created = SaveCourier();

@@ -385,7 +385,8 @@ namespace Helpers
                         Status = status,
                         Address = order?.address ?? string.Empty,
                         BurgerOrderType = order != null ? (BO.BurgerOrderType?)order.OrderType : null,
-                        ProcessingTime = processing
+                        ProcessingTime = processing,
+                       ActualDistance= OrderManager.CalculateActualDistance(order, deliveryTransport)
                     };
                 });
 
