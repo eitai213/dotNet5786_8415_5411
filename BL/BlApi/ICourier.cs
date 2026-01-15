@@ -66,4 +66,17 @@ public interface ICourier : IObservable //stage 5 הרחבת ממשק
     /// <param name="descending">עולה או יורד</param>
     /// <returns></returns>
     public IEnumerable<CourierInList> SortCouriers(IEnumerable<CourierInList> couriers,CourierSortField sortField, bool descending = false);
+
+
+    /// <summary>
+    /// מתודה לשינוי סיסמה
+    /// </summary>
+    /// <param name="courierId">התז של השליח</param>
+    /// <param name="oldPassword">סיסמה ישנה של השליח</param>
+    /// <param name="newPassword">סיסמה חדשה של השליח</param>
+    void ChangePassword(int courierId, string oldPassword, string newPassword);
+
 }
+
+
+

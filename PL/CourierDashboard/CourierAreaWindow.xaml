@@ -32,6 +32,10 @@
 
                     <TextBlock Text="Max Distance (km):" VerticalAlignment="Center" Margin="0,5"/>
                     <TextBox Text="{Binding CurrentCourier.MaxDistance, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    
+                    <!--תוספת-->
+                    <TextBlock Text="{Binding CurrentCourier.Salary, StringFormat='Salary: {0} ₪'}" FontWeight="SemiBold"/>
+
                 </UniformGrid>
                 <Button Content="Update Details" HorizontalAlignment="Right" Width="120" Margin="0,10,0,0"
                         Click="UpdateDetails_Click"/>

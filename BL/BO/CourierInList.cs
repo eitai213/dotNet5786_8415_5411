@@ -73,6 +73,12 @@ public class CourierInList
     /// </summary>
     public int? CurrentOrderId { get; init; }
 
+
+    /// <summary>
+    /// משכורת של השליח
+    /// </summary>
+    public double Salary { get; set; }
+
     /// <summary>
     /// דריסה של ToString באמצעות מתודת העזר Tools
     /// </summary>

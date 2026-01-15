@@ -41,7 +41,7 @@
             <StackPanel Grid.Row="1">
 
                 <Border CornerRadius="10" Padding="25" Style="{StaticResource ActiveBorderStyle}">
-                    <UniformGrid Columns="2" Rows="8">
+                    <UniformGrid Columns="2" Rows="8" Height="254">
 
                         <TextBlock Text="ID:"/>
                         <TextBox Margin="5" Text="{Binding Id, Mode=TwoWay}"/>
@@ -66,12 +66,17 @@
 
                         <TextBlock Text="Max Distance (km):"/>
                         <TextBox Margin="5" Text="{Binding MaxDistance, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-
-                        <TextBlock Text="Vehicle Type:"/>
                         
+                        
+                        <TextBlock Text="Vehicle Type:"/>
                         <ComboBox ItemsSource="{Binding Source={StaticResource TransportTypeCollectionKey}}"
-                            SelectedItem="{Binding TransportType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                    
+                                SelectedItem="{Binding TransportType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        
+                        <!--תוספת-->
+                        <TextBlock Text="{Binding CurrentCourier.Salary, StringFormat='Salary: {0} ₪'}" />
+
+
                     </UniformGrid>
                 </Border>
 
