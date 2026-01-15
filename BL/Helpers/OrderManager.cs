@@ -108,7 +108,7 @@ namespace Helpers
 
 
                 //קוד שבודק שסטטוס ההזמנה או לא הסתיים כי אחרת אי אפשר לשנות
-                if (order.CurrentStatus != OrderStatus.Open)
+                if (order.CurrentStatus != OrderStatus.Cancelled)
                 {
                     throw new BlInvalidActionException("Only open orders can be updated");
                 }
@@ -145,6 +145,13 @@ namespace Helpers
             Observers.NotifyListUpdated();
         }
 
+
+        /// <summary>
+        /// לא מוחק את ההזמנה אלא רק משנה את הססטוס שלה ל - cancellOrder
+        /// </summary>
+        /// <param name="requesterId"></param>
+        /// <param name="orderId"></param>
+        /// <exception cref="BlDoesNotExistException"></exception>
         internal static void CancelOrder(int requesterId, int orderId)
         {
             try
@@ -154,7 +161,31 @@ namespace Helpers
                     throw new BlDoesNotExistException("Order not found");
 
                 // ניתן לבטל רק אם ההזמנה לא בטיפול ולא סגורה
-                s_dal.Order.Delete(orderId);
+
+                if (OrderManager.GetOrderStatus(orderId) == OrderStatus.InProgress )
+                    throw new BlInvalidActionException("can't cancel Order in progress");
+                else if (OrderManager.GetOrderStatus(orderId) == OrderStatus.Delivered)
+                    throw new BlInvalidActionException("can't cancel Order that already deliverd");
+                else if (OrderManager.GetOrderStatus(orderId) == OrderStatus.Cancelled)
+                    throw new BlInvalidActionException("Order already canceled");
+                else
+                {
+                    //לא משנים כלום ב- Order
+                    //אלא רק ב Delivery!
+                    var deliveries = s_dal.Delivery.ReadAll(d => d.OrderId == orderId).ToList();
+
+                    // choose the most recent delivery (prefer DeliveryEndTime, fallback to DeliveryStartTime)
+                    var last = deliveries
+                        .OrderBy(d => d.DeliveryEndTime ?? d.DeliveryStartTime)
+                        .Last();
+                   
+                    last.DeliveryFinalState = DO.OrderStatus.Cancelled;
+                    s_dal.Delivery.Update(last);
+
+
+                }
+
+
             }
             catch (DO.DalDoesNotExistException ex)
             {
