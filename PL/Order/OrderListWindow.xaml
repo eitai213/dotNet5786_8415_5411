@@ -6,7 +6,7 @@
         Height="600" Width="1090"
         Background="#FFF3F3F3"
         WindowStartupLocation="CenterScreen"
-        DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}"
+        DataContext="{Binding RelativeSource= {RelativeSource Mode=Self}}"
         Loaded="Window_Loaded"
         Closed="Window_Closed">
 
@@ -76,20 +76,20 @@
                 <DataGridTextColumn Header="Order ID" Binding="{Binding OrderId}" Width="80"/>
                 <DataGridTextColumn Header="Customer" Binding="{Binding CustomerName}" Width="180"/>
                 <DataGridTextColumn Header="Burger Type" Binding="{Binding BurgerOrderType}" Width="150"/>
-                <DataGridTextColumn Header="Air Distance (km)" Binding="{Binding AirDistance, StringFormat={}{0:F3}}" Width="130"/>
+                <DataGridTextColumn Header="Air Distance (km)" Binding="{Binding AirDistance, StringFormat={}{0:F2}}" Width="130"/>
                 <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100"/>
 
                 <DataGridTextColumn Header="Time / Status" Width="140">
                     <DataGridTextColumn.Binding>
-                        <MultiBinding Converter="{StaticResource OrderTimeDisplayConverter}">
+                        <MultiBinding Converter="{StaticResource OrderTimeDisplayConverter}" StringFormat="{}{0:F2}">
                             <Binding Path="Status" />
                             <Binding Path="TimeRemaining.TotalMinutes" />
-                            <Binding Path="ScheduleStatus" />
+                            <Binding Path="ScheduleStatus"  />
                         </MultiBinding>
                     </DataGridTextColumn.Binding>
                 </DataGridTextColumn>
 
-                <DataGridTextColumn Header="Processing Time" Binding="{Binding ProcessingTime.TotalMinutes ,StringFormat={}{0:F3}}" Width="140"/>
+                <DataGridTextColumn Header="Processing Time" Binding="{Binding ProcessingTime.TotalMinutes ,StringFormat={}{0:F2}}" Width="140"/>
                 <DataGridTextColumn Header="Deliveries" Binding="{Binding AmountOfDeliveries}" Width="120"/>
             </DataGrid.Columns>
         </DataGrid>

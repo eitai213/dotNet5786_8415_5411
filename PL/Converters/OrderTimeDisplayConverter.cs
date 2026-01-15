@@ -1,9 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Data;
 
@@ -13,22 +10,43 @@ namespace PL.Converters
     {
         public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
         {
-            // בדיקת תקינות למניעת קריסות (חוק מס' 1)
+            // defensive checks
             if (values == null || values.Length < 3 || values.Any(v => v == DependencyProperty.UnsetValue || v == null))
                 return "";
 
-            var status = (BO.OrderStatus)values[0];
-            var timeRemaining = values[1].ToString(); // או פורמט של double/TimeSpan
-            var scheduleStatus = values[2].ToString(); // OnTime / Late
+            // value[0] expected: BO.OrderStatus (enum)
+            if (!(values[0] is BO.OrderStatus status))
+                return "";
 
-            // לוגיקה לפי הבקשה שלך:
-            // אם ההזמנה פתוחה או בתהליך - מציגים את הזמן
-            if (status == BO.OrderStatus.Open || status == BO.OrderStatus.InProgress)
+            // value[1] expected: TimeRemaining.TotalMinutes (double) or string parseable to double
+            double minutes;
+            if (values[1] is double d) minutes = d;
+            else
             {
-                return timeRemaining;
+                var s = values[1]?.ToString() ?? "";
+                if (!double.TryParse(s, NumberStyles.Float | NumberStyles.AllowThousands, CultureInfo.InvariantCulture, out minutes))
+                {
+                    // fallback: try current culture
+                    if (!double.TryParse(s, NumberStyles.Float | NumberStyles.AllowThousands, culture, out minutes))
+                        minutes = 0;
+                }
             }
 
-            // אם ההזמנה הסתיימה (Delivered/Refused) - מציגים רק OnTime/Late
+            // value[2] schedule status (OnTime/InRisk/Late)
+            string scheduleStatus = values[2]?.ToString() ?? "";
+
+            // If order is open or in progress
+            if (status == BO.OrderStatus.Open || status == BO.OrderStatus.InProgress)
+            {
+                // If time remaining is negative -> show "Late"
+                if (!double.IsNaN(minutes) && !double.IsInfinity(minutes) && minutes < 0)
+                    return BO.ScheduleStatus.Late.ToString();
+
+                // Otherwise show remaining minutes formatted to 2 decimals (invariant culture)
+                return minutes.ToString("F2", CultureInfo.InvariantCulture);
+            }
+
+            // Otherwise show schedule status
             return scheduleStatus;
         }
 
