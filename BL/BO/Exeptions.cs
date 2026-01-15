@@ -23,3 +23,4 @@ public class BlArgumentException : Exception
     public BlArgumentException(string msg) : base(msg) { }
     public BlArgumentException(string msg, DO.DalXMLFileLoadCreateException ex) : base(msg) { }
 }
+
