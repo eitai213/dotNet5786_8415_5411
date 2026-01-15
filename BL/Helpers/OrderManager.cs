@@ -67,6 +67,7 @@ namespace Helpers
                 var o = s_dal.Order.Read(orderId)
                     ?? throw new BlDoesNotExistException("Order not found");
 
+           
                 return ConvertToBO(o);
             }
             catch (DO.DalDoesNotExistException ex)
@@ -80,6 +81,8 @@ namespace Helpers
         /// </summary>
         private static Order ConvertToBO(DO.Order o)
         {
+
+
             return new Order
             {
 
@@ -93,7 +96,21 @@ namespace Helpers
                 CustomerPhone = o.OrdererPhoneNumber,
                 OrderCreationTime = o.OrderTimeStart,
                 CurrentStatus = OrderManager.GetOrderStatus(o.Id),
-                ScheduleStatus = OrderManager.GetScheduleStatus(o)
+                ScheduleStatus = OrderManager.GetScheduleStatus(o),
+                Deliveries = s_dal.Delivery
+                    .ReadAll(d => d.OrderId == o.Id)
+                    .Select(d => new DeliveryPerOrderInList
+                    {
+                        DeliveryId = d.Id,
+                        CourierId = d.CourierId,
+                        CourierName = s_dal.Courier.Read(d.CourierId).Name,
+                        TransportType = (TransportType)d.DeliveryType,
+                        StartTime = d.DeliveryStartTime,
+                        EndTime = d.DeliveryEndTime,
+                        Status = d.DeliveryFinalState != null ? (OrderStatus)d.DeliveryFinalState : null,
+                        ProcessingTime=(d.DeliveryEndTime)-d.DeliveryStartTime
+                    })
+                    .ToList(),
             };
         }
 
@@ -567,31 +584,29 @@ namespace Helpers
 
                 var deliveries = s_dal.Delivery.ReadAll(d => d.OrderId == orderId).ToList();
 
+                // אם אין משלוחים בכלל - ההזמנה חדשה ופתוחה
                 if (!deliveries.Any())
                     return BO.OrderStatus.Open;
 
-                // choose the most recent delivery (prefer DeliveryEndTime, fallback to DeliveryStartTime)
+                // בחירת המשלוח האחרון (לפי זמן סיום, ואם אין - לפי זמן התחלה)
                 var last = deliveries
                     .OrderBy(d => d.DeliveryEndTime ?? d.DeliveryStartTime)
                     .Last();
 
-                // still in progress if final state not set
-                if (last.DeliveryFinalState == null)
+                // אם למשלוח האחרון אין זמן סיום - הוא עדיין בטיפול
+                if (last.DeliveryEndTime == null)
                     return BO.OrderStatus.InProgress;
 
-                // map final delivery state to order status
+                // מיפוי הסטטוס הסופי של המשלוח לסטטוס ההזמנה
                 var final = (BO.OrderStatus)last.DeliveryFinalState!;
-                return final switch
+
+                // לוגיקת ה"פתיחה מחדש": אם המשלוח האחרון נכשל, ההזמנה חוזרת להיות Open
+                if (final == BO.OrderStatus.CustomerRefused)
                 {
-                    BO.OrderStatus.Delivered => BO.OrderStatus.Delivered,
-                    BO.OrderStatus.CustomerRefused => BO.OrderStatus.CustomerRefused,
-                    BO.OrderStatus.Cancelled => BO.OrderStatus.Cancelled,
-                    _ => BO.OrderStatus.Open
-                };
-            }
-            catch (DO.DalDoesNotExistException ex)
-            {
-                throw new BlDoesNotExistException("Order or delivery not found", ex);
+                    return BO.OrderStatus.Open;
+                }
+
+                return final; // יחזיר Delivered עבור הצלחה
             }
             catch (Exception ex)
             {

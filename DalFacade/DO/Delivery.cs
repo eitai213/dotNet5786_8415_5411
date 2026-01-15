@@ -19,7 +19,9 @@ public record Delivery
     /// Gets the courier identifier assigned to this delivery. Immutable after construction.
     /// Default is 1 when not provided.
     /// </summary>
-    public int CourierId { get; } = 1;
+    public int CourierId { get; } = 1;  
+
+
 
     /// <summary>
     /// The delivery type enum instance (nullable).
@@ -96,7 +98,6 @@ public record Delivery
         Id = id;
         OrderId = orderId;
         CourierId = courierId;
-
         DeliveryType = deliveryType;
 
         DeliveryStartTime = deliveryStartTime ?? DateTime.Now;

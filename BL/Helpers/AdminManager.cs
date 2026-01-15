@@ -83,7 +83,7 @@ internal static class AdminManager
 
             for (int j = 1; j <= 50; j++)
             {
-                DO.BurgerOrderType burgerType = (DO.BurgerOrderType)rand.Next(0, 3);
+                DO.BurgerOrderType burgerType = (DO.BurgerOrderType)rand.Next(1, 3);
                 string address = $"{cities[rand.Next(cities.Length)]}, Street {rand.Next(1, 100)}";
 
                 // יצירת הזמנה (Id אוטומטי ב-DAL)
@@ -92,11 +92,11 @@ internal static class AdminManager
                     orderType: burgerType,
                     orderVerbalDscription: $"Order #{j} - {burgerType}",
                     address: address,
-                    latitude: 31.7 + rand.NextDouble(),
-                    longitude: 35.1 + rand.NextDouble(),
+                    latitude: 31.7 + rand.NextDouble() * 0.01,
+                    longitude: 35.1 + rand.NextDouble() * 0.01,
                     ordererFullName: $"Customer {j}",
                     ordererPhoneNumber: $"05{rand.Next(10000000, 99999999)}",
-                    orderTimeStart: DateTime.Now.AddMinutes(-rand.Next(1, 72))
+                    orderTimeStart: s_dal.Config.Clock.AddMinutes(-rand.Next(1, 72))
                 ));
 
                 // read back the created id and add to orderIds (robust across DAL implementations)
