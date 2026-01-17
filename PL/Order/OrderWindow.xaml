@@ -23,7 +23,7 @@
                        Margin="0,0,0,20"/>
 
             <Border Grid.Row="1" Background="White" CornerRadius="10" Padding="25">
-                <UniformGrid Columns="2" VerticalAlignment="Top">
+                <UniformGrid Columns="2" VerticalAlignment="Top" Height="210">
                     <TextBlock Text="Order ID:"/>
                     <TextBox Margin="5" Text="{Binding Id}" IsReadOnly="True"/>
 
@@ -42,11 +42,6 @@
                     <TextBlock Text="Delivery Address:"/>
                     <TextBox Margin="5" Text="{Binding DeliveryAddress, Mode=TwoWay}"/>
 
-                    <TextBlock Text="Status:"/>
-                    <TextBox Margin="5" Text="{Binding CurrentStatus}" IsReadOnly="True"/>
-
-                    <TextBlock Text="Schedule Status:"/>
-                    <TextBox Margin="5" Text="{Binding ScheduleStatus}" IsReadOnly="True"/>
                 </UniformGrid>
             </Border>
 
@@ -57,9 +52,14 @@
                       AutoGenerateColumns="False" IsReadOnly="True" Background="White"
                       MinHeight="150" MaxHeight="250" AlternatingRowBackground="#F2F6FA">
                 <DataGrid.Columns>
+                    <DataGridTextColumn Header="Delivery ID" Binding="{Binding DeliveryId}" Width="100"/>
+   
                     <DataGridTextColumn Header="Courier ID" Binding="{Binding CourierId}" Width="100"/>
                     <DataGridTextColumn Header="Courier Name" Binding="{Binding CourierName}" Width="*"/>
-                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="150"/>
+                    <DataGridTextColumn Header="Delivery Time" Binding="{Binding ProcessingTime}" Width="150"/> 
+                    <DataGridTextColumn Header="Transport Type" Binding="{Binding TransportType}" Width="100"/>
+
+                    <DataGridTextColumn Header="Ending Status" Binding="{Binding Status}" Width="150"/>
                 </DataGrid.Columns>
             </DataGrid>
 
