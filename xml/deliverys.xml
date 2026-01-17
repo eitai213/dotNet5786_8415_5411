@@ -21,16 +21,6 @@
     <DeliveryEndTime>2026-01-17T21:41:11.811269+02:00</DeliveryEndTime>
   </Delivery>
   <Delivery>
-    <Id>10002</Id>
-    <OrderId>1002</OrderId>
-    <CourierId>200000009</CourierId>
-    <DeliveryType>Bicycle</DeliveryType>
-    <DeliveryStartTime>2026-01-17T22:15:11.8225511+02:00</DeliveryStartTime>
-    <ActualDistance>7.538</ActualDistance>
-    <DeliveryFinalState>CustomerRefused</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-17T22:59:11.8225511+02:00</DeliveryEndTime>
-  </Delivery>
-  <Delivery>
     <Id>10003</Id>
     <OrderId>1003</OrderId>
     <CourierId>200000006</CourierId>
@@ -39,16 +29,6 @@
     <ActualDistance>2.178</ActualDistance>
     <DeliveryFinalState>Cancelled</DeliveryFinalState>
     <DeliveryEndTime>2026-01-17T22:09:11.8344967+02:00</DeliveryEndTime>
-  </Delivery>
-  <Delivery>
-    <Id>10004</Id>
-    <OrderId>1004</OrderId>
-    <CourierId>200000013</CourierId>
-    <DeliveryType>Bicycle</DeliveryType>
-    <DeliveryStartTime>2026-01-17T21:57:11.8460023+02:00</DeliveryStartTime>
-    <ActualDistance>3.983</ActualDistance>
-    <DeliveryFinalState>CustomerRefused</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-17T22:34:11.8460023+02:00</DeliveryEndTime>
   </Delivery>
   <Delivery>
     <Id>10005</Id>
@@ -279,5 +259,25 @@
     <DeliveryType>Foot</DeliveryType>
     <DeliveryStartTime>2026-01-17T21:44:12.1032851+02:00</DeliveryStartTime>
     <ActualDistance>1.739</ActualDistance>
+  </Delivery>
+  <Delivery>
+    <Id>10004</Id>
+    <OrderId>1004</OrderId>
+    <CourierId>200000013</CourierId>
+    <DeliveryType>Bicycle</DeliveryType>
+    <DeliveryStartTime>2026-01-17T21:57:11.8460023+02:00</DeliveryStartTime>
+    <ActualDistance>3.983</ActualDistance>
+    <DeliveryFinalState>Cancelled</DeliveryFinalState>
+    <DeliveryEndTime>2026-01-17T22:34:11.8460023+02:00</DeliveryEndTime>
+  </Delivery>
+  <Delivery>
+    <Id>10002</Id>
+    <OrderId>1002</OrderId>
+    <CourierId>200000009</CourierId>
+    <DeliveryType>Bicycle</DeliveryType>
+    <DeliveryStartTime>2026-01-17T22:15:11.8225511+02:00</DeliveryStartTime>
+    <ActualDistance>7.538</ActualDistance>
+    <DeliveryFinalState>Cancelled</DeliveryFinalState>
+    <DeliveryEndTime>2026-01-17T22:59:11.8225511+02:00</DeliveryEndTime>
   </Delivery>
 </ArrayOfDelivery>

@@ -240,7 +240,7 @@ internal static class CourierManager
 
             var courier = s_dal.Courier.Read(id);
             if (courier == null)
-                throw new BlDoesNotExistException("Courier not found");
+                throw new BlDoesNotExistException("Wrong User ID"); // תוספת
 
             if (!Helpers.SecurityAndSalary.VerifyPassword(password, courier.Password))
                 throw new BlInvalidActionException("Wrong password");
