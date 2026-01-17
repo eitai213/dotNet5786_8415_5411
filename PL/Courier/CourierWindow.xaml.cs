@@ -178,12 +178,27 @@ namespace PL.Courier
                     return;
                 }
 
-                // 5. בדיקת סיסמה (רק ספרות, אורך 1 עד 9)
-                if (string.IsNullOrWhiteSpace(Password) || !System.Text.RegularExpressions.Regex.IsMatch(Password, @"^\d{1,9}$"))
+                // 5. בדיקת סיסמה (אם המשתמש הזין סיסמה חדשה - היא חייבת להיות חזקה)
+                if (!string.IsNullOrWhiteSpace(Password))
                 {
-                    MessageBox.Show("הסיסמה חייבת להכיל ספרות בלבד ובאורך של עד 9 תווים.", "שגיאת קלט", MessageBoxButton.OK, MessageBoxImage.Warning);
-                    return;
+                    bool strong =
+                        Password.Length >= 8 &&
+                        Password.Any(char.IsUpper) &&
+                        Password.Any(char.IsLower) &&
+                        Password.Any(char.IsDigit) &&
+                        Password.Any(ch => !char.IsLetterOrDigit(ch));
+
+                    if (!strong)
+                    {
+                        MessageBox.Show(
+                            "Password must be strong:\n- 8+ characters\n- Uppercase + lowercase\n- At least one digit\n- At least one special character",
+                            "Weak password",
+                            MessageBoxButton.OK,
+                            MessageBoxImage.Warning);
+                        return;
+                    }
                 }
+
 
                 // אם כל הבדיקות עברו - נבצע את השמירה
                 bool created = SaveCourier();

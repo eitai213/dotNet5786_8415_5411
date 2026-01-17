@@ -36,7 +36,6 @@
 
         <!-- ✅ Converter for Late column -->
         <conv:LateToColorConverter x:Key="LateToColorConverter"/>
-        <!--<BO:TransportType x:Key="TransportTypes"/>-->
     </Window.Resources>
 
     <Grid Margin="20">
@@ -108,11 +107,14 @@
 
 
                 <DataGridTextColumn Header="On Time" Binding="{Binding TotalOnTimeOrders}" Width="80"/>
+                <!-- ✅ Late: NOW ALWAYS VISIBLE (0 shown in dark, >0 in red) -->
                 <DataGridTextColumn Header="Late" Binding="{Binding TotalLateOrders}" Width="80">
                     <DataGridTextColumn.ElementStyle>
                         <Style TargetType="TextBlock">
                             <Setter Property="Foreground"
-                                    Value="{Binding TotalLateOrders, Converter={StaticResource LateToColorConverter}}"/>
+                                    Value="{Binding TotalLateOrders,
+                                                    Converter={StaticResource LateToColorConverter},
+                                                    ConverterParameter=Foreground}"/>
                         </Style>
                     </DataGridTextColumn.ElementStyle>
                 </DataGridTextColumn>
