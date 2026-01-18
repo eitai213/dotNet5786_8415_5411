@@ -14,7 +14,7 @@ namespace BlApi
     /// </summary>
     public static class Factory
     {
-        private static IBl? s_instance;
+        private static IBl? s_instance = null;
         /// <summary>
         /// מאפיין סטטי שמחזיר מופע פעיל של שכבת ה-BL.
         /// הפעולה get מוודא שיש רק מופע אחד כזה בכל ריצה

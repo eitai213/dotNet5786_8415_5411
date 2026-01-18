@@ -114,6 +114,20 @@ namespace PL.Order
                     return;
                 }
 
+
+                if (BurgerOrderType == BurgerOrderType.NotChosen)
+                {
+                    MessageBox.Show("יש לבחור סוג המבורגר", "קלט", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                // בדיקת קלט של טלפון להיות 10 ספרות ולהתחיל ב-05
+                if (string.IsNullOrWhiteSpace(CustomerPhone) || !System.Text.RegularExpressions.Regex.IsMatch(CustomerPhone, @"^05\d{8}$"))
+                {
+                    MessageBox.Show("מספר הטלפון חייב להיות בן 10 ספרות ולהתחיל ב-05.", "שגיאת קלט", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
                 var order = new BO.Order
                 {
                     Id = Id,

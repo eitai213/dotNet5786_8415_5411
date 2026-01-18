@@ -55,10 +55,16 @@ namespace PL
 
         private void fast_manger_login(object sender, RoutedEventArgs e)
         {
+            // 1. יצירת המופע של חלון המנהל
             Window nextWindow = new MainWindow();
-            Application.Current.MainWindow = nextWindow;
+
+            // 2. הצגת החלון בצורה מודלס (Modeless)
+            // השתמש ב-Show() ולא ב-ShowDialog() כדי לא לחסום את חלון ה-Login
             nextWindow.Show();
-            Close();
+
+            // 3. הסרת Close() ושינוי ה-MainWindow
+            // אנחנו לא סוגרים את חלון ה-Login כדי שנוכל להמשיך להשתמש בו
+            // וגם לא מעדכנים את Application.Current.MainWindow כדי למנוע קריסה בסגירה
         }
     }
 }

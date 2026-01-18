@@ -85,10 +85,16 @@ namespace PL
 
         private void BtnOrders_Click(object sender, RoutedEventArgs e)
         {
+            // 1. יצירת מופע של רשימת ההזמנות
             var win = new Order.OrderListWindow();
-            win.ShowDialog();
 
-            RefreshOrderSummary();   ///update orders summerys 
+            // 2. פתיחת החלון כמודלס (Modeless)
+            // זה מאפשר להשאיר את החלון הנוכחי פעיל ולעבוד עם שניהם יחד
+            win.Show();
+
+            // 3. שימו לב: הקריאה ל-RefreshOrderSummary תתבצע כעת מיד עם פתיחת החלון.
+            // מכיוון שיש לנו Observer, החלון הנוכחי יתעדכן אוטומטית כשיקרו שינויים ב-BL.
+            RefreshOrderSummary();
         }
 
 
