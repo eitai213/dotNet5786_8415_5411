@@ -3,6 +3,8 @@ using BO;
 using DalApi;
 using System.Linq;
 using System.Text.Json;
+using System.Diagnostics;
+using System.Threading;
 
 namespace Helpers
 {
@@ -67,7 +69,7 @@ namespace Helpers
                 var o = s_dal.Order.Read(orderId)
                     ?? throw new BlDoesNotExistException("Order not found");
 
-           
+
                 return ConvertToBO(o);
             }
             catch (DO.DalDoesNotExistException ex)
@@ -125,7 +127,7 @@ namespace Helpers
 
 
                 //קוד שבודק שסטטוס ההזמנה או לא הסתיים כי אחרת אי אפשר לשנות
-                if (order.CurrentStatus != OrderStatus.Cancelled)
+                if (order.CurrentStatus != OrderStatus.Open)
                 {
                     throw new BlInvalidActionException("Only open orders can be updated");
                 }
@@ -261,14 +263,18 @@ namespace Helpers
                 ));
 
                 // 9. הודעה למשקיפים לעדכון ה-UI בזמן אמת
-                // Notify both CourierManager's observers (UI registers here) and OrderManager's observers
-                // so any listeners on either manager will be updated.
+                // Notify courier observers about courier change
                 BL.CourierManager.Observers.NotifyItemUpdated(courierId);
-                BL.CourierManager.Observers.NotifyItemUpdated(orderId);
 
-                // also keep OrderManager's notifications for listeners registered there
+                // Notify order observers about order change
                 Observers.NotifyItemUpdated(orderId);
-                Observers.NotifyItemUpdated(courierId);
+
+                // Trace who will be notified
+                Debug.WriteLine($"[OrderManager] AssignOrderToCourier: notifying. OrderManager.Observers hash={Observers.GetHashCode()}, CourierManager.Observers hash={BL.CourierManager.Observers.GetHashCode()} (Thread {Thread.CurrentThread.ManagedThreadId})");
+
+                // Update lists for both managers so list views refresh
+                BL.CourierManager.Observers.NotifyListUpdated();
+                Observers.NotifyListUpdated();
             }
             catch (DO.DalDoesNotExistException ex)
             {
@@ -310,8 +316,19 @@ namespace Helpers
 
 
                 // 6. הודעה למשקיפים כדי לרענן את ה-UI
-                Observers.NotifyItemUpdated(courierId);
+                // notify courier observers about courier change
+                BL.CourierManager.Observers.NotifyItemUpdated(courierId);
+
+                // notify order observers about order change
                 Observers.NotifyItemUpdated(doDelivery.OrderId);
+
+                // trace
+                Debug.WriteLine($"[OrderManager] CompleteOrder: notifying. OrderManager.Observers hash={Observers.GetHashCode()}, CourierManager.Observers hash={BL.CourierManager.Observers.GetHashCode()} (Thread {Thread.CurrentThread.ManagedThreadId})");
+
+                // update lists for both managers
+                BL.CourierManager.Observers.NotifyListUpdated();
+                Observers.NotifyListUpdated();
+
             }
             catch (DO.DalDoesNotExistException ex)
             {

@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using System.Windows;
 using System.Windows.Input;
+using System.Diagnostics;
 using BO;
 
 namespace PL.Order
@@ -107,6 +107,7 @@ namespace PL.Order
         {
             try
             {
+                // שליפת הרשימה מה-BL - כאן הלוגיקה של ה-CustomerRefused כבר פועלת
                 var list = _bl.Order.GetOrders(_managerId).ToList();
 
                 // Filter
@@ -117,12 +118,11 @@ namespace PL.Order
                 if (SelectedOrderSortField != OrderSortField.All)
                     list = SortOrders(list, SelectedOrderSortField).ToList();
 
-                Orders = list;
+                Orders = list; // עדכון ה-Dependency Property שמעדכן את ה-UI
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error loading orders:\n{ex.Message}",
-                    "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"שגיאה בטעינת הנתונים: {ex.Message}", "שגיאה", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -143,45 +143,31 @@ namespace PL.Order
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            TryAttachOrderObserver(listObserver);
+            try
+            {
+                Debug.WriteLine($"[OrderListWindow] Window_Loaded. UI _bl hash={_bl.GetHashCode()}, Factory.Get hash={BlApi.Factory.Get.GetHashCode()}, _bl.Order hash={_bl.Order.GetHashCode()}");
+                _bl.Order.AddObserver(listObserver);
+                Debug.WriteLine($"[OrderListWindow] Registered listObserver. _bl.Order hash now={_bl.Order.GetHashCode()}");
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[OrderListWindow] AddObserver failed: {ex.Message}");
+            }
+
             RefreshList();
         }
 
         private void Window_Closed(object sender, EventArgs e)
         {
-            TryDetachOrderObserver(listObserver);
-        }
-
-        private void TryAttachOrderObserver(Action observer)
-        {
             try
             {
-                // Try: _bl.Order.AddObserver(Action)
-                var orderObj = _bl.Order;
-                var mi = orderObj?.GetType().GetMethods()
-                    .FirstOrDefault(m => m.Name == "AddObserver"
-                                         && m.GetParameters().Length == 1
-                                         && typeof(Delegate).IsAssignableFrom(m.GetParameters()[0].ParameterType));
-
-                mi?.Invoke(orderObj, new object[] { observer });
+                _bl.Order.RemoveObserver(listObserver);
+                Debug.WriteLine("[OrderListWindow] Removed listObserver.");
             }
-            catch { /* ignore */ }
-        }
-
-        private void TryDetachOrderObserver(Action observer)
-        {
-            try
+            catch (Exception ex)
             {
-                // Try: _bl.Order.RemoveObserver(Action)
-                var orderObj = _bl.Order;
-                var mi = orderObj?.GetType().GetMethods()
-                    .FirstOrDefault(m => m.Name == "RemoveObserver"
-                                         && m.GetParameters().Length == 1
-                                         && typeof(Delegate).IsAssignableFrom(m.GetParameters()[0].ParameterType));
-
-                mi?.Invoke(orderObj, new object[] { observer });
+                Debug.WriteLine($"[OrderListWindow] RemoveObserver failed: {ex.Message}");
             }
-            catch { /* ignore */ }
         }
 
         // ---------------- UI events ----------------

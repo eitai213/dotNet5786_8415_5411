@@ -4,6 +4,8 @@ using BO;
 using DalApi;
 using Helpers;
 using System.Text.Json;
+using System.Diagnostics;
+using System.Threading;
 
 namespace BlImplementation;
 
@@ -108,12 +110,27 @@ internal class OrderImplementation : BlApi.IOrder
         return OrderManager.GetCoordinatesFromAddress(address);
     }
 
-    public void AddObserver(Action listObserver) =>
-              OrderManager.Observers.AddListObserver(listObserver); //stage 5
-    public void AddObserver(int id, Action observer) =>
-            OrderManager.Observers.AddObserver(id, observer); //stage 5
-    public void RemoveObserver(Action listObserver) =>
-            OrderManager.Observers.RemoveListObserver(listObserver); //stage 5
-    public void RemoveObserver(int id, Action observer) =>
-            OrderManager.Observers.RemoveObserver(id, observer); //stage 5
+    public void AddObserver(Action listObserver)
+    {
+        Debug.WriteLine($"[OrderImplementation] AddObserver called. BL hash={BlApi.Factory.Get?.GetHashCode()}, OrderManager.Observers hash={OrderManager.Observers.GetHashCode()}, observer={listObserver.Method.DeclaringType?.FullName}.{listObserver.Method.Name} (Thread {Thread.CurrentThread.ManagedThreadId})");
+        OrderManager.Observers.AddListObserver(listObserver); //stage 5
+    }
+
+    public void AddObserver(int id, Action observer)
+    {
+        Debug.WriteLine($"[OrderImplementation] AddObserver(id={id}) called. BL hash={BlApi.Factory.Get?.GetHashCode()}, OrderManager.Observers hash={OrderManager.Observers.GetHashCode()}, observer={observer.Method.DeclaringType?.FullName}.{observer.Method.Name} (Thread {Thread.CurrentThread.ManagedThreadId})");
+        OrderManager.Observers.AddObserver(id, observer); //stage 5
+    }
+
+    public void RemoveObserver(Action listObserver)
+    {
+        Debug.WriteLine($"[OrderImplementation] RemoveObserver called. BL hash={BlApi.Factory.Get?.GetHashCode()}, OrderManager.Observers hash={OrderManager.Observers.GetHashCode()}, observer={listObserver.Method.DeclaringType?.FullName}.{listObserver.Method.Name} (Thread {Thread.CurrentThread.ManagedThreadId})");
+        OrderManager.Observers.RemoveListObserver(listObserver); //stage 5
+    }
+
+    public void RemoveObserver(int id, Action observer)
+    {
+        Debug.WriteLine($"[OrderImplementation] RemoveObserver(id={id}) called. BL hash={BlApi.Factory.Get?.GetHashCode()}, OrderManager.Observers hash={OrderManager.Observers.GetHashCode()}, observer={observer.Method.DeclaringType?.FullName}.{observer.Method.Name} (Thread {Thread.CurrentThread.ManagedThreadId})");
+        OrderManager.Observers.RemoveObserver(id, observer); //stage 5
+    }
 }
