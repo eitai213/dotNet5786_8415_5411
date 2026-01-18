@@ -1,13 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <config>
   <NextOrderId>1050</NextOrderId>
-  <NextDeliveryId>10030</NextDeliveryId>
-  <Clock>2026-01-17T22:48:10.8463344+02:00</Clock>
+  <NextDeliveryId>10031</NextDeliveryId>
+  <Clock>2026-01-18T20:38:42.8019349+02:00</Clock>
   <NextOrderId>1020</NextOrderId>
   <NextDeliveryId>10001</NextDeliveryId>
   <Clock>2026-01-15T16:15:22.6113624+02:00</Clock>
   <bossId>1234</bossId>
-  <bossPassword>PBKDF2$100000$JKQFNBpw/mWsUqthcKqe3Q==$GQ+XwjltdeVz0nztC7SNcG4dP6OtjjckobmS2piGeQk=</bossPassword>
+  <bossPassword>PBKDF2$100000$QA8I/KI/Jm/xatLqG+tZbA==$RWnaHoj3zS7cI5z+zdo2QZwtN8A3PMcUycegFohx1F0=</bossPassword>
   <companyAdress>המרכז האקדמי לב</companyAdress>
   <Latitude>31.77467922621765</Latitude>
   <Longtitude>35.19386629387787</Longtitude>

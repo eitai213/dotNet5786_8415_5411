@@ -2,552 +2,552 @@
 <ArrayOfOrder>
   <Order>
     <Id>1000</Id>
-    <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Order #1 - doublePatty</OrderVerbalDscription>
-    <address>Ramat Gan, Street 12</address>
-    <Latitude>32.14090173881185</Latitude>
-    <Longitude>35.33039100647027</Longitude>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Order #1 - singlePatty</OrderVerbalDscription>
+    <address>Herzliya, Street 10</address>
+    <Latitude>31.70964224212513</Latitude>
+    <Longitude>35.10362857229467</Longitude>
     <OrdererFullName>Customer 1</OrdererFullName>
-    <OrdererPhoneNumber>0582140599</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:25:11.2319252+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0585426752</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:44:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1001</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #2 - Fries</OrderVerbalDscription>
-    <address>Herzliya, Street 63</address>
-    <Latitude>32.579525494702416</Latitude>
-    <Longitude>35.629352981994735</Longitude>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Order #2 - doublePatty</OrderVerbalDscription>
+    <address>Herzliya, Street 11</address>
+    <Latitude>31.709858833481103</Latitude>
+    <Longitude>35.103828013604115</Longitude>
     <OrdererFullName>Customer 2</OrdererFullName>
-    <OrdererPhoneNumber>0536424357</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:53:11.2598473+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0528304612</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:46:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1002</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #3 - Fries</OrderVerbalDscription>
-    <address>Ramat Gan, Street 70</address>
-    <Latitude>31.717919732198</Latitude>
-    <Longitude>35.23397377501545</Longitude>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Order #3 - singlePatty</OrderVerbalDscription>
+    <address>Ramat Gan, Street 44</address>
+    <Latitude>31.70161694775059</Latitude>
+    <Longitude>35.1029961479505</Longitude>
     <OrdererFullName>Customer 3</OrdererFullName>
-    <OrdererPhoneNumber>0564702432</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:05:11.2715879+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0516234421</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:51:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1003</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #4 - Fries</OrderVerbalDscription>
-    <address>Ramat Gan, Street 91</address>
-    <Latitude>32.23914732908616</Latitude>
-    <Longitude>35.368183869422964</Longitude>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Order #4 - doublePatty</OrderVerbalDscription>
+    <address>Tel Aviv, Street 43</address>
+    <Latitude>31.704258718094703</Latitude>
+    <Longitude>35.10207556321641</Longitude>
     <OrdererFullName>Customer 4</OrdererFullName>
-    <OrdererPhoneNumber>0572440017</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:26:11.2826938+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0587394520</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:53:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1004</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #5 - Fries</OrderVerbalDscription>
-    <address>Jerusalem, Street 81</address>
-    <Latitude>32.09985789777591</Latitude>
-    <Longitude>35.997656133998476</Longitude>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Order #5 - doublePatty</OrderVerbalDscription>
+    <address>Jerusalem, Street 62</address>
+    <Latitude>31.709965381440373</Latitude>
+    <Longitude>35.10795548010201</Longitude>
     <OrdererFullName>Customer 5</OrdererFullName>
-    <OrdererPhoneNumber>0578163145</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:51:11.2944766+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0516497751</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:14:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1005</Id>
     <OrderType>singlePatty</OrderType>
     <OrderVerbalDscription>Order #6 - singlePatty</OrderVerbalDscription>
-    <address>Tel Aviv, Street 70</address>
-    <Latitude>32.02208101151523</Latitude>
-    <Longitude>35.92595007240958</Longitude>
+    <address>Jerusalem, Street 57</address>
+    <Latitude>31.70463555259889</Latitude>
+    <Longitude>35.10216271468757</Longitude>
     <OrdererFullName>Customer 6</OrdererFullName>
-    <OrdererPhoneNumber>0541875791</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:43:11.3052253+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0521920288</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:55:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1006</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #7 - Fries</OrderVerbalDscription>
-    <address>Ramat Gan, Street 38</address>
-    <Latitude>32.44175632939517</Latitude>
-    <Longitude>36.06492671677824</Longitude>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Order #7 - singlePatty</OrderVerbalDscription>
+    <address>Herzliya, Street 8</address>
+    <Latitude>31.70428322531836</Latitude>
+    <Longitude>35.10208506579664</Longitude>
     <OrdererFullName>Customer 7</OrdererFullName>
-    <OrdererPhoneNumber>0550145258</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:49:11.3163167+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0581758424</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:00:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1007</Id>
     <OrderType>singlePatty</OrderType>
     <OrderVerbalDscription>Order #8 - singlePatty</OrderVerbalDscription>
-    <address>Herzliya, Street 87</address>
-    <Latitude>32.07846467860792</Latitude>
-    <Longitude>35.41573072014779</Longitude>
+    <address>Herzliya, Street 3</address>
+    <Latitude>31.70186506897531</Latitude>
+    <Longitude>35.10501521726762</Longitude>
     <OrdererFullName>Customer 8</OrdererFullName>
-    <OrdererPhoneNumber>0586356407</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:52:11.3269179+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0590877973</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:47:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1008</Id>
-    <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #9 - singlePatty</OrderVerbalDscription>
-    <address>Herzliya, Street 23</address>
-    <Latitude>31.80867967480072</Latitude>
-    <Longitude>35.18902528980115</Longitude>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Order #9 - doublePatty</OrderVerbalDscription>
+    <address>Jerusalem, Street 82</address>
+    <Latitude>31.70390318816889</Latitude>
+    <Longitude>35.10608763111001</Longitude>
     <OrdererFullName>Customer 9</OrdererFullName>
-    <OrdererPhoneNumber>0511906525</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:46:11.3377225+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0547555320</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:04:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1009</Id>
-    <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #10 - singlePatty</OrderVerbalDscription>
-    <address>Tel Aviv, Street 22</address>
-    <Latitude>32.019267844501016</Latitude>
-    <Longitude>35.2498468780691</Longitude>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Order #10 - doublePatty</OrderVerbalDscription>
+    <address>Ramat Gan, Street 25</address>
+    <Latitude>31.70729720512699</Latitude>
+    <Longitude>35.10930398849558</Longitude>
     <OrdererFullName>Customer 10</OrdererFullName>
-    <OrdererPhoneNumber>0522847855</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:41:11.3502517+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0516128562</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:48:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1010</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #11 - Fries</OrderVerbalDscription>
-    <address>Ramat Gan, Street 2</address>
-    <Latitude>31.98724559071007</Latitude>
-    <Longitude>35.275818845275666</Longitude>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Order #11 - doublePatty</OrderVerbalDscription>
+    <address>Tel Aviv, Street 99</address>
+    <Latitude>31.702401865611748</Latitude>
+    <Longitude>35.10249962922002</Longitude>
     <OrdererFullName>Customer 11</OrdererFullName>
-    <OrdererPhoneNumber>0556323441</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:06:11.3612047+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0552816872</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:36:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1011</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #12 - Fries</OrderVerbalDscription>
-    <address>Tel Aviv, Street 71</address>
-    <Latitude>32.34762616305089</Latitude>
-    <Longitude>35.401745783551775</Longitude>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Order #12 - doublePatty</OrderVerbalDscription>
+    <address>Herzliya, Street 29</address>
+    <Latitude>31.703272004738476</Latitude>
+    <Longitude>35.10659297448445</Longitude>
     <OrdererFullName>Customer 12</OrdererFullName>
-    <OrdererPhoneNumber>0561999872</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:01:11.3719338+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0524899541</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:01:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1012</Id>
-    <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #13 - singlePatty</OrderVerbalDscription>
-    <address>Haifa, Street 22</address>
-    <Latitude>32.5390946513773</Latitude>
-    <Longitude>35.392594248060604</Longitude>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Order #13 - doublePatty</OrderVerbalDscription>
+    <address>Ramat Gan, Street 70</address>
+    <Latitude>31.705467734144612</Latitude>
+    <Longitude>35.107643873640015</Longitude>
     <OrdererFullName>Customer 13</OrdererFullName>
-    <OrdererPhoneNumber>0573288774</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:55:11.3839545+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0556405377</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:37:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1013</Id>
     <OrderType>singlePatty</OrderType>
     <OrderVerbalDscription>Order #14 - singlePatty</OrderVerbalDscription>
-    <address>Jerusalem, Street 45</address>
-    <Latitude>32.678005309420165</Latitude>
-    <Longitude>35.34309085824874</Longitude>
+    <address>Tel Aviv, Street 38</address>
+    <Latitude>31.70863161961709</Latitude>
+    <Longitude>35.107980569456636</Longitude>
     <OrdererFullName>Customer 14</OrdererFullName>
-    <OrdererPhoneNumber>0514686219</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:43:11.3958889+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0521467803</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:25:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1014</Id>
     <OrderType>doublePatty</OrderType>
     <OrderVerbalDscription>Order #15 - doublePatty</OrderVerbalDscription>
-    <address>Herzliya, Street 35</address>
-    <Latitude>32.147786649320274</Latitude>
-    <Longitude>35.49226728071578</Longitude>
+    <address>Haifa, Street 33</address>
+    <Latitude>31.701074076341975</Latitude>
+    <Longitude>35.10331481035135</Longitude>
     <OrdererFullName>Customer 15</OrdererFullName>
-    <OrdererPhoneNumber>0589708165</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:31:11.4071546+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0549151848</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:06:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1015</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #16 - Fries</OrderVerbalDscription>
-    <address>Jerusalem, Street 91</address>
-    <Latitude>32.162799931140945</Latitude>
-    <Longitude>35.351883927166554</Longitude>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Order #16 - singlePatty</OrderVerbalDscription>
+    <address>Jerusalem, Street 67</address>
+    <Latitude>31.707866494192178</Latitude>
+    <Longitude>35.1056155382711</Longitude>
     <OrdererFullName>Customer 16</OrdererFullName>
-    <OrdererPhoneNumber>0566434097</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:27:11.4178325+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0532853232</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:11:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1016</Id>
     <OrderType>singlePatty</OrderType>
     <OrderVerbalDscription>Order #17 - singlePatty</OrderVerbalDscription>
-    <address>Ramat Gan, Street 42</address>
-    <Latitude>31.73819652817805</Latitude>
-    <Longitude>35.67445845221543</Longitude>
+    <address>Ramat Gan, Street 30</address>
+    <Latitude>31.707314171012456</Latitude>
+    <Longitude>35.104680875839925</Longitude>
     <OrdererFullName>Customer 17</OrdererFullName>
-    <OrdererPhoneNumber>0524969192</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:35:11.4288386+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0586795619</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:05:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1017</Id>
-    <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Order #18 - doublePatty</OrderVerbalDscription>
-    <address>Ramat Gan, Street 87</address>
-    <Latitude>32.51151726887739</Latitude>
-    <Longitude>35.21187505833024</Longitude>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Order #18 - singlePatty</OrderVerbalDscription>
+    <address>Haifa, Street 13</address>
+    <Latitude>31.70023586487497</Latitude>
+    <Longitude>35.1069659017771</Longitude>
     <OrdererFullName>Customer 18</OrdererFullName>
-    <OrdererPhoneNumber>0530554087</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:42:11.4386232+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0521005915</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:07:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1018</Id>
     <OrderType>doublePatty</OrderType>
     <OrderVerbalDscription>Order #19 - doublePatty</OrderVerbalDscription>
-    <address>Tel Aviv, Street 50</address>
-    <Latitude>32.51183763089985</Latitude>
-    <Longitude>36.03766833959382</Longitude>
+    <address>Jerusalem, Street 39</address>
+    <Latitude>31.700027952386424</Latitude>
+    <Longitude>35.108697634838535</Longitude>
     <OrdererFullName>Customer 19</OrdererFullName>
-    <OrdererPhoneNumber>0565212083</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:54:11.4492027+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0596883178</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:52:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1019</Id>
     <OrderType>singlePatty</OrderType>
     <OrderVerbalDscription>Order #20 - singlePatty</OrderVerbalDscription>
-    <address>Haifa, Street 32</address>
-    <Latitude>32.39445575804405</Latitude>
-    <Longitude>35.36681152205959</Longitude>
+    <address>Tel Aviv, Street 10</address>
+    <Latitude>31.70799237182656</Latitude>
+    <Longitude>35.10062597084241</Longitude>
     <OrdererFullName>Customer 20</OrdererFullName>
-    <OrdererPhoneNumber>0569826870</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:05:11.4600497+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0585856151</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:01:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1020</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #21 - Fries</OrderVerbalDscription>
-    <address>Jerusalem, Street 48</address>
-    <Latitude>32.69315449370466</Latitude>
-    <Longitude>35.293854327377346</Longitude>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Order #21 - singlePatty</OrderVerbalDscription>
+    <address>Jerusalem, Street 79</address>
+    <Latitude>31.702347607494723</Latitude>
+    <Longitude>35.10462370369833</Longitude>
     <OrdererFullName>Customer 21</OrdererFullName>
-    <OrdererPhoneNumber>0565413950</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:20:11.4703797+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0563029647</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:34:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1021</Id>
-    <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #22 - singlePatty</OrderVerbalDscription>
-    <address>Tel Aviv, Street 63</address>
-    <Latitude>32.09962470348526</Latitude>
-    <Longitude>35.224697059356366</Longitude>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Order #22 - doublePatty</OrderVerbalDscription>
+    <address>Haifa, Street 70</address>
+    <Latitude>31.706959068165137</Latitude>
+    <Longitude>35.103103438402876</Longitude>
     <OrdererFullName>Customer 22</OrdererFullName>
-    <OrdererPhoneNumber>0562789966</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:28:11.4808891+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0591434121</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:09:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1022</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #23 - Fries</OrderVerbalDscription>
-    <address>Ramat Gan, Street 42</address>
-    <Latitude>31.737981701259848</Latitude>
-    <Longitude>35.72817880979627</Longitude>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Order #23 - doublePatty</OrderVerbalDscription>
+    <address>Tel Aviv, Street 19</address>
+    <Latitude>31.70805688721545</Latitude>
+    <Longitude>35.10268975293825</Longitude>
     <OrdererFullName>Customer 23</OrdererFullName>
-    <OrdererPhoneNumber>0513259864</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:26:11.4924674+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0598644310</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:51:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1023</Id>
     <OrderType>doublePatty</OrderType>
     <OrderVerbalDscription>Order #24 - doublePatty</OrderVerbalDscription>
-    <address>Ramat Gan, Street 78</address>
-    <Latitude>31.869897303649736</Latitude>
-    <Longitude>35.81492090660998</Longitude>
+    <address>Ramat Gan, Street 15</address>
+    <Latitude>31.707859747476252</Latitude>
+    <Longitude>35.10132270427596</Longitude>
     <OrdererFullName>Customer 24</OrdererFullName>
-    <OrdererPhoneNumber>0543181974</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:03:11.5044335+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0575367342</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:10:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1024</Id>
     <OrderType>doublePatty</OrderType>
     <OrderVerbalDscription>Order #25 - doublePatty</OrderVerbalDscription>
-    <address>Haifa, Street 50</address>
-    <Latitude>32.080002374620314</Latitude>
-    <Longitude>36.07534076319579</Longitude>
+    <address>Herzliya, Street 89</address>
+    <Latitude>31.7029945438884</Latitude>
+    <Longitude>35.10020592383443</Longitude>
     <OrdererFullName>Customer 25</OrdererFullName>
-    <OrdererPhoneNumber>0577384246</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:02:11.5149604+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0554797939</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:55:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1025</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #26 - Fries</OrderVerbalDscription>
-    <address>Herzliya, Street 65</address>
-    <Latitude>32.276678625916055</Latitude>
-    <Longitude>35.55462121434896</Longitude>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Order #26 - singlePatty</OrderVerbalDscription>
+    <address>Herzliya, Street 52</address>
+    <Latitude>31.703897360666843</Latitude>
+    <Longitude>35.105038968223916</Longitude>
     <OrdererFullName>Customer 26</OrdererFullName>
-    <OrdererPhoneNumber>0561211940</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:09:11.5265304+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0552434190</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:35:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1026</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #27 - Fries</OrderVerbalDscription>
-    <address>Jerusalem, Street 34</address>
-    <Latitude>32.30595084169675</Latitude>
-    <Longitude>35.666961383175135</Longitude>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Order #27 - doublePatty</OrderVerbalDscription>
+    <address>Haifa, Street 83</address>
+    <Latitude>31.706522490465645</Latitude>
+    <Longitude>35.10892774488675</Longitude>
     <OrdererFullName>Customer 27</OrdererFullName>
-    <OrdererPhoneNumber>0582247314</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:35:11.5375822+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0567501132</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:28:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1027</Id>
-    <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #28 - singlePatty</OrderVerbalDscription>
-    <address>Jerusalem, Street 85</address>
-    <Latitude>32.64515456684424</Latitude>
-    <Longitude>35.27001997970591</Longitude>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Order #28 - doublePatty</OrderVerbalDscription>
+    <address>Haifa, Street 23</address>
+    <Latitude>31.701163043800538</Latitude>
+    <Longitude>35.102958846595875</Longitude>
     <OrdererFullName>Customer 28</OrdererFullName>
-    <OrdererPhoneNumber>0579100251</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:23:11.5483512+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0567577202</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:56:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1028</Id>
-    <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Order #29 - doublePatty</OrderVerbalDscription>
-    <address>Jerusalem, Street 78</address>
-    <Latitude>31.96634569087165</Latitude>
-    <Longitude>35.937292905645435</Longitude>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Order #29 - singlePatty</OrderVerbalDscription>
+    <address>Tel Aviv, Street 41</address>
+    <Latitude>31.705872708739715</Latitude>
+    <Longitude>35.104373281877685</Longitude>
     <OrdererFullName>Customer 29</OrdererFullName>
-    <OrdererPhoneNumber>0560908999</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:22:11.5592374+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0529171790</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:43:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1029</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #30 - Fries</OrderVerbalDscription>
-    <address>Herzliya, Street 71</address>
-    <Latitude>32.38043261902382</Latitude>
-    <Longitude>35.631550006302064</Longitude>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Order #30 - singlePatty</OrderVerbalDscription>
+    <address>Herzliya, Street 4</address>
+    <Latitude>31.700098504706784</Latitude>
+    <Longitude>35.1062033989695</Longitude>
     <OrdererFullName>Customer 30</OrdererFullName>
-    <OrdererPhoneNumber>0525727735</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:30:11.5697475+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0578721750</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:07:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1030</Id>
     <OrderType>doublePatty</OrderType>
     <OrderVerbalDscription>Order #31 - doublePatty</OrderVerbalDscription>
-    <address>Jerusalem, Street 76</address>
-    <Latitude>31.80847924950909</Latitude>
-    <Longitude>36.09852576975294</Longitude>
+    <address>Herzliya, Street 73</address>
+    <Latitude>31.70349277895147</Latitude>
+    <Longitude>35.10910581319172</Longitude>
     <OrdererFullName>Customer 31</OrdererFullName>
-    <OrdererPhoneNumber>0543750108</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:35:11.5804913+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0516152413</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:09:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1031</Id>
-    <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Order #32 - doublePatty</OrderVerbalDscription>
-    <address>Ramat Gan, Street 13</address>
-    <Latitude>32.38450845565089</Latitude>
-    <Longitude>35.47985024630524</Longitude>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Order #32 - singlePatty</OrderVerbalDscription>
+    <address>Jerusalem, Street 47</address>
+    <Latitude>31.70065764768687</Latitude>
+    <Longitude>35.10831142620466</Longitude>
     <OrdererFullName>Customer 32</OrdererFullName>
-    <OrdererPhoneNumber>0572989921</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:40:11.5911772+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0581817023</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:02:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1032</Id>
-    <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Order #33 - doublePatty</OrderVerbalDscription>
-    <address>Haifa, Street 57</address>
-    <Latitude>32.68654368001825</Latitude>
-    <Longitude>35.7924216333911</Longitude>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Order #33 - singlePatty</OrderVerbalDscription>
+    <address>Jerusalem, Street 8</address>
+    <Latitude>31.704249880243722</Latitude>
+    <Longitude>35.1020649784334</Longitude>
     <OrdererFullName>Customer 33</OrdererFullName>
-    <OrdererPhoneNumber>0548109635</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:37:11.6019633+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0512835767</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:53:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1033</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #34 - Fries</OrderVerbalDscription>
-    <address>Jerusalem, Street 75</address>
-    <Latitude>32.19151853093698</Latitude>
-    <Longitude>35.85586060182418</Longitude>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Order #34 - doublePatty</OrderVerbalDscription>
+    <address>Tel Aviv, Street 84</address>
+    <Latitude>31.70277554348246</Latitude>
+    <Longitude>35.10558494295156</Longitude>
     <OrdererFullName>Customer 34</OrdererFullName>
-    <OrdererPhoneNumber>0563118619</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:09:11.6125824+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0574373658</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:48:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1034</Id>
-    <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #35 - singlePatty</OrderVerbalDscription>
-    <address>Herzliya, Street 40</address>
-    <Latitude>32.00818426002268</Latitude>
-    <Longitude>35.4636383063613</Longitude>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Order #35 - doublePatty</OrderVerbalDscription>
+    <address>Ramat Gan, Street 76</address>
+    <Latitude>31.702561226760963</Latitude>
+    <Longitude>35.108565764878186</Longitude>
     <OrdererFullName>Customer 35</OrdererFullName>
-    <OrdererPhoneNumber>0576526546</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:37:11.6240358+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0530028452</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:31:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1035</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #36 - Fries</OrderVerbalDscription>
-    <address>Ramat Gan, Street 60</address>
-    <Latitude>32.65430228765136</Latitude>
-    <Longitude>35.249969553394706</Longitude>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Order #36 - doublePatty</OrderVerbalDscription>
+    <address>Herzliya, Street 66</address>
+    <Latitude>31.701974041809308</Latitude>
+    <Longitude>35.10282000046929</Longitude>
     <OrdererFullName>Customer 36</OrdererFullName>
-    <OrdererPhoneNumber>0533486094</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:23:11.6351287+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0522333648</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:35:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1036</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #37 - Fries</OrderVerbalDscription>
-    <address>Ramat Gan, Street 32</address>
-    <Latitude>32.23081196091758</Latitude>
-    <Longitude>35.47837151416197</Longitude>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Order #37 - singlePatty</OrderVerbalDscription>
+    <address>Jerusalem, Street 25</address>
+    <Latitude>31.70136942468184</Latitude>
+    <Longitude>35.10410560280275</Longitude>
     <OrdererFullName>Customer 37</OrdererFullName>
-    <OrdererPhoneNumber>0539408330</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:04:11.6460111+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0577327263</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:33:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1037</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #38 - Fries</OrderVerbalDscription>
-    <address>Ramat Gan, Street 56</address>
-    <Latitude>32.23589374996497</Latitude>
-    <Longitude>35.582918827039435</Longitude>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Order #38 - singlePatty</OrderVerbalDscription>
+    <address>Herzliya, Street 30</address>
+    <Latitude>31.707793809015108</Latitude>
+    <Longitude>35.10389838430361</Longitude>
     <OrdererFullName>Customer 38</OrdererFullName>
-    <OrdererPhoneNumber>0545008647</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:10:11.6568809+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0574638638</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:28:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1038</Id>
-    <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Order #39 - doublePatty</OrderVerbalDscription>
-    <address>Herzliya, Street 20</address>
-    <Latitude>31.931714717297012</Latitude>
-    <Longitude>35.91658699752525</Longitude>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Order #39 - singlePatty</OrderVerbalDscription>
+    <address>Haifa, Street 65</address>
+    <Latitude>31.703863095501152</Latitude>
+    <Longitude>35.10159852725289</Longitude>
     <OrdererFullName>Customer 39</OrdererFullName>
-    <OrdererPhoneNumber>0583632060</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:54:11.6680065+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0555096669</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:04:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1039</Id>
-    <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Order #40 - doublePatty</OrderVerbalDscription>
-    <address>Tel Aviv, Street 73</address>
-    <Latitude>32.00698444672669</Latitude>
-    <Longitude>36.01235939429988</Longitude>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Order #40 - singlePatty</OrderVerbalDscription>
+    <address>Tel Aviv, Street 74</address>
+    <Latitude>31.708770598267392</Latitude>
+    <Longitude>35.10637489115408</Longitude>
     <OrdererFullName>Customer 40</OrdererFullName>
-    <OrdererPhoneNumber>0593114099</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:38:11.6787509+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0548001012</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:36:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1040</Id>
     <OrderType>singlePatty</OrderType>
     <OrderVerbalDscription>Order #41 - singlePatty</OrderVerbalDscription>
-    <address>Tel Aviv, Street 52</address>
-    <Latitude>32.587293041381336</Latitude>
-    <Longitude>35.925523028862266</Longitude>
+    <address>Tel Aviv, Street 14</address>
+    <Latitude>31.702138401801278</Latitude>
+    <Longitude>35.103896509410816</Longitude>
     <OrdererFullName>Customer 41</OrdererFullName>
-    <OrdererPhoneNumber>0535249697</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:15:11.6898895+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0543894401</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:37:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1041</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #42 - Fries</OrderVerbalDscription>
-    <address>Haifa, Street 22</address>
-    <Latitude>32.34147148082035</Latitude>
-    <Longitude>35.53201104091089</Longitude>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Order #42 - doublePatty</OrderVerbalDscription>
+    <address>Haifa, Street 94</address>
+    <Latitude>31.70462378544669</Latitude>
+    <Longitude>35.10780261091921</Longitude>
     <OrdererFullName>Customer 42</OrdererFullName>
-    <OrdererPhoneNumber>0557674715</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:45:11.7009027+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0514332040</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:46:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1042</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #43 - Fries</OrderVerbalDscription>
-    <address>Haifa, Street 91</address>
-    <Latitude>32.03782329542943</Latitude>
-    <Longitude>35.506032304124005</Longitude>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Order #43 - doublePatty</OrderVerbalDscription>
+    <address>Tel Aviv, Street 48</address>
+    <Latitude>31.708681430281374</Latitude>
+    <Longitude>35.10810962865459</Longitude>
     <OrdererFullName>Customer 43</OrdererFullName>
-    <OrdererPhoneNumber>0521150157</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:09:11.7121726+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0576749628</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:41:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1043</Id>
     <OrderType>singlePatty</OrderType>
     <OrderVerbalDscription>Order #44 - singlePatty</OrderVerbalDscription>
-    <address>Jerusalem, Street 31</address>
-    <Latitude>31.97860610491535</Latitude>
-    <Longitude>35.79284547631253</Longitude>
+    <address>Herzliya, Street 60</address>
+    <Latitude>31.70633985911121</Latitude>
+    <Longitude>35.10323444660769</Longitude>
     <OrdererFullName>Customer 44</OrdererFullName>
-    <OrdererPhoneNumber>0533797536</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:56:11.7237322+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0550426691</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:58:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1044</Id>
-    <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #45 - singlePatty</OrderVerbalDscription>
-    <address>Haifa, Street 22</address>
-    <Latitude>31.798407951508562</Latitude>
-    <Longitude>35.150118419826335</Longitude>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Order #45 - doublePatty</OrderVerbalDscription>
+    <address>Ramat Gan, Street 71</address>
+    <Latitude>31.70130058041809</Latitude>
+    <Longitude>35.1011414623115</Longitude>
     <OrdererFullName>Customer 45</OrdererFullName>
-    <OrdererPhoneNumber>0551678329</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:15:11.7357086+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0555580134</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:44:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1045</Id>
-    <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #46 - singlePatty</OrderVerbalDscription>
-    <address>Herzliya, Street 70</address>
-    <Latitude>31.706755577806593</Latitude>
-    <Longitude>35.707498436019236</Longitude>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Order #46 - doublePatty</OrderVerbalDscription>
+    <address>Haifa, Street 70</address>
+    <Latitude>31.702541676886486</Latitude>
+    <Longitude>35.10920281266238</Longitude>
     <OrdererFullName>Customer 46</OrdererFullName>
-    <OrdererPhoneNumber>0554865395</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:25:11.7485061+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0583922871</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:06:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1046</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #47 - Fries</OrderVerbalDscription>
-    <address>Ramat Gan, Street 97</address>
-    <Latitude>32.03595500107915</Latitude>
-    <Longitude>35.17830749900742</Longitude>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Order #47 - singlePatty</OrderVerbalDscription>
+    <address>Jerusalem, Street 49</address>
+    <Latitude>31.706127333177225</Latitude>
+    <Longitude>35.10121047015314</Longitude>
     <OrdererFullName>Customer 47</OrdererFullName>
-    <OrdererPhoneNumber>0558031805</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:04:11.7597175+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0540823214</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:24:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1047</Id>
     <OrderType>singlePatty</OrderType>
     <OrderVerbalDscription>Order #48 - singlePatty</OrderVerbalDscription>
-    <address>Haifa, Street 44</address>
-    <Latitude>31.972272439997212</Latitude>
-    <Longitude>35.32776111032667</Longitude>
+    <address>Tel Aviv, Street 58</address>
+    <Latitude>31.704243489298182</Latitude>
+    <Longitude>35.10288168791804</Longitude>
     <OrdererFullName>Customer 48</OrdererFullName>
-    <OrdererPhoneNumber>0551409684</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:41:11.7727424+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0581387201</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:05:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1048</Id>
-    <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #49 - singlePatty</OrderVerbalDscription>
-    <address>Jerusalem, Street 73</address>
-    <Latitude>32.2828490017985</Latitude>
-    <Longitude>35.35802197384145</Longitude>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Order #49 - doublePatty</OrderVerbalDscription>
+    <address>Jerusalem, Street 83</address>
+    <Latitude>31.70102533947449</Latitude>
+    <Longitude>35.10836007796475</Longitude>
     <OrdererFullName>Customer 49</OrdererFullName>
-    <OrdererPhoneNumber>0567931292</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:32:11.7853575+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0568007006</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T19:42:42.8019349+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1049</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #50 - Fries</OrderVerbalDscription>
-    <address>Haifa, Street 6</address>
-    <Latitude>32.3035940242917</Latitude>
-    <Longitude>35.928867418042</Longitude>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Order #50 - doublePatty</OrderVerbalDscription>
+    <address>Jerusalem, Street 51</address>
+    <Latitude>31.70662890242802</Latitude>
+    <Longitude>35.10703311631661</Longitude>
     <OrdererFullName>Customer 50</OrdererFullName>
-    <OrdererPhoneNumber>0562737339</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:37:11.7971828+02:00</OrderTimeStart>
+    <OrdererPhoneNumber>0512219878</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-18T20:07:42.8019349+02:00</OrderTimeStart>
   </Order>
 </ArrayOfOrder>
