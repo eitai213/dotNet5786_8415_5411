@@ -3,9 +3,12 @@ namespace Dal;
 using DalApi;
 using DO;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 
 internal class CourierImplementation : ICourier
 {
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void Create(Courier item)
     {
         bool courierExists = DataSource.Couriers.Any(courier => courier.Id == item.Id);
@@ -20,6 +23,7 @@ internal class CourierImplementation : ICourier
         
     }
 
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void Delete(int id)
     {
         bool courierExists = DataSource.Couriers.Any(courier => courier.Id == id);
@@ -37,6 +41,7 @@ internal class CourierImplementation : ICourier
         }
     }
 
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void DeleteAll()
     {
         for (int i = 0; i < DataSource.Couriers.Count - 1; i++)
@@ -44,7 +49,9 @@ internal class CourierImplementation : ICourier
                 DataSource.Couriers.RemoveAt(i);
             }
     }
-    
+
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public Courier? Read(Func<Courier, bool> filter)
     {
         return DataSource.Couriers.FirstOrDefault(filter);   // מחזיר את האובייקט הראשון שמחזיר אמת בפונקציית הפילטר<. ואם אין כזה מחזיר נאל
@@ -52,11 +59,14 @@ internal class CourierImplementation : ICourier
     }
 
 
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public Courier? Read(int id)
     {
         return DataSource.Couriers.FirstOrDefault(o => o.Id == id);
     }
 
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public IEnumerable<Courier> ReadAll(Func<Courier, bool>? filter = null) //stage 2
     {
         if (filter == null)
@@ -70,6 +80,7 @@ internal class CourierImplementation : ICourier
     }
 
 
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void Update(Courier item)
     {
         bool courierExists = DataSource.Couriers.Any(courier => courier.Id == item.Id);

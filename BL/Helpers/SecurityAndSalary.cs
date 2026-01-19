@@ -13,6 +13,8 @@ namespace Helpers
     /// - Initial passwords (Manager + Courier)
     /// - Password reset/change flows
     /// - Courier salary calculation
+    /// 
+    /// Updated for Stage 7: all DAL access protected by AdminManager.BlMutex snapshot pattern.
     /// </summary>
     internal static class SecurityAndSalary
     {
@@ -109,8 +111,6 @@ namespace Helpers
                 return stored; // wrong password -> don't migrate
 
             // NOTE: old plain might be weak, but we still migrate as-is to hash to secure storage.
-            // If you want to force strong password on migration, call EnsureStrongPasswordOrThrow(providedPlain)
-            // and then HashPassword(providedPlain).
             return HashPassword(providedPlain ?? "");
         }
 
@@ -118,27 +118,25 @@ namespace Helpers
         // If bossPassword is empty or still legacy default like "111", set a strong default and hash it.
         internal static void EnsureManagerInitialPassword(IDal dal)
         {
-            string current = dal.Config.bossPassword ?? "";
+            // This method modifies DAL config -> protect with simulator guard and a lock
+            AdminManager.ThrowOnSimulatorIsRunning();
 
-            if (string.IsNullOrWhiteSpace(current) || current == "111" || current == "123")
+            lock (AdminManager.BlMutex)
             {
-                dal.Config.bossPassword = HashPassword(DefaultManagerInitialPassword);
-                return;
-            }
+                string current = dal.Config.bossPassword ?? "";
 
-            // If old plain exists, hash it once (migration)
-            if (!IsHashed(current))
-            {
-                // do NOT enforce strength here to avoid breaking existing DBs
-                dal.Config.bossPassword = $"{Prefix}{Iterations}$" +
-                                         $"{Convert.ToBase64String(RandomNumberGenerator.GetBytes(SaltSize))}$" +
-                                         $"{Convert.ToBase64String(RandomNumberGenerator.GetBytes(KeySize))}";
-                // ^ fallback to avoid storing plain – but better is to hash the actual plain.
-                // If you WANT to hash the existing plain exactly, replace with:
-                // dal.Config.bossPassword = HashPassword(current);
-                //
-                // אני ממליץ להחליף לשורה הבאה (מדויק יותר):
-                dal.Config.bossPassword = HashPassword(current);
+                if (string.IsNullOrWhiteSpace(current) || current == "111" || current == "123")
+                {
+                    dal.Config.bossPassword = HashPassword(DefaultManagerInitialPassword);
+                    return;
+                }
+
+                // If old plain exists, hash it once (migration)
+                if (!IsHashed(current))
+                {
+                    // Use HashPassword to produce a proper PBKDF2 string from the actual plain
+                    dal.Config.bossPassword = HashPassword(current);
+                }
             }
         }
 
@@ -178,14 +176,41 @@ namespace Helpers
 
         internal static double CalculateCourierSalary(IDal dal, int courierId)
         {
-            var deliveries = dal.Delivery.ReadAll(d => d.CourierId == courierId && d.DeliveryEndTime != null).ToList();
-            int deliveredCount = deliveries.Count;
+            // Snapshot necessary DAL data inside a single lock, call ToList(), then perform calculations outside the lock.
+            List<DO.Delivery> deliveriesSnapshot;
+            TimeSpan maxSupplyRangeSnapshot;
 
-            double totalKm = deliveries.Sum(d => d.ActualDistance ?? 0);
+            // We'll capture pairs needed for on-time/late calculation and distances
+            var deliveryOrderPairs = new List<(DateTime deliveryEndTime, DateTime orderStartTime, double actualKm)>();
 
-            // OnTime / Late לפי הלוגיקה הקיימת אצלך (מחושב דרך זמני הזמנות מול EndTime)
-            int lateCount = BL.CourierManager.TotalLateOrders(courierId);
-            int onTimeCount = BL.CourierManager.TotalOnTimeOrders(courierId);
+            lock (AdminManager.BlMutex)
+            {
+                deliveriesSnapshot = dal.Delivery.ReadAll(d => d.CourierId == courierId && d.DeliveryEndTime != null).ToList();
+                maxSupplyRangeSnapshot = dal.Config.MaxTimeSupllyRange;
+
+                foreach (var d in deliveriesSnapshot)
+                {
+                    var order = dal.Order.Read(d.OrderId);
+                    if (order == null || d.DeliveryEndTime == null)
+                        continue;
+
+                    var actualKm = d.ActualDistance ?? 0.0;
+                    deliveryOrderPairs.Add((d.DeliveryEndTime.Value, order.OrderTimeStart, actualKm));
+                }
+            }
+
+            int deliveredCount = deliveryOrderPairs.Count;
+            double totalKm = deliveryOrderPairs.Sum(p => p.actualKm);
+
+            int lateCount = 0;
+            int onTimeCount = 0;
+
+            foreach (var p in deliveryOrderPairs)
+            {
+                DateTime maxSupplyTime = p.orderStartTime + maxSupplyRangeSnapshot;
+                if (p.deliveryEndTime > maxSupplyTime) lateCount++;
+                else onTimeCount++;
+            }
 
             double salary =
                 BaseSalary +

@@ -6,6 +6,7 @@ using Helpers;
 using System.Text.Json;
 using System.Diagnostics;
 using System.Threading;
+using System.Threading.Tasks;
 
 namespace BlImplementation;
 
@@ -17,98 +18,38 @@ internal class OrderImplementation : BlApi.IOrder
 {
     private readonly IDal s_dal = DalApi.Factory.Get;
 
-    /// <summary>
-    /// מחזירה סטטיסטיקות כלליות של הזמנות.
-    /// </summary>
-    /// 
-    
-    public  int[] GetOrderStatistics(int requesterId)  // need to cHange
-    {
-        return OrderManager.GetOrderStatistics(requesterId);
-    }
+    public int[] GetOrderStatistics(int requesterId)
+        => OrderManager.GetOrderStatistics(requesterId);
 
-    /// <summary>
-    /// מחזירה רשימת הזמנות כללית.
-    /// </summary>
     public IEnumerable<OrderInList> GetOrders(int requesterId, OrderStatus? filterBy = null, object? filterValue = null, OrderStatus? sortBy = null)
-    {
-       return OrderManager.GetOrders(requesterId, filterBy, sortBy);
-    }
+        => OrderManager.GetOrders(requesterId, filterBy, sortBy);
 
-    /// <summary>
-    /// מחזירה הזמנה בודדת לפי מזהה.
-    /// </summary>
+    public Order GetOrder(int requesterId, int orderId)
+        => OrderManager.GetOrder(requesterId, orderId);
 
-    public  Order GetOrder(int requesterId, int orderId)
-    {
-        return OrderManager.GetOrder(requesterId, orderId);
-    }
+    public async Task UpdateOrder(int requesterId, Order order)
+        => await OrderManager.UpdateOrder(requesterId, order).ConfigureAwait(false);
 
-    /// <summary>
-    /// עדכון הזמנה.
-    /// </summary>
-    public void UpdateOrder(int requesterId, Order order)
-    {
-        OrderManager.UpdateOrder(requesterId, order);
-    }
+    public async Task AddOrder(int requesterId, Order order)
+        => await OrderManager.AddOrder(requesterId, order).ConfigureAwait(false);
 
-    /// <summary>
-    /// הוספת הזמנה חדשה למערכת.
-    /// </summary>
-    public void AddOrder(int requesterId, Order order)
-    {
-        OrderManager.AddOrder(requesterId, order);
-    }
-
-    /// <summary>
-    /// ביטול הזמנה פתוחה.
-    /// </summary>
     public void CancelOrder(int requesterId, int orderId)
-    {
-        OrderManager.CancelOrder(requesterId, orderId);
-    }
+        => OrderManager.CancelOrder(requesterId, orderId);
 
-    /// <summary>
-    /// שיוך הזמנה לשליח (יצירת משלוח חדש).
-    /// </summary>
-    public void AssignOrderToCourier(int requesterId, int courierId, int orderId)
-    {
-          OrderManager.AssignOrderToCourier(requesterId, courierId, orderId);
-    }
+    public async Task AssignOrderToCourier(int requesterId, int courierId, int orderId)
+        => await OrderManager.AssignOrderToCourierAsync(requesterId, courierId, orderId).ConfigureAwait(false);
 
-    /// <summary>
-    /// סיום טיפול בהזמנה (עדכון סוג סיום וזמני טיפול).
-    /// </summary>
     public void CompleteOrder(int requesterId, int courierId, int deliveryId, OrderStatus FinalOrderStatusSelected)
-    {
-       OrderManager.CompleteOrder(requesterId, courierId, deliveryId, FinalOrderStatusSelected);
-    }
+        => OrderManager.CompleteOrder(requesterId, courierId, deliveryId, FinalOrderStatusSelected);
 
-    /// <summary>
-    /// החזרת רשימת משלוחים סגורים של שליח.
-    /// </summary>
-    public IEnumerable<ClosedDeliveryInList> GetClosedDeliveries(int requesterId, int courierId, OrderStatus? filterBy = null, OrderStatus? sortBy = null)
-    {
-        return OrderManager.GetClosedDeliveries(requesterId, courierId, filterBy, sortBy);
-    }
+    public async Task<IEnumerable<ClosedDeliveryInList>> GetClosedDeliveries(int requesterId, int courierId, OrderStatus? filterBy = null, OrderStatus? sortBy = null)
+        => await OrderManager.GetClosedDeliveriesAsync(requesterId, courierId, filterBy, sortBy).ConfigureAwait(false);
 
+    public async Task<IEnumerable<OpenOrderInList>> GetOpenOrders(int requesterId, int courierId, OrderStatus? filterBy = null, OrderStatus? sortBy = null)
+        => await OrderManager.GetOpenOrdersAsync(requesterId, courierId, filterBy, sortBy).ConfigureAwait(false);
 
-
-    /// <summary>
-    /// החזרת רשימת הזמנות פתוחות (שניתנות לשיוך).
-    /// </summary>
-    public IEnumerable<OpenOrderInList> GetOpenOrders(int requesterId, int courierId, OrderStatus? filterBy = null, OrderStatus? sortBy = null)
-    {
-      return  OrderManager.GetOpenOrders(requesterId, courierId, filterBy, sortBy);
-    }
-
-    //Task<(double? lat, double? lon)> GetCoordinatesAsync(string address)
-    //    => OrderManager.GetCoordinatesAsync(address);
-
-    public (double lat, double lon)? GetCoordinatesFromAddress(string address)
-    {
-        return OrderManager.GetCoordinatesFromAddress(address);
-    }
+    public Task<(double lat, double lon)?> GetCoordinatesFromAddressAsync(string address)
+        => OrderManager.GetCoordinatesFromAddressAsync(address);
 
     public void AddObserver(Action listObserver)
     {

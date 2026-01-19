@@ -5,6 +5,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Diagnostics;
 using BO;
+using PL.Helpers;
 
 namespace PL.Order
 {
@@ -12,6 +13,9 @@ namespace PL.Order
     {
         private readonly BlApi.IBl _bl = BlApi.Factory.Get;
         private readonly int _managerId;
+
+        // Observer mutex to throttle and serialize list refresh requests
+        private readonly ObserverMutex _listMutex = new();
 
         public OrderListWindow()
         {
@@ -65,7 +69,7 @@ namespace PL.Order
             set => SetValue(OrderSortFieldsProperty, value);
         }
         public static readonly DependencyProperty OrderSortFieldsProperty =
-            DependencyProperty.Register(nameof(OrderSortFields),
+            DependencyProperty.Register(nameof(OrderSortField),
                 typeof(List<OrderSortField>),
                 typeof(OrderListWindow),
                 new PropertyMetadata(null));
@@ -137,9 +141,25 @@ namespace PL.Order
             };
         }
 
-        // ---------------- Observer (Stage 5) ----------------
+        // ---------------- Observer (Stage 6a) ----------------
 
-        private void listObserver() => Dispatcher.Invoke(RefreshList);
+        private async void listObserver()
+        {
+            if (_listMutex.CheckAndSetLoadInProgressOrRestartRequired()) return;
+
+            await Dispatcher.BeginInvoke(new Func<System.Threading.Tasks.Task>(async () =>
+            {
+                try
+                {
+                    RefreshList();
+                }
+                finally
+                {
+                    if (await _listMutex.UnsetLoadInProgressAndCheckRestartRequested())
+                        listObserver();
+                }
+            })).Task;
+        }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {

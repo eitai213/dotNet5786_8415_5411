@@ -1,10 +1,12 @@
 ﻿using BL;
 using BO;
 using DalApi;
+using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
 using System.Text.Json;
-using System.Diagnostics;
-using System.Threading;
+using System.Threading.Tasks;
 
 namespace Helpers
 {
@@ -18,12 +20,15 @@ namespace Helpers
         {
             try
             {
-                if (requesterId != s_dal.Config.bossId)
-                    throw new BlInvalidActionException("Only the manager can view statistics");
+                int openCount;
+                lock (AdminManager.BlMutex) // הגנה על הקריאה מה-DAL
+                {
+                    if (requesterId != s_dal.Config.bossId)
+                        throw new BlInvalidActionException("Only the manager can view statistics");
 
-                var orders = s_dal.Order.ReadAll();
-                int open = orders.Count();
-                return new int[] { open };
+                    openCount = s_dal.Order.ReadAll().Count();
+                }
+                return new int[] { openCount };
             }
             catch (Exception ex)
             {
@@ -31,63 +36,57 @@ namespace Helpers
             }
         }
 
-        internal static IEnumerable<OrderInList> GetOrders(int requesterId, OrderStatus? filterBy = null, object? filterValue = null, OrderStatus? sortBy = null)
+        internal static IEnumerable<OrderInList> GetOrders(int requesterId, OrderStatus? filterBy = null, OrderStatus? sortBy = null)
         {
-            try // need to change method
+            try
             {
-                if (requesterId != s_dal.Config.bossId)
+                List<DO.Order> orders;
+                int bossId;
+
+                // שלב 5 ז': שליפת Snapshot מלאה תחת נעילה
+                lock (AdminManager.BlMutex)
+                {
+                    bossId = s_dal.Config.bossId;
+                    orders = s_dal.Order.ReadAll().ToList(); // ToList חובה כאן!
+                }
+
+                if (requesterId != bossId)
                     throw new BlInvalidActionException("Only the manager can view orders");
 
-                var orders = s_dal.Order.ReadAll();
-
-                var list = orders.Select(o => new OrderInList
+                // שלב ב': המרה ל-BO מחוץ לנעילה (הנתונים כבר בזיכרון)
+                return orders.Select(o => new OrderInList
                 {
                     CustomerName = o.OrdererFullName,
-                    DeliveryId = OrderManager.GetDeliveryId(o.Id),
+                    DeliveryId = OrderManager.GetDeliveryId(o.Id), // מתודה זו כבר כוללת lock פנימי
                     OrderId = o.Id,
                     BurgerOrderType = (BurgerOrderType)o.OrderType,
-                    AirDistance = OrderManager.GetAirDistance(o),
+                    AirDistance = OrderManager.GetAirDistance(o), // מתודה זו כבר כוללת lock פנימי
                     Status = OrderManager.GetOrderStatus(o.Id),
                     ScheduleStatus = OrderManager.GetScheduleStatus(o),
                     TimeRemaining = OrderManager.GetTimeRemaining(o, null),
                     ProcessingTime = OrderManager.GetProcessingTime(o.Id),
                     AmountOfDeliveries = OrderManager.GetAmountOfDeliveries(o.Id)
-                });
-
-                return list;
+                }).ToList(); // הפיכה לרשימה סופית לפני החזרה ל-UI
             }
-            catch (Exception ex)
-            {
-                throw new BlInvalidActionException("Failed to load order list", ex);
-            }
+            catch (Exception ex) { throw new BlInvalidActionException("Failed to load order list", ex); }
         }
 
         internal static Order GetOrder(int requesterId, int orderId)
         {
-            try
+            DO.Order? o;
+            List<DO.Delivery> deliveries;
+
+            lock (AdminManager.BlMutex)
             {
-                var o = s_dal.Order.Read(orderId)
-                    ?? throw new BlDoesNotExistException("Order not found");
+                o = s_dal.Order.Read(orderId);
+                if (o == null) throw new BlDoesNotExistException("Order not found");
 
-
-                return ConvertToBO(o);
+                deliveries = s_dal.Delivery.ReadAll(d => d.OrderId == orderId).ToList();
             }
-            catch (DO.DalDoesNotExistException ex)
-            {
-                throw new BlDoesNotExistException("Order not found", ex);
-            }
-        }
 
-        /// <summary>
-        /// ממירה אובייקט DO.Order ל-BO.Order מלא.
-        /// </summary>
-        private static Order ConvertToBO(DO.Order o)
-        {
-
-
+            // בניית האובייקט - שים לב שנעטוף את השם של השליח ב-lock קטן בתוך הלולאה
             return new Order
             {
-
                 Id = o.Id,
                 BurgerOrderType = (BurgerOrderType)o.OrderType,
                 Description = o.OrderVerbalDscription,
@@ -99,43 +98,47 @@ namespace Helpers
                 OrderCreationTime = o.OrderTimeStart,
                 CurrentStatus = OrderManager.GetOrderStatus(o.Id),
                 ScheduleStatus = OrderManager.GetScheduleStatus(o),
-                Deliveries = s_dal.Delivery
-                    .ReadAll(d => d.OrderId == o.Id)
-                    .Select(d => new DeliveryPerOrderInList
+                Deliveries = deliveries.Select(d => {
+                    string courierName;
+                    lock (AdminManager.BlMutex) { courierName = s_dal.Courier.Read(d.CourierId)?.Name ?? "Unknown"; }
+                    return new DeliveryPerOrderInList
                     {
                         DeliveryId = d.Id,
                         CourierId = d.CourierId,
-                        CourierName = s_dal.Courier.Read(d.CourierId).Name,
-                        TransportType = (TransportType)d.DeliveryType,
+                        CourierName = courierName,
+                        TransportType = (TransportType)(d.DeliveryType ?? 0),
                         StartTime = d.DeliveryStartTime,
                         EndTime = d.DeliveryEndTime,
                         Status = d.DeliveryFinalState != null ? (OrderStatus)d.DeliveryFinalState : null,
-                        ProcessingTime=(d.DeliveryEndTime)-d.DeliveryStartTime
-                    })
-                    .ToList(),
+                        ProcessingTime = d.DeliveryEndTime - d.DeliveryStartTime
+                    };
+                }).ToList()
             };
         }
 
-        internal static void UpdateOrder(int requesterId, Order order)
+        internal static async Task UpdateOrder(int requesterId, Order order)
         {
+            // Simulator guard at absolute start
+            AdminManager.ThrowOnSimulatorIsRunning();
+
             try
             {
-                var existing = s_dal.Order.Read(order.Id);
-                if (existing == null)
-                    throw new BlDoesNotExistException("Order not found for update");
-
-
-
-                //קוד שבודק שסטטוס ההזמנה או לא הסתיים כי אחרת אי אפשר לשנות
-                if (order.CurrentStatus != OrderStatus.Open)
+                // protect DAL reads/writes with mutex
+                lock (AdminManager.BlMutex)
                 {
-                    throw new BlInvalidActionException("Only open orders can be updated");
-                }
+                    var existing = s_dal.Order.Read(order.Id);
+                    if (existing == null)
+                        throw new BlDoesNotExistException("Order not found for update");
 
-                s_dal.Order.Update(new DO.Order(order.Id,
-                    (DO.BurgerOrderType)order.BurgerOrderType, order.Description,
-                    order.DeliveryAddress, order.Latitude, order.Longitude,
-                    order.CustomerName, order.CustomerPhone ,order.OrderCreationTime));
+                    // only open orders can be updated
+                    if (order.CurrentStatus != OrderStatus.Open)
+                        throw new BlInvalidActionException("Only open orders can be updated");
+
+                    s_dal.Order.Update(new DO.Order(order.Id,
+                        (DO.BurgerOrderType)order.BurgerOrderType, order.Description,
+                        order.DeliveryAddress, order.Latitude, order.Longitude,
+                        order.CustomerName, order.CustomerPhone, order.OrderCreationTime));
+                }
             }
             catch (DO.DalDoesNotExistException ex)
             {
@@ -143,275 +146,291 @@ namespace Helpers
             }
 
             Observers.NotifyItemUpdated(order.Id);
+            await Task.CompletedTask.ConfigureAwait(false);
         }
 
-        internal static void AddOrder(int requesterId, Order order)
+        internal static async Task AddOrder(int requesterId, Order order)
         {
+            // Simulator guard at absolute start
+            AdminManager.ThrowOnSimulatorIsRunning();
+
             try
             {
-                if (requesterId != s_dal.Config.bossId)
+                // read bossId under lock
+                int bossId;
+                lock (AdminManager.BlMutex)
+                {
+                    bossId = s_dal.Config.bossId;
+                }
+
+                if (requesterId != bossId)
                     throw new BlInvalidActionException("Only the manager can add an order");
 
-                s_dal.Order.Create(new DO.Order(0,
-                    (DO.BurgerOrderType)order.BurgerOrderType, order.Description,
-                    order.DeliveryAddress, order.Latitude, order.Longitude,
-                    order.CustomerName, order.CustomerPhone, AdminManager.GetClock()));
+                // protect DAL create with mutex
+                lock (AdminManager.BlMutex)
+                {
+                    s_dal.Order.Create(new DO.Order(0,
+                        (DO.BurgerOrderType)order.BurgerOrderType, order.Description,
+                        order.DeliveryAddress, order.Latitude, order.Longitude,
+                        order.CustomerName, order.CustomerPhone, AdminManager.GetClock()));
+                }
             }
             catch (DO.DalAlreadyExistException ex)
             {
                 throw new BlAlreadyExistsException("Order already exists", ex);
             }
+
             Observers.NotifyListUpdated();
+            await Task.CompletedTask.ConfigureAwait(false);
         }
 
 
         /// <summary>
         /// לא מוחק את ההזמנה אלא רק משנה את הססטוס שלה ל - cancellOrder
         /// </summary>
-        /// <param name="requesterId"></param>
-        /// <param name="orderId"></param>
-        /// <exception cref="BlDoesNotExistException"></exception>
         internal static void CancelOrder(int requesterId, int orderId)
         {
+            // Simulator guard at absolute start
+            AdminManager.ThrowOnSimulatorIsRunning();
+
             try
             {
-                var order = s_dal.Order.Read(orderId);
-                if (order == null)
-                    throw new BlDoesNotExistException("Order not found");
-
-                // ניתן לבטל רק אם ההזמנה לא בטיפול ולא סגורה
-
-                if (OrderManager.GetOrderStatus(orderId) == OrderStatus.InProgress )
-                    throw new BlInvalidActionException("can't cancel Order in progress");
-                else if (OrderManager.GetOrderStatus(orderId) == OrderStatus.Delivered)
-                    throw new BlInvalidActionException("can't cancel Order that already deliverd");
-                else if (OrderManager.GetOrderStatus(orderId) == OrderStatus.Cancelled)
-                    throw new BlInvalidActionException("Order already canceled");
-                else
+                // read order & deliveries under lock and decide locally (avoid calling GetOrderStatus which would read DAL)
+                DO.Order? order;
+                List<DO.Delivery> deliveries;
+                lock (AdminManager.BlMutex)
                 {
-                    //לא משנים כלום ב- Order
-                    //אלא רק ב Delivery!
-                    var deliveries = s_dal.Delivery.ReadAll(d => d.OrderId == orderId).ToList();
+                    order = s_dal.Order.Read(orderId);
+                    if (order == null)
+                        throw new BlDoesNotExistException("Order not found");
 
-                    // choose the most recent delivery (prefer DeliveryEndTime, fallback to DeliveryStartTime)
-                    var last = deliveries
-                        .OrderBy(d => d.DeliveryEndTime ?? d.DeliveryStartTime)
-                        .Last();
-                   
-                    last.DeliveryFinalState = DO.OrderStatus.Cancelled;
-                    s_dal.Delivery.Update(last);
+                    deliveries = s_dal.Delivery.ReadAll(d => d.OrderId == orderId).ToList();
 
+                    // determine current status using local DO objects
+                    BO.OrderStatus currentStatus;
+                    if (!deliveries.Any())
+                    {
+                        currentStatus = BO.OrderStatus.Open;
+                    }
+                    else
+                    {
+                        var last = deliveries.OrderBy(d => d.DeliveryEndTime ?? d.DeliveryStartTime).Last();
+                        if (last.DeliveryEndTime == null)
+                            currentStatus = BO.OrderStatus.InProgress;
+                        else
+                        {
+                            currentStatus = (BO.OrderStatus)last.DeliveryFinalState!;
+                            if (currentStatus == BO.OrderStatus.CustomerRefused)
+                                currentStatus = BO.OrderStatus.Open;
+                        }
+                    }
 
+                    if (currentStatus == BO.OrderStatus.InProgress)
+                        throw new BlInvalidActionException("can't cancel Order in progress");
+                    else if (currentStatus == BO.OrderStatus.Delivered)
+                        throw new BlInvalidActionException("can't cancel Order that already deliverd");
+                    else if (currentStatus == BO.OrderStatus.Cancelled)
+                        throw new BlInvalidActionException("Order already canceled");
+
+                    // perform DAL modification(s) under lock
+                    if (!deliveries.Any())
+                    {
+                        // No deliveries exist for this order -> create a final cancelled delivery record
+                        var cancelledDelivery = new DO.Delivery(
+                            id: 0,
+                            orderId: orderId,
+                            courierId: 0, // no courier assigned
+                            deliveryType: null,
+                            deliveryStartTime: AdminManager.GetClock(),
+                            actualDistance: null,
+                            deliveryFinalState: DO.OrderStatus.Cancelled,
+                            deliveryEndTime: AdminManager.GetClock()
+                        );
+
+                        s_dal.Delivery.Create(cancelledDelivery);
+                    }
+                    else
+                    {
+                        // Update last delivery to cancelled and set end time
+                        var last = deliveries.OrderBy(d => d.DeliveryEndTime ?? d.DeliveryStartTime).Last();
+
+                        last.DeliveryFinalState = DO.OrderStatus.Cancelled;
+                        last.DeliveryEndTime = AdminManager.GetClock();
+
+                        s_dal.Delivery.Update(last);
+                    }
                 }
-
-
             }
             catch (DO.DalDoesNotExistException ex)
             {
                 throw new BlDoesNotExistException("Order not found", ex);
             }
+
             Observers.NotifyListUpdated();
-        }
-
-        internal static void AssignOrderToCourier(int requesterId, int courierId, int orderId)
-        {
-            try
-            {
-                // 1. בדיקת קיום ישויות ב-DAL
-                var doOrder = s_dal.Order.Read(orderId)
-                    ?? throw new BlDoesNotExistException($"Order {orderId} not found");
-                var doCourier = s_dal.Courier.Read(courierId)
-                    ?? throw new BlDoesNotExistException($"Courier {courierId} not found");
-
-                // 2. אימות הרשאות (שלב 6)
-                // רק אדמין או השליח עצמו יכולים לבצע את ההקצאה
-                //if (requesterId != 0 && requesterId != courierId)
-                //    throw new BlInvalidActionException("You are not authorized to assign this order");
-
-                // 3. בדיקת סטטוס השליח
-                if (!doCourier.IsActive)
-                    throw new BlInvalidActionException("Cannot assign order to an inactive courier");
-
-                // 4. בדיקת זמינות השליח - האם יש לו כבר משלוח פעיל?
-                bool hasActiveDelivery = s_dal.Delivery.ReadAll(d => d.CourierId == courierId && d.DeliveryEndTime == null).Any();
-                if (hasActiveDelivery)
-                    throw new BlInvalidActionException("Courier already has an active delivery in progress");
-
-                // 5. בדיקת סטטוס ההזמנה - האם היא פתוחה?
-                if (OrderManager.GetOrderStatus(orderId) != BO.OrderStatus.Open)
-                    throw new BlInvalidActionException("Order is not available for pickup (Status is not Open)");
-
-                // 6. בדיקת מרחק (דרישת חובה ב-BL)
-                double? distance = OrderManager.CalculateActualDistance(doOrder, (BO.TransportType)doCourier.OrderType);
-                if (distance > doCourier.MaximumDistanceToDelivery)
-                    throw new BlInvalidActionException($"Order is too far {distance - (doCourier.MaximumDistanceToDelivery)}  km for this courier's limit");
-
-                // --- שלב הביצוע ב-DAL ---
-
-                // 7. עדכון סטטוס ההזמנה ל-InProgress ושמירה ב-DAL
-
-                // 8. יצירת רשומת משלוח (Delivery) חדשה ב-DAL
-                s_dal.Delivery.Create(new DO.Delivery(
-                    id: 0, // מספר רץ ייווצר ב-DAL
-                    orderId: orderId,
-                    courierId: courierId,
-                    deliveryType: doCourier.OrderType, //
-                    deliveryStartTime: AdminManager.GetClock(),
-                    actualDistance: distance, // בשלב האיסוף מחשבים מרחק אווירי/משוער
-                    deliveryFinalState: null,
-                    deliveryEndTime: null
-                ));
-
-                // 9. הודעה למשקיפים לעדכון ה-UI בזמן אמת
-                // Notify courier observers about courier change
-                BL.CourierManager.Observers.NotifyItemUpdated(courierId);
-
-                // Notify order observers about order change
-                Observers.NotifyItemUpdated(orderId);
-
-                // Trace who will be notified
-                Debug.WriteLine($"[OrderManager] AssignOrderToCourier: notifying. OrderManager.Observers hash={Observers.GetHashCode()}, CourierManager.Observers hash={BL.CourierManager.Observers.GetHashCode()} (Thread {Thread.CurrentThread.ManagedThreadId})");
-
-                // Update lists for both managers so list views refresh
-                BL.CourierManager.Observers.NotifyListUpdated();
-                Observers.NotifyListUpdated();
-            }
-            catch (DO.DalDoesNotExistException ex)
-            {
-                throw new BlDoesNotExistException("Data inconsistency error", ex);
-            }
-
         }
 
         internal static void CompleteOrder(int requesterId, int courierId, int deliveryId, BO.OrderStatus finalStatus)
         {
+            // Simulator guard at absolute start
+            AdminManager.ThrowOnSimulatorIsRunning();
+
             try
             {
-                // 1. שליפת המשלוח ובדיקת קיום
-                var doDelivery = s_dal.Delivery.Read(deliveryId)
-                    ?? throw new BO.BlDoesNotExistException("Delivery not found");
+                DO.Delivery doDelivery;
+                DO.Order doOrder;
 
-                // 2. אימות: רק השליח המשויך (או מנהל) יכול לסגור את ההזמנה
-                if (requesterId != 0 && doDelivery.CourierId != courierId)
-                    throw new BO.BlInvalidActionException("You are not authorized to complete this delivery");
-
-                // 3. אימות: האם המשלוח כבר סגור?
-                if (doDelivery.DeliveryEndTime != null)
-                    throw new BO.BlInvalidActionException("This delivery is already completed");
-
-                // --- שלב הביצוע ב-DAL ---
-
-                // 4. עדכון ישות המשלוח (Delivery) עם זמן סיום וסטטוס סופי
-                var updatedDelivery = doDelivery with
+                // read and update DAL entries under lock
+                lock (AdminManager.BlMutex)
                 {
-                    DeliveryEndTime = AdminManager.GetClock(),
-                    DeliveryFinalState = (DO.OrderStatus)finalStatus
-                };
-                s_dal.Delivery.Update(updatedDelivery);
+                    doDelivery = s_dal.Delivery.Read(deliveryId) ?? throw new BO.BlDoesNotExistException("Delivery not found");
 
-                // 5. עדכון ישות ההזמנה (Order) - קריטי לחישוב הסטטוס ב-BL
-                var doOrder = s_dal.Order.Read(doDelivery.OrderId)
-                    ?? throw new BO.BlDoesNotExistException("Order associated with delivery not found");
+                    if (requesterId != 0 && doDelivery.CourierId != courierId)
+                        throw new BO.BlInvalidActionException("You are not authorized to complete this delivery");
 
+                    if (doDelivery.DeliveryEndTime != null)
+                        throw new BO.BlInvalidActionException("This delivery is already completed");
 
+                    var updatedDelivery = doDelivery with
+                    {
+                        DeliveryEndTime = AdminManager.GetClock(),
+                        DeliveryFinalState = (DO.OrderStatus)finalStatus
+                    };
 
-                // 6. הודעה למשקיפים כדי לרענן את ה-UI
-                // notify courier observers about courier change
-                BL.CourierManager.Observers.NotifyItemUpdated(courierId);
+                    s_dal.Delivery.Update(updatedDelivery);
 
-                // notify order observers about order change
+                    doOrder = s_dal.Order.Read(doDelivery.OrderId) ?? throw new BO.BlDoesNotExistException("Order associated with delivery not found");
+                }
+
+                // notify observers outside lock
+                Observers.NotifyItemUpdated(courierId);
                 Observers.NotifyItemUpdated(doDelivery.OrderId);
-
-                // trace
-                Debug.WriteLine($"[OrderManager] CompleteOrder: notifying. OrderManager.Observers hash={Observers.GetHashCode()}, CourierManager.Observers hash={BL.CourierManager.Observers.GetHashCode()} (Thread {Thread.CurrentThread.ManagedThreadId})");
-
-                // update lists for both managers
-                BL.CourierManager.Observers.NotifyListUpdated();
                 Observers.NotifyListUpdated();
-
             }
             catch (DO.DalDoesNotExistException ex)
             {
                 throw new BO.BlDoesNotExistException("Data inconsistency error", ex);
             }
-
         }
 
-        internal static IEnumerable<ClosedDeliveryInList> GetClosedDeliveries(int requesterId, int courierId, OrderStatus? filterBy = null, OrderStatus? sortBy = null)
+        internal static async Task AssignOrderToCourierAsync(int requesterId, int courierId, int orderId, bool isManual = true)
+        {
+            // Simulator guard at absolute start
+            if (isManual)
+            {
+                AdminManager.ThrowOnSimulatorIsRunning();
+            }
+
+            DO.Order doOrder;
+            DO.Courier doCourier;
+            bool isCourierBusy;
+
+            // 1. read required DAL state under lock (no awaits inside)
+            lock (AdminManager.BlMutex)
+            {
+                doOrder = s_dal.Order.Read(orderId) ?? throw new BlDoesNotExistException($"Order {orderId} not found");
+                doCourier = s_dal.Courier.Read(courierId) ?? throw new BlDoesNotExistException($"Courier {courierId} not found");
+
+                // בדיקה 1: האם השליח כבר נושא הזמנה פעילה?
+                isCourierBusy = s_dal.Delivery.ReadAll(d => d.CourierId == courierId && d.DeliveryEndTime == null).Any();
+
+                // בדיקה 2: האם השליח פעיל במערכת?
+                if (!doCourier.IsActive)
+                    throw new BlInvalidActionException("Cannot assign order to an inactive courier.");
+
+                // בדיקה 3: האם ההזמנה עדיין פתוחה? (למנוע מרוץ תהליכונים)
+                var deliveriesForOrder = s_dal.Delivery.ReadAll(d => d.OrderId == orderId).ToList();
+                BO.OrderStatus orderStatus;
+                if (!deliveriesForOrder.Any())
+                {
+                    orderStatus = BO.OrderStatus.Open;
+                }
+                else
+                {
+                    var last = deliveriesForOrder.OrderBy(d => d.DeliveryEndTime ?? d.DeliveryStartTime).Last();
+                    if (last.DeliveryEndTime == null)
+                        orderStatus = BO.OrderStatus.InProgress;
+                    else
+                    {
+                        orderStatus = (BO.OrderStatus)last.DeliveryFinalState!;
+                        if (orderStatus == BO.OrderStatus.CustomerRefused)
+                            orderStatus = BO.OrderStatus.Open;
+                    }
+                }
+
+                if (orderStatus != BO.OrderStatus.Open)
+                    throw new BlInvalidActionException("Order is no longer available for pickup.");
+            }
+
+            // Throw exceptions about courier busy outside lock
+            if (isCourierBusy)
+                throw new BlInvalidActionException("Courier already has an active delivery in progress.");
+
+            // 2. compute distance outside lock (async)
+            double? distance = await CalculateActualDistanceAsync(doOrder, (BO.TransportType)doCourier.OrderType);
+
+            if (distance > doCourier.MaximumDistanceToDelivery)
+                throw new BlInvalidActionException($"Order is too far ({distance:F2} km) for this courier's limit ({doCourier.MaximumDistanceToDelivery} km).");
+
+            // 3. write to DAL under lock
+            lock (AdminManager.BlMutex)
+            {
+                // final check inside lock that nobody else assigned it
+                if (s_dal.Delivery.ReadAll(d => d.OrderId == orderId && d.DeliveryEndTime == null).Any())
+                    throw new BlInvalidActionException("Order was just assigned to another courier.");
+
+                s_dal.Delivery.Create(new DO.Delivery(
+                    id: 0,
+                    orderId: orderId,
+                    courierId: courierId,
+                    deliveryType: doCourier.OrderType,
+                    deliveryStartTime: AdminManager.GetClock(),
+                    actualDistance: distance,
+                    deliveryFinalState: null,
+                    deliveryEndTime: null
+                ));
+            }
+
+            // 4. notify outside lock
+            Observers.NotifyItemUpdated(orderId);
+            Observers.NotifyListUpdated();
+            BL.CourierManager.Observers.NotifyItemUpdated(courierId);
+        }
+
+        internal static async Task<IEnumerable<ClosedDeliveryInList>> GetClosedDeliveriesAsync(int requesterId, int courierId, OrderStatus? filterBy = null, OrderStatus? sortBy = null)
         {
             try
             {
-                // fetch DO deliveries that have a final state (use DO enum values)
-                var deliveries = s_dal.Delivery.ReadAll(d =>
-                    d.CourierId == courierId &&
-                    d.DeliveryFinalState != null);
-
-                var list = deliveries.Select(d =>
+                List<DO.Delivery> deliveries;
+                lock (AdminManager.BlMutex)
                 {
-                    // safe read of related order (may be null in inconsistent data)
-                    var order = s_dal.Order.Read(d.OrderId);
+                    deliveries = s_dal.Delivery.ReadAll(d => d.CourierId == courierId && d.DeliveryFinalState != null).ToList();
+                }
 
-                    // safe mapping of DO delivery final state -> BO.OrderStatus (nullable)
-                    BO.OrderStatus? status = null;
-                    if (d.DeliveryFinalState != null)
-                    {
-                        try
-                        {
-                            status = (BO.OrderStatus)Convert.ToInt32(d.DeliveryFinalState);
-                        }
-                        catch
-                        {
-                            // try parse by name as fallback
-                            Enum.TryParse<BO.OrderStatus>(d.DeliveryFinalState.ToString(), out var st);
-                            status = st;
-                        }
-                    }
+                var resultList = new List<ClosedDeliveryInList>();
 
-                    // safe mapping of delivery transport type -> BO.TransportType
-                    BO.TransportType deliveryTransport = BO.TransportType.Foot; // default fallback
-                    if (d.DeliveryType != null)
-                    {
-                        try
-                        {
-                            // unbox numeric value then cast
-                            int underlying = Convert.ToInt32(d.DeliveryType);
-                            if (Enum.IsDefined(typeof(BO.TransportType), underlying))
-                                deliveryTransport = (BO.TransportType)underlying;
-                            else
-                            {
-                                // fallback by name
-                                Enum.TryParse<BO.TransportType>(d.DeliveryType.ToString(), out deliveryTransport);
-                            }
-                        }
-                        catch
-                        {
-                            // ignore and keep default
-                        }
-                    }
+                foreach (var d in deliveries)
+                {
+                    DO.Order? order;
+                    lock (AdminManager.BlMutex) { order = s_dal.Order.Read(d.OrderId); }
 
-                    // actual distance: use stored value if present, otherwise null or 0 per your UI needs
-                    double? actualDistance = d.ActualDistance;
+                    BO.OrderStatus? status = d.DeliveryFinalState != null ? (BO.OrderStatus)d.DeliveryFinalState : null;
+                    BO.TransportType deliveryTransport = (BO.TransportType)(d.DeliveryType ?? 0);
 
-                    // processing time: if end time present compute diff, otherwise zero
-                    TimeSpan processing = OrderManager.GetProcessingTime(d.OrderId);
+                    // await בתוך הלולאה [cite: 678]
+                    double? actualDistance = order != null ? await CalculateActualDistanceAsync(order, deliveryTransport) : null;
 
-                    return new ClosedDeliveryInList
+                    resultList.Add(new ClosedDeliveryInList
                     {
                         DeliveryId = d.Id,
                         OrderId = d.OrderId,
                         Status = status,
                         Address = order?.address ?? string.Empty,
                         BurgerOrderType = order != null ? (BO.BurgerOrderType?)order.OrderType : null,
-                        ProcessingTime = processing,
-                       ActualDistance= OrderManager.CalculateActualDistance(order, deliveryTransport)
-                    };
-                });
-
-                // optional filter by final order status (BO)
-                if (filterBy.HasValue)
-                    list = list.Where(d => d.Status == filterBy.Value);
-
-                return list.ToList();
+                        ProcessingTime = OrderManager.GetProcessingTime(d.OrderId),
+                        ActualDistance = actualDistance
+                    });
+                }
+                return resultList;
             }
             catch (Exception ex)
             {
@@ -420,35 +439,45 @@ namespace Helpers
         }
 
         // Modified: return only orders whose current BL status is OPEN
-        internal static IEnumerable<OpenOrderInList> GetOpenOrders(int requesterId, int courierId, OrderStatus? filterBy = null, OrderStatus? sortBy = null)
+        internal static async Task<IEnumerable<OpenOrderInList>> GetOpenOrdersAsync(int requesterId, int courierId, OrderStatus? filterBy = null, OrderStatus? sortBy = null)
         {
             try
             {
-
                 BO.Courier thisCourier = CourierManager.GetCourier(requesterId, courierId);
-                // read all orders once
-                var orders = s_dal.Order.ReadAll()
-                .Where(o => OrderManager.GetOrderStatus(o.Id) == BO.OrderStatus.Open)
-                .Where(o =>
+
+                // 1. שליפת הנתונים מה-DAL בתוך נעילה קצרה [cite: 321, 353]
+                List<DO.Order> orders;
+                lock (AdminManager.BlMutex)
                 {
-                    double? dist = OrderManager.CalculateActualDistance(o, thisCourier.TransportType);
-                    return dist <= thisCourier.MaxDistance; // חוק 6: הצגת רק מה שמתחת למגבלה
-                });
+                    orders = s_dal.Order.ReadAll().ToList();
+                }
 
+                var resultList = new List<OpenOrderInList>();
 
-
-                var list = orders.Select(o => new OpenOrderInList
+                // 2. לולאה אסינכרונית מחוץ לנעילה 
+                foreach (var o in orders)
                 {
-                    OrderId = o.Id,
-                    DeliveryAddress = o.address,
-                    Status = OrderManager.GetOrderStatus(o.Id),
-                    CustomerName = o.OrdererFullName,
-                    AirDistance = OrderManager.GetAirDistance(o),
-                    ActualDistance = OrderManager.CalculateActualDistance(o, thisCourier.TransportType), /// כאן צריך להשתמש ב Google map
-                    TimeRemaining = OrderManager.GetTimeRemaining(o, null),
-                });
+                    // בדיקת סטטוס פנימית
+                    if (OrderManager.GetOrderStatus(o.Id) != BO.OrderStatus.Open) continue;
 
-                return list;
+                    // 3. חישוב מרחק אסינכרוני (Async all the way) [cite: 141, 678]
+                    double? dist = await CalculateActualDistanceAsync(o, thisCourier.TransportType);
+
+                    // חוק 6: סינון לפי מגבלת המרחק של השליח
+                    if (dist > thisCourier.MaxDistance) continue;
+
+                    resultList.Add(new OpenOrderInList
+                    {
+                        OrderId = o.Id,
+                        DeliveryAddress = o.address,
+                        Status = BO.OrderStatus.Open,
+                        CustomerName = o.OrdererFullName,
+                        AirDistance = OrderManager.GetAirDistance(o),
+                        ActualDistance = dist,
+                        TimeRemaining = OrderManager.GetTimeRemaining(o, null),
+                    });
+                }
+                return resultList;
             }
             catch (Exception ex)
             {
@@ -460,18 +489,25 @@ namespace Helpers
         /// <summary>
         /// מחשב את מרחק הנסיעה בפועל מהחברה לכתובת ההזמנה.
         /// </summary>
-        internal static double? CalculateActualDistance(DO.Order order, BO.TransportType transportType)
+        internal static async Task<double?> CalculateActualDistanceAsync(DO.Order order, BO.TransportType transportType)
         {
-            // 1. שליפת מיקום החברה מהקונפיגורציה
-            double? shopLat = s_dal.Config.Latitude;
-            double? shopLon = s_dal.Config.Longtitude;
+            double? shopLat;
+            double? shopLon;
 
-            // 2. קואורדינטות היעד מההזמנה
+            // --- שלב 5 ד': נעילה קצרה רק לצורך שליפת נתוני התצורה ---
+            lock (AdminManager.BlMutex)
+            {
+                shopLat = s_dal.Config.Latitude;
+                shopLon = s_dal.Config.Longtitude;
+            }
+
+            // שים לב: ה-await מתבצע מחוץ ל-lock! 
+            // זה מונע מצב שבו כל המערכת קופאת בזמן שמחכים לתשובה מהשרת של LocationIQ.
             double customerLat = order.Latitude;
             double customerLon = order.Longitude;
 
-            // 3. שליחה לחישוב עם סוג התחבורה
-            return Tools.GetActualDistance(shopLat, shopLon, customerLat, customerLon, transportType);
+            // קריאה למתודת הרשת האסינכרונית
+            return await Tools.GetActualDistanceAsync(shopLat, shopLon, customerLat, customerLon, transportType);
         }
 
         /// <summary>
@@ -483,7 +519,10 @@ namespace Helpers
         {
             // שליפת כל המשלוחים ששייכים להזמנה הזו וספירתם
             // (שימוש ב-ReadAll עם תנאי סינון הוא יעיל יותר מאשר שליפת הכל ואז סינון)
-            return s_dal.Delivery.ReadAll(d => d.OrderId == orderId).Count();
+            lock (AdminManager.BlMutex)
+            {
+                return s_dal.Delivery.ReadAll(d => d.OrderId == orderId).Count(); 
+            }
         }
 
 
@@ -496,7 +535,11 @@ namespace Helpers
         {
             // חיפוש משלוח שה-OrderId שלו תואם
             // שימוש ב-? כדי להחזיר null אם לא נמצא כלום
-            return s_dal.Delivery.ReadAll(d => d.OrderId == orderId).FirstOrDefault()?.Id;
+
+            lock (AdminManager.BlMutex)
+            {
+                return s_dal.Delivery.ReadAll(d => d.OrderId == orderId).FirstOrDefault()?.Id;
+            }
         }
 
 
@@ -508,19 +551,30 @@ namespace Helpers
         /// <returns>TimeSpan המייצג את הזמן שנותר (שלילי אם כבר באיחור, 0 אם הסתיים)</returns>
         internal static TimeSpan GetTimeRemaining(DO.Order order, DO.Delivery? delivery)
         {
-            // 1. אם המשלוח כבר הסתיים (יש לו זמן סיום), אין "זמן נותר" (לפי הטבלה: 00:00:00)
+            // 1. אם המשלוח כבר הסתיים (יש לו זמן סיום), אין "זמן נותר"
+            // הבדיקה הזו על אובייקטים שכבר נמצאים בזיכרון (פרמטרים) לא דורשת נעילה
             if (delivery?.DeliveryEndTime != null)
             {
                 return TimeSpan.Zero;
             }
 
-            // 2. חישוב זמן האספקה המירבי (דד-ליין)
-            // הנוסחה: זמן יצירת ההזמנה + טווח הזמן המוגדר בקונפיגורציה
-            DateTime maxSupplyTime = order.OrderTimeStart + s_dal.Config.MaxTimeSupllyRange;
+            TimeSpan maxSupplyRange;
+            DateTime currentClock;
 
-            // 3. חישוב ההפרש בין הדד-ליין לזמן הנוכחי (שעון המערכת)
-            // תוצאה חיובית = נותר זמן. תוצאה שלילית = באיחור.
-            return maxSupplyTime - AdminManager.GetClock();
+            // --- שלב 5 ד': מניעה הדדית (Lock) ---
+            // אנחנו נועלים כדי לשלוף נתוני קונפיגורציה ושעון בצורה מסונכרנת
+            lock (AdminManager.BlMutex)
+            {
+                maxSupplyRange = s_dal.Config.MaxTimeSupllyRange;
+                currentClock = AdminManager.GetClock(); // קריאת השעון המעודכן בתוך הנעילה
+            }
+
+            // 2. חישוב זמן האספקה המירבי (דד-ליין) מחוץ לנעילה
+            // הנוסחה: זמן יצירת ההזמנה + טווח הזמן המוגדר
+            DateTime maxSupplyTime = order.OrderTimeStart + maxSupplyRange;
+
+            // 3. חישוב ההפרש בין הדד-ליין לזמן הנוכחי
+            return maxSupplyTime - currentClock;
         }
 
         internal static double GetAirDistance(double lat1, double lon1, double lat2, double lon2)
@@ -542,12 +596,18 @@ namespace Helpers
         /// </summary>
         internal static double GetAirDistance(DO.Order o)
         {
-            if (s_dal.Config.Latitude == null || s_dal.Config.Longtitude == null)
-                return 0;
+            double? shopLat, shopLon;
 
-            return OrderManager.GetAirDistance(
-                s_dal.Config.Latitude.Value, s_dal.Config.Longtitude.Value,
-                o.Latitude, o.Longitude);
+            lock (AdminManager.BlMutex)
+            {
+                shopLat = s_dal.Config.Latitude;
+                shopLon = s_dal.Config.Longtitude;
+            }
+
+            if (shopLat == null || shopLon == null) return 0;
+
+            // הקריאה למתודה המחשבת היא מתמטית טהורה, אין צורך בנעילה סביבה
+            return OrderManager.GetAirDistance(shopLat.Value, shopLon.Value, o.Latitude, o.Longitude);
         }
 
         /// <summary>
@@ -555,29 +615,42 @@ namespace Helpers
         /// </summary>
         internal static BO.ScheduleStatus GetScheduleStatus(DO.Order o)
         {
-            // 1. קביעת "נקודת הסיום" לחישוב באופן בטוח
-            DateTime effectiveEndTime = s_dal.Config.Clock; // ברירת מחדל: השעון הנוכחי
+            // משתנים מקומיים לשמירת "צילום מצב" מה-DAL
+            DateTime effectiveEndTime;
+            TimeSpan maxTime;
+            TimeSpan riskRange;
+            DO.Delivery? delivery = null;
 
-            int? deliveryId = GetDeliveryId(o.Id);
-
-            if (deliveryId.HasValue)
+            // --- שלב 5 ד': נעילה לצורך מניעה הדדית ---
+            lock (AdminManager.BlMutex)
             {
-                var delivery = s_dal.Delivery.Read(deliveryId.Value);
+                // 1. שליפת זמנים וקונפיגורציה בבת אחת
+                effectiveEndTime = AdminManager.GetClock();
+                maxTime = s_dal.Config.MaxTimeSupllyRange;
+                riskRange = s_dal.Config.RiskRange;
 
-                // בדיקה שהמשלוח אכן קיים ב-DAL ושיש לו זמן סיום
-                if (delivery != null && delivery.DeliveryEndTime.HasValue)
+                // 2. בדיקה אם קיים משלוח בתוך אותה נעילה
+                // הערה: עדיף לממש את הלוגיקה של GetDeliveryId כאן ישירות כדי לא לפתוח lock נוסף
+                int? deliveryId = s_dal.Delivery.ReadAll(d => d.OrderId == o.Id).FirstOrDefault()?.Id;
+
+                if (deliveryId.HasValue)
                 {
-                    effectiveEndTime = delivery.DeliveryEndTime.Value;
+                    delivery = s_dal.Delivery.Read(deliveryId.Value);
                 }
             }
 
-            // 2. חישוב משך הזמן שעבר מרגע תחילת ההזמנה ועד נקודת הסיום
+            // --- החישוב הלוגי מתבצע מחוץ לנעילה (לביצועים טובים יותר) ---
+
+            // אם המשלוח הסתיים, נקודת הסיום לחישוב היא זמן הסיום האמיתי שלו
+            if (delivery != null && delivery.DeliveryEndTime.HasValue)
+            {
+                effectiveEndTime = delivery.DeliveryEndTime.Value;
+            }
+
+            // חישוב משך הזמן שעבר מרגע תחילת ההזמנה ועד נקודת הסיום
             var elapsed = effectiveEndTime - o.OrderTimeStart;
 
-            var maxTime = s_dal.Config.MaxTimeSupllyRange;
-            var riskRange = s_dal.Config.RiskRange;
-
-            // 3. החזרת הסטטוס לפי הספים (שימוש ב-Logic הקיים)
+            // החזרת הסטטוס לפי הספים
             if (elapsed > maxTime)
                 return BO.ScheduleStatus.Late;
 
@@ -586,6 +659,9 @@ namespace Helpers
 
             return BO.ScheduleStatus.OnTime;
         }
+
+
+
         /// <summary>
         /// Returns the OrderStatus for the given order id.
         /// Logic:
@@ -597,14 +673,28 @@ namespace Helpers
         {
             try
             {
-                var order = s_dal.Order.Read(orderId)
-                    ?? throw new BlDoesNotExistException("Order not found");
+                DO.Order? order;
+                List<DO.Delivery> deliveries;
 
-                var deliveries = s_dal.Delivery.ReadAll(d => d.OrderId == orderId).ToList();
+                // --- שלב 5 ד': מניעה הדדית (Lock) ---
+                // אנחנו מבצעים את כל הגישות ל-DAL בבלוק אחד כדי להבטיח עקביות
+                lock (AdminManager.BlMutex)
+                {
+                    order = s_dal.Order.Read(orderId);
+
+                    // חובה: ToList() בתוך ה-lock כדי למנוע טעינה נדחית (Lazy Loading) מחוץ לנעילה
+                    deliveries = s_dal.Delivery.ReadAll(d => d.OrderId == orderId).ToList();
+                }
+
+                // בדיקת קיום מחוץ לנעילה
+                if (order == null)
+                    throw new BlDoesNotExistException($"Order {orderId} not found");
 
                 // אם אין משלוחים בכלל - ההזמנה חדשה ופתוחה
                 if (!deliveries.Any())
                     return BO.OrderStatus.Open;
+
+                // --- עיבוד הלוגיקה מחוץ לנעילה ---
 
                 // בחירת המשלוח האחרון (לפי זמן סיום, ואם אין - לפי זמן התחלה)
                 var last = deliveries
@@ -616,6 +706,7 @@ namespace Helpers
                     return BO.OrderStatus.InProgress;
 
                 // מיפוי הסטטוס הסופי של המשלוח לסטטוס ההזמנה
+                // (בהנחה ש-DeliveryFinalState אינו null אם יש EndTime)
                 var final = (BO.OrderStatus)last.DeliveryFinalState!;
 
                 // לוגיקת ה"פתיחה מחדש": אם המשלוח האחרון נכשל, ההזמנה חוזרת להיות Open
@@ -624,10 +715,13 @@ namespace Helpers
                     return BO.OrderStatus.Open;
                 }
 
-                return final; // יחזיר Delivered עבור הצלחה
+                return final; // יחזיר Delivered/Cancelled/etc.
             }
             catch (Exception ex)
             {
+                // שמירה על החריגה המקורית אם היא כבר מסוג BL
+                if (ex is BlDoesNotExistException) throw;
+
                 throw new BlInvalidActionException("Failed to determine order status", ex);
             }
         }
@@ -642,23 +736,37 @@ namespace Helpers
         {
             try
             {
-                var order = s_dal.Order.Read(orderId)
-                    ?? throw new BlDoesNotExistException("Order not found");
+                DO.Order? order;
+                List<DO.Delivery> completedDeliveries;
 
-                // all deliveries for this order that have an end time (completed)
-                var completedDeliveries = s_dal.Delivery
-                    .ReadAll(d => d.OrderId == orderId && d.DeliveryEndTime != null)
-                    .ToList();
+                // --- שלב 5 ד': מניעה הדדית (Lock) ---
+                // פותחים נעילה אחת ושולפים את כל מה שצריך מה-DAL בבת אחת
+                lock (AdminManager.BlMutex)
+                {
+                    order = s_dal.Order.Read(orderId);
+
+                    // חובה לבצע .ToList() בתוך ה-lock כדי שהנתונים יישלפו פיזית מהקובץ/רשימה
+                    completedDeliveries = s_dal.Delivery
+                        .ReadAll(d => d.OrderId == orderId && d.DeliveryEndTime != null)
+                        .ToList();
+                }
+
+                // בדיקה מחוץ לנעילה
+                if (order == null)
+                    throw new BlDoesNotExistException("Order not found");
 
                 if (!completedDeliveries.Any())
                     return TimeSpan.Zero;
 
-                // latest end time among completed deliveries
+                // --- חישובים לוגיים מחוץ לנעילה ---
+
+                // מציאת זמן הסיום המאוחר ביותר מבין המשלוחים שהסתיימו
                 DateTime lastEnd = completedDeliveries.Max(d => d.DeliveryEndTime!.Value);
 
+                // חישוב זמן העיבוד הכולל
                 var processing = lastEnd - order.OrderTimeStart;
 
-                // never return negative times
+                // הגנה מפני זמנים שליליים (במקרה של נתוני אתחול לא תקינים)
                 return processing < TimeSpan.Zero ? TimeSpan.Zero : processing;
             }
             catch (DO.DalDoesNotExistException ex)
@@ -667,6 +775,9 @@ namespace Helpers
             }
             catch (Exception ex)
             {
+                // אם זו כבר חריגת BL, פשוט נזרוק אותה הלאה
+                if (ex is BlDoesNotExistException) throw;
+
                 throw new BlInvalidActionException("Failed to calculate processing time", ex);
             }
         }
@@ -713,12 +824,10 @@ namespace Helpers
 
 
 
-        public static (double lat, double lon)? GetCoordinatesFromAddress(string address)
+        public static async Task<(double lat, double lon)?> GetCoordinatesFromAddressAsync(string address)
         {
             // הגנה: אם הכתובת ריקה, אין טעם לפנות לשרת
             if (string.IsNullOrWhiteSpace(address)) return null;
-
-
 
             string apiKey = "pk.592b4258472af2d086cfd92082edb4a6";
 
@@ -728,17 +837,16 @@ namespace Helpers
 
             try
             {
-                // שימוש ב-handler שעוקף בעיות SSL כפי שעשית במתודה הקודמת
                 var handler = new HttpClientHandler() { ServerCertificateCustomValidationCallback = (m, c, ch, e) => true };
 
                 using (HttpClient client = new HttpClient(handler))
                 {
                     client.DefaultRequestHeaders.Add("User-Agent", "TalBazBurgerApp");
-                    var response = Task.Run(() => client.GetAsync(url)).Result;
+                    var response = await client.GetAsync(url).ConfigureAwait(false);
 
                     if (response.IsSuccessStatusCode)
                     {
-                        string jsonString = response.Content.ReadAsStringAsync().Result;
+                        string jsonString = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
                         using (JsonDocument doc = JsonDocument.Parse(jsonString))
                         {
                             // LocationIQ מחזיר מערך של תוצאות. ניקח את הראשונה
@@ -761,10 +869,5 @@ namespace Helpers
 
             return null;
         }
-
-        //internal static async Task<(double? lat, double? lon)> GetCoordinatesAsync(string address)
-        //{
-
-        //}
     }
 }

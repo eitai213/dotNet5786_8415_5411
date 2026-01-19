@@ -1,10 +1,11 @@
 ﻿namespace Dal;
 
-using System;
-using System.Collections.Generic;
-using System.Xml.Linq;
 using DalApi;
 using DO;
+using System;
+using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using System.Xml.Linq;
 
 internal class OrderImplementation : IOrder
 {
@@ -60,6 +61,9 @@ internal class OrderImplementation : IOrder
         );
     }
 
+
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void Create(Order item)
     {
         var root = LoadRoot();
@@ -88,6 +92,7 @@ internal class OrderImplementation : IOrder
     }
 
 
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public Order? Read(int id)
     {
         var root = LoadRoot();
@@ -99,6 +104,8 @@ internal class OrderImplementation : IOrder
         return null;
     }
 
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public Order? Read(Func<Order, bool> filter)
     {
         var root = LoadRoot();
@@ -111,6 +118,8 @@ internal class OrderImplementation : IOrder
         return null;
     }
 
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public IEnumerable<Order> ReadAll(Func<Order, bool>? filter = null)
     {
         var root = LoadRoot();
@@ -122,6 +131,8 @@ internal class OrderImplementation : IOrder
         }
     }
 
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void Update(Order item)
     {
         var root = LoadRoot();
@@ -144,6 +155,8 @@ internal class OrderImplementation : IOrder
         SaveRoot(root);
     }
 
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void Delete(int id)
     {
         var root = LoadRoot();
@@ -165,6 +178,8 @@ internal class OrderImplementation : IOrder
         SaveRoot(root);
     }
 
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void DeleteAll()
     {
         SaveRoot(new XElement("ArrayOfOrder"));

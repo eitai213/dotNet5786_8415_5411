@@ -2,552 +2,552 @@
 <ArrayOfOrder>
   <Order>
     <Id>1000</Id>
-    <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Order #1 - doublePatty</OrderVerbalDscription>
-    <address>Ramat Gan, Street 12</address>
-    <Latitude>32.14090173881185</Latitude>
-    <Longitude>35.33039100647027</Longitude>
-    <OrdererFullName>Customer 1</OrdererFullName>
-    <OrdererPhoneNumber>0582140599</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:25:11.2319252+02:00</OrderTimeStart>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Double cheese, extra bacon</OrderVerbalDscription>
+    <address>1 Jaffa Road, Jerusalem, Israel</address>
+    <Latitude>31.742023786907623</Latitude>
+    <Longitude>35.13921047249033</Longitude>
+    <OrdererFullName>Christopher Lee</OrdererFullName>
+    <OrdererPhoneNumber>0508215673</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:45:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1001</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #2 - Fries</OrderVerbalDscription>
-    <address>Herzliya, Street 63</address>
-    <Latitude>32.579525494702416</Latitude>
-    <Longitude>35.629352981994735</Longitude>
-    <OrdererFullName>Customer 2</OrdererFullName>
-    <OrdererPhoneNumber>0536424357</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:53:11.2598473+02:00</OrderTimeStart>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Just ketchup and pickles</OrderVerbalDscription>
+    <address>100 Jaffa Road, Jerusalem, Israel</address>
+    <Latitude>31.715272915990802</Latitude>
+    <Longitude>35.10348401563718</Longitude>
+    <OrdererFullName>Amanda Harris</OrdererFullName>
+    <OrdererPhoneNumber>0524491038</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:16:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1002</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #3 - Fries</OrderVerbalDscription>
-    <address>Ramat Gan, Street 70</address>
-    <Latitude>31.717919732198</Latitude>
-    <Longitude>35.23397377501545</Longitude>
-    <OrdererFullName>Customer 3</OrdererFullName>
-    <OrdererPhoneNumber>0564702432</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:05:11.2715879+02:00</OrderTimeStart>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Everything on it, no onions</OrderVerbalDscription>
+    <address>212 Jaffa Road, Jerusalem, Israel</address>
+    <Latitude>31.721041565618933</Latitude>
+    <Longitude>35.12503953938298</Longitude>
+    <OrdererFullName>Matthew Clark</OrdererFullName>
+    <OrdererPhoneNumber>0546752291</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:31:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1003</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #4 - Fries</OrderVerbalDscription>
-    <address>Ramat Gan, Street 91</address>
-    <Latitude>32.23914732908616</Latitude>
-    <Longitude>35.368183869422964</Longitude>
-    <OrdererFullName>Customer 4</OrdererFullName>
-    <OrdererPhoneNumber>0572440017</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:26:11.2826938+02:00</OrderTimeStart>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Classic burger, plain and dry</OrderVerbalDscription>
+    <address>15 King George Street, Jerusalem, Israel</address>
+    <Latitude>31.70636501930434</Latitude>
+    <Longitude>35.14828198952153</Longitude>
+    <OrdererFullName>Ashley Lewis</OrdererFullName>
+    <OrdererPhoneNumber>0583198450</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:31:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1004</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #5 - Fries</OrderVerbalDscription>
-    <address>Jerusalem, Street 81</address>
-    <Latitude>32.09985789777591</Latitude>
-    <Longitude>35.997656133998476</Longitude>
-    <OrdererFullName>Customer 5</OrdererFullName>
-    <OrdererPhoneNumber>0578163145</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:51:11.2944766+02:00</OrderTimeStart>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Lettuce, tomato, and mayo only</OrderVerbalDscription>
+    <address>30 King George Street, Jerusalem, Israel</address>
+    <Latitude>31.734205328760787</Latitude>
+    <Longitude>35.1021252113445</Longitude>
+    <OrdererFullName>Jason Robinson</OrdererFullName>
+    <OrdererPhoneNumber>0537720914</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:36:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1005</Id>
-    <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #6 - singlePatty</OrderVerbalDscription>
-    <address>Tel Aviv, Street 70</address>
-    <Latitude>32.02208101151523</Latitude>
-    <Longitude>35.92595007240958</Longitude>
-    <OrdererFullName>Customer 6</OrdererFullName>
-    <OrdererPhoneNumber>0541875791</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:43:11.3052253+02:00</OrderTimeStart>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Spicy with jalapeños and hot sauce</OrderVerbalDscription>
+    <address>10 Ben Yehuda Street, Jerusalem, Israel</address>
+    <Latitude>31.712511876976524</Latitude>
+    <Longitude>35.126439719313275</Longitude>
+    <OrdererFullName>Melissa Walker</OrdererFullName>
+    <OrdererPhoneNumber>0506338175</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:22:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1006</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #7 - Fries</OrderVerbalDscription>
-    <address>Ramat Gan, Street 38</address>
-    <Latitude>32.44175632939517</Latitude>
-    <Longitude>36.06492671677824</Longitude>
-    <OrdererFullName>Customer 7</OrdererFullName>
-    <OrdererPhoneNumber>0550145258</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:49:11.3163167+02:00</OrderTimeStart>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>BBQ sauce, bacon, and an onion ring</OrderVerbalDscription>
+    <address>25 Ben Yehuda Street, Jerusalem, Israel</address>
+    <Latitude>31.741119159984535</Latitude>
+    <Longitude>35.121163273082864</Longitude>
+    <OrdererFullName>Kevin Young</OrdererFullName>
+    <OrdererPhoneNumber>0529940521</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:16:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1007</Id>
-    <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #8 - singlePatty</OrderVerbalDscription>
-    <address>Herzliya, Street 87</address>
-    <Latitude>32.07846467860792</Latitude>
-    <Longitude>35.41573072014779</Longitude>
-    <OrdererFullName>Customer 8</OrdererFullName>
-    <OrdererPhoneNumber>0586356407</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:52:11.3269179+02:00</OrderTimeStart>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Mushroom and Swiss, well done</OrderVerbalDscription>
+    <address>5 Agrippas Street, Jerusalem, Israel</address>
+    <Latitude>31.707059702423795</Latitude>
+    <Longitude>35.14856802768577</Longitude>
+    <OrdererFullName>Stephanie Allen</OrdererFullName>
+    <OrdererPhoneNumber>0548126703</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:10:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1008</Id>
-    <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #9 - singlePatty</OrderVerbalDscription>
-    <address>Herzliya, Street 23</address>
-    <Latitude>31.80867967480072</Latitude>
-    <Longitude>35.18902528980115</Longitude>
-    <OrdererFullName>Customer 9</OrdererFullName>
-    <OrdererPhoneNumber>0511906525</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:46:11.3377225+02:00</OrderTimeStart>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>No cheese, add a fried egg</OrderVerbalDscription>
+    <address>40 Agrippas Street, Jerusalem, Israel</address>
+    <Latitude>31.719791802105945</Latitude>
+    <Longitude>35.12591102941475</Longitude>
+    <OrdererFullName>Brian King</OrdererFullName>
+    <OrdererPhoneNumber>0585562398</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:05:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1009</Id>
-    <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #10 - singlePatty</OrderVerbalDscription>
-    <address>Tel Aviv, Street 22</address>
-    <Latitude>32.019267844501016</Latitude>
-    <Longitude>35.2498468780691</Longitude>
-    <OrdererFullName>Customer 10</OrdererFullName>
-    <OrdererPhoneNumber>0522847855</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:41:11.3502517+02:00</OrderTimeStart>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Extra pickles, extra mayo</OrderVerbalDscription>
+    <address>12 King David Street, Jerusalem, Israel</address>
+    <Latitude>31.72339699416822</Latitude>
+    <Longitude>35.13053254681034</Longitude>
+    <OrdererFullName>Nicole Wright</OrdererFullName>
+    <OrdererPhoneNumber>0534017642</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:43:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1010</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #11 - Fries</OrderVerbalDscription>
-    <address>Ramat Gan, Street 2</address>
-    <Latitude>31.98724559071007</Latitude>
-    <Longitude>35.275818845275666</Longitude>
-    <OrdererFullName>Customer 11</OrdererFullName>
-    <OrdererPhoneNumber>0556323441</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:06:11.3612047+02:00</OrderTimeStart>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Vegan patty, no cheese, all the veggies</OrderVerbalDscription>
+    <address>26 King David Street, Jerusalem, Israel</address>
+    <Latitude>31.715409535047186</Latitude>
+    <Longitude>35.11406371302262</Longitude>
+    <OrdererFullName>Mark Scott</OrdererFullName>
+    <OrdererPhoneNumber>0502189367</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:26:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1011</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #12 - Fries</OrderVerbalDscription>
-    <address>Tel Aviv, Street 71</address>
-    <Latitude>32.34762616305089</Latitude>
-    <Longitude>35.401745783551775</Longitude>
-    <OrdererFullName>Customer 12</OrdererFullName>
-    <OrdererPhoneNumber>0561999872</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:01:11.3719338+02:00</OrderTimeStart>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Just the patty and the bun</OrderVerbalDscription>
+    <address>60 Derech Hebron, Jerusalem, Israel</address>
+    <Latitude>31.727024587532693</Latitude>
+    <Longitude>35.11670200735527</Longitude>
+    <OrdererFullName>Heather Green</OrdererFullName>
+    <OrdererPhoneNumber>0527395018</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:30:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1012</Id>
-    <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #13 - singlePatty</OrderVerbalDscription>
-    <address>Haifa, Street 22</address>
-    <Latitude>32.5390946513773</Latitude>
-    <Longitude>35.392594248060604</Longitude>
-    <OrdererFullName>Customer 13</OrdererFullName>
-    <OrdererPhoneNumber>0573288774</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:55:11.3839545+02:00</OrderTimeStart>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Triple patty, extra cheese</OrderVerbalDscription>
+    <address>101 Derech Hebron, Jerusalem, Israel</address>
+    <Latitude>31.708437603203517</Latitude>
+    <Longitude>35.11518335403372</Longitude>
+    <OrdererFullName>Paul Adams</OrdererFullName>
+    <OrdererPhoneNumber>0546112984</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:17:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1013</Id>
-    <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #14 - singlePatty</OrderVerbalDscription>
-    <address>Jerusalem, Street 45</address>
-    <Latitude>32.678005309420165</Latitude>
-    <Longitude>35.34309085824874</Longitude>
-    <OrdererFullName>Customer 14</OrdererFullName>
-    <OrdererPhoneNumber>0514686219</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:43:11.3958889+02:00</OrderTimeStart>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Blue cheese and caramelized onions</OrderVerbalDscription>
+    <address>25 Emek Refaim Street, Jerusalem, Israel</address>
+    <Latitude>31.746606113725427</Latitude>
+    <Longitude>35.103583580288955</Longitude>
+    <OrdererFullName>Tiffany Baker</OrdererFullName>
+    <OrdererPhoneNumber>0587843026</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:31:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1014</Id>
-    <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Order #15 - doublePatty</OrderVerbalDscription>
-    <address>Herzliya, Street 35</address>
-    <Latitude>32.147786649320274</Latitude>
-    <Longitude>35.49226728071578</Longitude>
-    <OrdererFullName>Customer 15</OrdererFullName>
-    <OrdererPhoneNumber>0589708165</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:31:11.4071546+02:00</OrderTimeStart>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>No tomato, add extra lettuce</OrderVerbalDscription>
+    <address>45 Emek Refaim Street, Jerusalem, Israel</address>
+    <Latitude>31.733986008602898</Latitude>
+    <Longitude>35.1041224652848</Longitude>
+    <OrdererFullName>Steven Nelson</OrdererFullName>
+    <OrdererPhoneNumber>0539651120</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:12:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1015</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #16 - Fries</OrderVerbalDscription>
-    <address>Jerusalem, Street 91</address>
-    <Latitude>32.162799931140945</Latitude>
-    <Longitude>35.351883927166554</Longitude>
-    <OrdererFullName>Customer 16</OrdererFullName>
-    <OrdererPhoneNumber>0566434097</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:27:11.4178325+02:00</OrderTimeStart>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Ketchup, mustard, and extra onions</OrderVerbalDscription>
+    <address>10 Nablus Road, Jerusalem, Israel</address>
+    <Latitude>31.72835310999829</Latitude>
+    <Longitude>35.14143452822107</Longitude>
+    <OrdererFullName>Kimberly Carter</OrdererFullName>
+    <OrdererPhoneNumber>0504783359</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:30:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1016</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #17 - singlePatty</OrderVerbalDscription>
-    <address>Ramat Gan, Street 42</address>
-    <Latitude>31.73819652817805</Latitude>
-    <Longitude>35.67445845221543</Longitude>
-    <OrdererFullName>Customer 17</OrdererFullName>
-    <OrdererPhoneNumber>0524969192</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:35:11.4288386+02:00</OrderTimeStart>
+    <OrderVerbalDscription>Guacamole and Swiss cheese</OrderVerbalDscription>
+    <address>4 Salah ad-Din Street, Jerusalem, Israel</address>
+    <Latitude>31.732381896074983</Latitude>
+    <Longitude>35.14276890602307</Longitude>
+    <OrdererFullName>Andrew Mitchell</OrdererFullName>
+    <OrdererPhoneNumber>0526027814</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:16:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1017</Id>
     <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Order #18 - doublePatty</OrderVerbalDscription>
-    <address>Ramat Gan, Street 87</address>
-    <Latitude>32.51151726887739</Latitude>
-    <Longitude>35.21187505833024</Longitude>
-    <OrdererFullName>Customer 18</OrdererFullName>
-    <OrdererPhoneNumber>0530554087</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:42:11.4386232+02:00</OrderTimeStart>
+    <OrderVerbalDscription>Plain, just meat and cheese</OrderVerbalDscription>
+    <address>30 Hanevi'im Street, Jerusalem, Israel</address>
+    <Latitude>31.746244134363593</Latitude>
+    <Longitude>35.112305596225994</Longitude>
+    <OrdererFullName>Amy Perez</OrdererFullName>
+    <OrdererPhoneNumber>0544590376</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:09:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1018</Id>
     <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Order #19 - doublePatty</OrderVerbalDscription>
-    <address>Tel Aviv, Street 50</address>
-    <Latitude>32.51183763089985</Latitude>
-    <Longitude>36.03766833959382</Longitude>
-    <OrdererFullName>Customer 19</OrdererFullName>
-    <OrdererPhoneNumber>0565212083</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:54:11.4492027+02:00</OrderTimeStart>
+    <OrderVerbalDscription>All sauces on the side</OrderVerbalDscription>
+    <address>55 Hanevi'im Street, Jerusalem, Israel</address>
+    <Latitude>31.747441105692292</Latitude>
+    <Longitude>35.139782308300816</Longitude>
+    <OrdererFullName>Ryan Roberts</OrdererFullName>
+    <OrdererPhoneNumber>0586241953</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:05:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1019</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #20 - singlePatty</OrderVerbalDscription>
-    <address>Haifa, Street 32</address>
-    <Latitude>32.39445575804405</Latitude>
-    <Longitude>35.36681152205959</Longitude>
-    <OrdererFullName>Customer 20</OrdererFullName>
-    <OrdererPhoneNumber>0569826870</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:05:11.4600497+02:00</OrderTimeStart>
+    <OrderVerbalDscription>No bun, lettuce wrap please</OrderVerbalDscription>
+    <address>5 Bezalel Street, Jerusalem, Israel</address>
+    <Latitude>31.719886972318278</Latitude>
+    <Longitude>35.149797545148154</Longitude>
+    <OrdererFullName>Angela Turner</OrdererFullName>
+    <OrdererPhoneNumber>0538805647</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:26:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1020</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #21 - Fries</OrderVerbalDscription>
-    <address>Jerusalem, Street 48</address>
-    <Latitude>32.69315449370466</Latitude>
-    <Longitude>35.293854327377346</Longitude>
-    <OrdererFullName>Customer 21</OrdererFullName>
-    <OrdererPhoneNumber>0565413950</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:20:11.4703797+02:00</OrderTimeStart>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Extra ketchup, no mustard</OrderVerbalDscription>
+    <address>18 Bezalel Street, Jerusalem, Israel</address>
+    <Latitude>31.73961996444909</Latitude>
+    <Longitude>35.100304655376554</Longitude>
+    <OrdererFullName>Daniel Hall</OrdererFullName>
+    <OrdererPhoneNumber>0506097918</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:30:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1021</Id>
-    <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #22 - singlePatty</OrderVerbalDscription>
-    <address>Tel Aviv, Street 63</address>
-    <Latitude>32.09962470348526</Latitude>
-    <Longitude>35.224697059356366</Longitude>
-    <OrdererFullName>Customer 22</OrdererFullName>
-    <OrdererPhoneNumber>0562789966</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:28:11.4808891+02:00</OrderTimeStart>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Medium rare, American cheese</OrderVerbalDscription>
+    <address>15 Ussishkin Street, Jerusalem, Israel</address>
+    <Latitude>31.700054889348486</Latitude>
+    <Longitude>35.13342255621154</Longitude>
+    <OrdererFullName>Michelle White</OrdererFullName>
+    <OrdererPhoneNumber>0543444921</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:22:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1022</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #23 - Fries</OrderVerbalDscription>
-    <address>Ramat Gan, Street 42</address>
-    <Latitude>31.737981701259848</Latitude>
-    <Longitude>35.72817880979627</Longitude>
-    <OrdererFullName>Customer 23</OrdererFullName>
-    <OrdererPhoneNumber>0513259864</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:26:11.4924674+02:00</OrderTimeStart>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Well done, cheddar, no pink</OrderVerbalDscription>
+    <address>22 Azza Street, Jerusalem, Israel</address>
+    <Latitude>31.749363403249973</Latitude>
+    <Longitude>35.116592016546704</Longitude>
+    <OrdererFullName>Anthony Thompson</OrdererFullName>
+    <OrdererPhoneNumber>0553934447</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:22:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1023</Id>
-    <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Order #24 - doublePatty</OrderVerbalDscription>
-    <address>Ramat Gan, Street 78</address>
-    <Latitude>31.869897303649736</Latitude>
-    <Longitude>35.81492090660998</Longitude>
-    <OrdererFullName>Customer 24</OrdererFullName>
-    <OrdererPhoneNumber>0543181974</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:03:11.5044335+02:00</OrderTimeStart>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Bacon, avocado, and ranch dressing</OrderVerbalDscription>
+    <address>42 Azza Street, Jerusalem, Israel</address>
+    <Latitude>31.708458559117606</Latitude>
+    <Longitude>35.11537389105827</Longitude>
+    <OrdererFullName>Laura Garcia</OrdererFullName>
+    <OrdererPhoneNumber>0544886183</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:17:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1024</Id>
-    <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Order #25 - doublePatty</OrderVerbalDscription>
-    <address>Haifa, Street 50</address>
-    <Latitude>32.080002374620314</Latitude>
-    <Longitude>36.07534076319579</Longitude>
-    <OrdererFullName>Customer 25</OrdererFullName>
-    <OrdererPhoneNumber>0577384246</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:02:11.5149604+02:00</OrderTimeStart>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Only mustard and relish</OrderVerbalDscription>
+    <address>10 Ramban Street, Jerusalem, Israel</address>
+    <Latitude>31.74126803921563</Latitude>
+    <Longitude>35.122620636688914</Longitude>
+    <OrdererFullName>Joshua Martinez</OrdererFullName>
+    <OrdererPhoneNumber>0588103390</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:47:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1025</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #26 - Fries</OrderVerbalDscription>
-    <address>Herzliya, Street 65</address>
-    <Latitude>32.276678625916055</Latitude>
-    <Longitude>35.55462121434896</Longitude>
-    <OrdererFullName>Customer 26</OrdererFullName>
-    <OrdererPhoneNumber>0561211940</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:09:11.5265304+02:00</OrderTimeStart>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>No pickles, extra tomato</OrderVerbalDscription>
+    <address>5 Keren Hayesod Street, Jerusalem, Israel</address>
+    <Latitude>31.71733856479225</Latitude>
+    <Longitude>35.125806622003424</Longitude>
+    <OrdererFullName>Sarah Davis</OrdererFullName>
+    <OrdererPhoneNumber>0538614620</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:41:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1026</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #27 - Fries</OrderVerbalDscription>
-    <address>Jerusalem, Street 34</address>
-    <Latitude>32.30595084169675</Latitude>
-    <Longitude>35.666961383175135</Longitude>
-    <OrdererFullName>Customer 27</OrdererFullName>
-    <OrdererPhoneNumber>0582247314</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:35:11.5375822+02:00</OrderTimeStart>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Pesto and provolone cheese</OrderVerbalDscription>
+    <address>20 Keren Hayesod Street, Jerusalem, Israel</address>
+    <Latitude>31.708847770883178</Latitude>
+    <Longitude>35.120848933883245</Longitude>
+    <OrdererFullName>Jose Miller</OrdererFullName>
+    <OrdererPhoneNumber>0551831445</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:01:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1027</Id>
-    <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #28 - singlePatty</OrderVerbalDscription>
-    <address>Jerusalem, Street 85</address>
-    <Latitude>32.64515456684424</Latitude>
-    <Longitude>35.27001997970591</Longitude>
-    <OrdererFullName>Customer 28</OrdererFullName>
-    <OrdererPhoneNumber>0579100251</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:23:11.5483512+02:00</OrderTimeStart>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Onion rings inside, extra BBQ</OrderVerbalDscription>
+    <address>40 Shivtei Israel Street, Jerusalem, Israel</address>
+    <Latitude>31.70906609432034</Latitude>
+    <Longitude>35.12948129648532</Longitude>
+    <OrdererFullName>Karen Rodriguez</OrdererFullName>
+    <OrdererPhoneNumber>0507156292</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:02:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1028</Id>
-    <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Order #29 - doublePatty</OrderVerbalDscription>
-    <address>Jerusalem, Street 78</address>
-    <Latitude>31.96634569087165</Latitude>
-    <Longitude>35.937292905645435</Longitude>
-    <OrdererFullName>Customer 29</OrdererFullName>
-    <OrdererPhoneNumber>0560908999</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:22:11.5592374+02:00</OrderTimeStart>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Spicy mayo and pepper jack cheese</OrderVerbalDscription>
+    <address>100 Shmuel HaNavi Street, Jerusalem, Israel</address>
+    <Latitude>31.726703635938335</Latitude>
+    <Longitude>35.10475259796913</Longitude>
+    <OrdererFullName>Scott Hernandez</OrdererFullName>
+    <OrdererPhoneNumber>0587128468</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:07:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1029</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #30 - Fries</OrderVerbalDscription>
-    <address>Herzliya, Street 71</address>
-    <Latitude>32.38043261902382</Latitude>
-    <Longitude>35.631550006302064</Longitude>
-    <OrdererFullName>Customer 30</OrdererFullName>
-    <OrdererPhoneNumber>0525727735</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:30:11.5697475+02:00</OrderTimeStart>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Just cheese, nothing else</OrderVerbalDscription>
+    <address>20 Bar Ilan Street, Jerusalem, Israel</address>
+    <Latitude>31.734524107094437</Latitude>
+    <Longitude>35.11139691213945</Longitude>
+    <OrdererFullName>Cynthia Lopez</OrdererFullName>
+    <OrdererPhoneNumber>0557680201</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:22:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1030</Id>
     <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Order #31 - doublePatty</OrderVerbalDscription>
-    <address>Jerusalem, Street 76</address>
-    <Latitude>31.80847924950909</Latitude>
-    <Longitude>36.09852576975294</Longitude>
-    <OrdererFullName>Customer 31</OrdererFullName>
-    <OrdererPhoneNumber>0543750108</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:35:11.5804913+02:00</OrderTimeStart>
+    <OrderVerbalDscription>Double patty, no bun</OrderVerbalDscription>
+    <address>30 Derech Beit Lechem, Jerusalem, Israel</address>
+    <Latitude>31.703558448321758</Latitude>
+    <Longitude>35.12609662640764</Longitude>
+    <OrdererFullName>Eric Gonzalez</OrdererFullName>
+    <OrdererPhoneNumber>0526620422</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:20:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1031</Id>
     <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Order #32 - doublePatty</OrderVerbalDscription>
-    <address>Ramat Gan, Street 13</address>
-    <Latitude>32.38450845565089</Latitude>
-    <Longitude>35.47985024630524</Longitude>
-    <OrdererFullName>Customer 32</OrdererFullName>
-    <OrdererPhoneNumber>0572989921</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:40:11.5911772+02:00</OrderTimeStart>
+    <OrderVerbalDscription>Lettuce, onion, pickle, no sauce</OrderVerbalDscription>
+    <address>12 HaPalmach Street, Jerusalem, Israel</address>
+    <Latitude>31.745568457588178</Latitude>
+    <Longitude>35.11763559616681</Longitude>
+    <OrdererFullName>Nancy Perez</OrdererFullName>
+    <OrdererPhoneNumber>0506020169</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:04:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1032</Id>
     <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Order #33 - doublePatty</OrderVerbalDscription>
-    <address>Haifa, Street 57</address>
-    <Latitude>32.68654368001825</Latitude>
-    <Longitude>35.7924216333911</Longitude>
-    <OrdererFullName>Customer 33</OrdererFullName>
-    <OrdererPhoneNumber>0548109635</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:37:11.6019633+02:00</OrderTimeStart>
+    <OrderVerbalDscription>Buffalo sauce and blue cheese dressing</OrderVerbalDscription>
+    <address>44 HaPalmach Street, Jerusalem, Israel</address>
+    <Latitude>31.742467112073857</Latitude>
+    <Longitude>35.129162072209915</Longitude>
+    <OrdererFullName>Stephen Sanchez</OrdererFullName>
+    <OrdererPhoneNumber>0589996938</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:07:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1033</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #34 - Fries</OrderVerbalDscription>
-    <address>Jerusalem, Street 75</address>
-    <Latitude>32.19151853093698</Latitude>
-    <Longitude>35.85586060182418</Longitude>
-    <OrdererFullName>Customer 34</OrdererFullName>
-    <OrdererPhoneNumber>0563118619</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:09:11.6125824+02:00</OrderTimeStart>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Pineapple and teriyaki sauce</OrderVerbalDscription>
+    <address>25 Herzl Boulevard, Jerusalem, Israel</address>
+    <Latitude>31.72630768206238</Latitude>
+    <Longitude>35.12649897277201</Longitude>
+    <OrdererFullName>Donna Ramirez</OrdererFullName>
+    <OrdererPhoneNumber>0534491085</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:16:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1034</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #35 - singlePatty</OrderVerbalDscription>
-    <address>Herzliya, Street 40</address>
-    <Latitude>32.00818426002268</Latitude>
-    <Longitude>35.4636383063613</Longitude>
-    <OrdererFullName>Customer 35</OrdererFullName>
-    <OrdererPhoneNumber>0576526546</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:37:11.6240358+02:00</OrderTimeStart>
+    <OrderVerbalDscription>Just bacon, lots of it</OrderVerbalDscription>
+    <address>100 Herzל Boulevard, Jerusalem, Israel</address>
+    <Latitude>31.702640887750103</Latitude>
+    <Longitude>35.13607234494672</Longitude>
+    <OrdererFullName>Gregory Flores</OrdererFullName>
+    <OrdererPhoneNumber>0542695801</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:14:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1035</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #36 - Fries</OrderVerbalDscription>
-    <address>Ramat Gan, Street 60</address>
-    <Latitude>32.65430228765136</Latitude>
-    <Longitude>35.249969553394706</Longitude>
-    <OrdererFullName>Customer 36</OrdererFullName>
-    <OrdererPhoneNumber>0533486094</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:23:11.6351287+02:00</OrderTimeStart>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>No meat, just the bun and veggies</OrderVerbalDscription>
+    <address>160 Herzל Boulevard, Jerusalem, Israel</address>
+    <Latitude>31.703390640584676</Latitude>
+    <Longitude>35.104831905209714</Longitude>
+    <OrdererFullName>Brenda Gomez</OrdererFullName>
+    <OrdererPhoneNumber>0545851820</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:18:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1036</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #37 - Fries</OrderVerbalDscription>
-    <address>Ramat Gan, Street 32</address>
-    <Latitude>32.23081196091758</Latitude>
-    <Longitude>35.47837151416197</Longitude>
-    <OrdererFullName>Customer 37</OrdererFullName>
-    <OrdererPhoneNumber>0539408330</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:04:11.6460111+02:00</OrderTimeStart>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Tomatoes, onions, and lots of pepper</OrderVerbalDscription>
+    <address>10 Ruppin Road, Jerusalem, Israel</address>
+    <Latitude>31.735042734164253</Latitude>
+    <Longitude>35.14455672547768</Longitude>
+    <OrdererFullName>Justin Diaz</OrdererFullName>
+    <OrdererPhoneNumber>0556153019</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:33:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1037</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #38 - Fries</OrderVerbalDscription>
-    <address>Ramat Gan, Street 56</address>
-    <Latitude>32.23589374996497</Latitude>
-    <Longitude>35.582918827039435</Longitude>
-    <OrdererFullName>Customer 38</OrdererFullName>
-    <OrdererPhoneNumber>0545008647</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:10:11.6568809+02:00</OrderTimeStart>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Fries inside the burger</OrderVerbalDscription>
+    <address>1 Kaplan Street, Jerusalem, Israel</address>
+    <Latitude>31.73669754582823</Latitude>
+    <Longitude>35.11362671545196</Longitude>
+    <OrdererFullName>Pamela Reyes</OrdererFullName>
+    <OrdererPhoneNumber>0586639200</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:03:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1038</Id>
     <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Order #39 - doublePatty</OrderVerbalDscription>
-    <address>Herzliya, Street 20</address>
-    <Latitude>31.931714717297012</Latitude>
-    <Longitude>35.91658699752525</Longitude>
-    <OrdererFullName>Customer 39</OrdererFullName>
-    <OrdererPhoneNumber>0583632060</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:54:11.6680065+02:00</OrderTimeStart>
+    <OrderVerbalDscription>Ranch and bacon, no vegetables</OrderVerbalDscription>
+    <address>50 Pierre Koenig Street, Jerusalem, Israel</address>
+    <Latitude>31.740380345803217</Latitude>
+    <Longitude>35.1269118415428</Longitude>
+    <OrdererFullName>Patrick Morales</OrdererFullName>
+    <OrdererPhoneNumber>0555023118</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:00:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1039</Id>
     <OrderType>doublePatty</OrderType>
-    <OrderVerbalDscription>Order #40 - doublePatty</OrderVerbalDscription>
-    <address>Tel Aviv, Street 73</address>
-    <Latitude>32.00698444672669</Latitude>
-    <Longitude>36.01235939429988</Longitude>
-    <OrdererFullName>Customer 40</OrdererFullName>
-    <OrdererPhoneNumber>0593114099</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:38:11.6787509+02:00</OrderTimeStart>
+    <OrderVerbalDscription>Only lettuce and cheese</OrderVerbalDscription>
+    <address>10 Yad Harutzim Street, Jerusalem, Israel</address>
+    <Latitude>31.724056264741918</Latitude>
+    <Longitude>35.12518995889703</Longitude>
+    <OrdererFullName>Sandra Jimenez</OrdererFullName>
+    <OrdererPhoneNumber>0535940795</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:12:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1040</Id>
-    <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #41 - singlePatty</OrderVerbalDscription>
-    <address>Tel Aviv, Street 52</address>
-    <Latitude>32.587293041381336</Latitude>
-    <Longitude>35.925523028862266</Longitude>
-    <OrdererFullName>Customer 41</OrdererFullName>
-    <OrdererPhoneNumber>0535249697</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:15:11.6898895+02:00</OrderTimeStart>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Extra rare, just sear it</OrderVerbalDscription>
+    <address>1 Jaffa Road, Jerusalem, Israel</address>
+    <Latitude>31.727497070879874</Latitude>
+    <Longitude>35.12004590357501</Longitude>
+    <OrdererFullName>Brandon Torres</OrdererFullName>
+    <OrdererPhoneNumber>0552107699</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:40:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1041</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #42 - Fries</OrderVerbalDscription>
-    <address>Haifa, Street 22</address>
-    <Latitude>32.34147148082035</Latitude>
-    <Longitude>35.53201104091089</Longitude>
-    <OrdererFullName>Customer 42</OrdererFullName>
-    <OrdererPhoneNumber>0557674715</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:45:11.7009027+02:00</OrderTimeStart>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>Mayo and mustard mix</OrderVerbalDscription>
+    <address>100 Jaffa Road, Jerusalem, Israel</address>
+    <Latitude>31.74138649460639</Latitude>
+    <Longitude>35.14709512827519</Longitude>
+    <OrdererFullName>Debra Cruz</OrdererFullName>
+    <OrdererPhoneNumber>0524555886</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:25:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1042</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #43 - Fries</OrderVerbalDscription>
-    <address>Haifa, Street 91</address>
-    <Latitude>32.03782329542943</Latitude>
-    <Longitude>35.506032304124005</Longitude>
-    <OrdererFullName>Customer 43</OrdererFullName>
-    <OrdererPhoneNumber>0521150157</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:09:11.7121726+02:00</OrderTimeStart>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Swiss cheese, hold the mushrooms</OrderVerbalDscription>
+    <address>212 Jaffa Road, Jerusalem, Israel</address>
+    <Latitude>31.727290477589595</Latitude>
+    <Longitude>35.11606248815686</Longitude>
+    <OrdererFullName>Gary Ortiz</OrdererFullName>
+    <OrdererPhoneNumber>0525588916</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:23:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1043</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #44 - singlePatty</OrderVerbalDscription>
-    <address>Jerusalem, Street 31</address>
-    <Latitude>31.97860610491535</Latitude>
-    <Longitude>35.79284547631253</Longitude>
-    <OrdererFullName>Customer 44</OrdererFullName>
-    <OrdererPhoneNumber>0533797536</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:56:11.7237322+02:00</OrderTimeStart>
+    <OrderVerbalDscription>Double onion, raw and grilled</OrderVerbalDscription>
+    <address>15 King George Street, Jerusalem, Israel</address>
+    <Latitude>31.71624436208807</Latitude>
+    <Longitude>35.11607000056954</Longitude>
+    <OrdererFullName>Sharon Mendoza</OrdererFullName>
+    <OrdererPhoneNumber>0524387429</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:12:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1044</Id>
-    <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #45 - singlePatty</OrderVerbalDscription>
-    <address>Haifa, Street 22</address>
-    <Latitude>31.798407951508562</Latitude>
-    <Longitude>35.150118419826335</Longitude>
-    <OrdererFullName>Customer 45</OrdererFullName>
-    <OrdererPhoneNumber>0551678329</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:15:11.7357086+02:00</OrderTimeStart>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>No sauces, just salt and pepper</OrderVerbalDscription>
+    <address>30 King George Street, Jerusalem, Israel</address>
+    <Latitude>31.71780847630914</Latitude>
+    <Longitude>35.121382022687214</Longitude>
+    <OrdererFullName>Samuel Castillo</OrdererFullName>
+    <OrdererPhoneNumber>0525163339</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:05:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1045</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #46 - singlePatty</OrderVerbalDscription>
-    <address>Herzliya, Street 70</address>
-    <Latitude>31.706755577806593</Latitude>
-    <Longitude>35.707498436019236</Longitude>
-    <OrdererFullName>Customer 46</OrdererFullName>
-    <OrdererPhoneNumber>0554865395</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:25:11.7485061+02:00</OrderTimeStart>
+    <OrderVerbalDscription>A1 sauce and crispy onions</OrderVerbalDscription>
+    <address>10 Ben Yehuda Street, Jerusalem, Israel</address>
+    <Latitude>31.739009553826076</Latitude>
+    <Longitude>35.11723951417703</Longitude>
+    <OrdererFullName>Ruth Vargas</OrdererFullName>
+    <OrdererPhoneNumber>0501446948</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:38:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1046</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #47 - Fries</OrderVerbalDscription>
-    <address>Ramat Gan, Street 97</address>
-    <Latitude>32.03595500107915</Latitude>
-    <Longitude>35.17830749900742</Longitude>
-    <OrdererFullName>Customer 47</OrdererFullName>
-    <OrdererPhoneNumber>0558031805</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:04:11.7597175+02:00</OrderTimeStart>
+    <OrderType>singlePatty</OrderType>
+    <OrderVerbalDscription>American cheese, ketchup only</OrderVerbalDscription>
+    <address>25 Ben Yehuda Street, Jerusalem, Israel</address>
+    <Latitude>31.748557563940185</Latitude>
+    <Longitude>35.140228670820605</Longitude>
+    <OrdererFullName>Edward Ruiz</OrdererFullName>
+    <OrdererPhoneNumber>0508209681</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:04:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1047</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #48 - singlePatty</OrderVerbalDscription>
-    <address>Haifa, Street 44</address>
-    <Latitude>31.972272439997212</Latitude>
-    <Longitude>35.32776111032667</Longitude>
-    <OrdererFullName>Customer 48</OrdererFullName>
-    <OrdererPhoneNumber>0551409684</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:41:11.7727424+02:00</OrderTimeStart>
+    <OrderVerbalDscription>Gluten-free bun, no dairy</OrderVerbalDscription>
+    <address>5 Agrippas Street, Jerusalem, Israel</address>
+    <Latitude>31.704014895362707</Latitude>
+    <Longitude>35.10524664944437</Longitude>
+    <OrdererFullName>Maria Gutierrez</OrdererFullName>
+    <OrdererPhoneNumber>0556248636</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:19:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1048</Id>
     <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Order #49 - singlePatty</OrderVerbalDscription>
-    <address>Jerusalem, Street 73</address>
-    <Latitude>32.2828490017985</Latitude>
-    <Longitude>35.35802197384145</Longitude>
-    <OrdererFullName>Customer 49</OrdererFullName>
-    <OrdererPhoneNumber>0567931292</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T22:32:11.7853575+02:00</OrderTimeStart>
+    <OrderVerbalDscription>All the veggies, extra hot peppers</OrderVerbalDscription>
+    <address>40 Agrippas Street, Jerusalem, Israel</address>
+    <Latitude>31.726400904696273</Latitude>
+    <Longitude>35.12031035925009</Longitude>
+    <OrdererFullName>Jeffrey Chavez</OrdererFullName>
+    <OrdererPhoneNumber>0531166964</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:44:58.0311237+02:00</OrderTimeStart>
   </Order>
   <Order>
     <Id>1049</Id>
-    <OrderType>Fries</OrderType>
-    <OrderVerbalDscription>Order #50 - Fries</OrderVerbalDscription>
-    <address>Haifa, Street 6</address>
-    <Latitude>32.3035940242917</Latitude>
-    <Longitude>35.928867418042</Longitude>
-    <OrdererFullName>Customer 50</OrdererFullName>
-    <OrdererPhoneNumber>0562737339</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-17T21:37:11.7971828+02:00</OrderTimeStart>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Garlic aioli and grilled onions</OrderVerbalDscription>
+    <address>12 King David Street, Jerusalem, Israel</address>
+    <Latitude>31.714601781791124</Latitude>
+    <Longitude>35.103279707959835</Longitude>
+    <OrdererFullName>Rebecca Alvarez</OrdererFullName>
+    <OrdererPhoneNumber>0543050980</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-19T20:15:58.0311237+02:00</OrderTimeStart>
   </Order>
 </ArrayOfOrder>

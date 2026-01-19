@@ -1,11 +1,12 @@
 ﻿namespace Dal;
 
+using DalApi;
+using DO;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Xml.Linq;
-using DalApi;
-using DO;
 
 internal class CourierImplementation : ICourier
 {
@@ -37,6 +38,8 @@ internal class CourierImplementation : ICourier
         OrderTypeVehcile: Enum.Parse<TransportType>((string?)e.Element("OrderType") ?? "Foot")
     );
 
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void Create(Courier item)
     {
         var root = Root();
@@ -46,21 +49,27 @@ internal class CourierImplementation : ICourier
         XMLTools.SaveListToXMLElement(root, FileName);
     }
 
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public Courier? Read(int id)
     {
         var e = Root().Elements("Courier").FirstOrDefault(x => (int?)x.Element("Id") == id);
         return e is null ? null : Parse(e);
     }
 
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public Courier? Read(Func<Courier, bool> filter) =>
         Root().Elements("Courier").Select(Parse).FirstOrDefault(filter);
 
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public IEnumerable<Courier> ReadAll(Func<Courier, bool>? filter = null)
     {
         var all = Root().Elements("Courier").Select(Parse);
         return filter is null ? all : all.Where(filter);
     }
 
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void Update(Courier item)
     {
         var root = Root();
@@ -71,6 +80,8 @@ internal class CourierImplementation : ICourier
         XMLTools.SaveListToXMLElement(root, FileName);
     }
 
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void Delete(int id)
     {
         var root = Root();
@@ -80,6 +91,8 @@ internal class CourierImplementation : ICourier
         XMLTools.SaveListToXMLElement(root, FileName);
     }
 
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void DeleteAll()
     {
         XMLTools.SaveListToXMLElement(new XElement("ArrayOfCourier"), FileName);

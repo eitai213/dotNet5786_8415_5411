@@ -41,6 +41,10 @@ public interface IAdmin
     void SetConfig(BO.Config config);
 
 
+    void startSimulator(int interval); //stage 7
+    void stopSimulator(); //stage 7
+
+
     #region Stage 5
     void AddConfigObserver(Action configObserver);
     void RemoveConfigObserver(Action configObserver);

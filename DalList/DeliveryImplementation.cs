@@ -2,9 +2,12 @@
 using DalApi;
 using DO;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 
 internal class DeliveryImplementation : IDelivery
 {
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void Create(Delivery item)
     {
         // Use the 'with' expression to create a new Delivery with a new Id.
@@ -21,6 +24,7 @@ internal class DeliveryImplementation : IDelivery
         DataSource.Deliverys.Add(updateItem);
     }
 
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void Delete(int id)
     {
         bool deliveryExist = DataSource.Deliverys.Any(deliver => deliver.Id == id);
@@ -28,7 +32,7 @@ internal class DeliveryImplementation : IDelivery
         {
             throw new DalDoesNotExistException($"Deliver with ID={id} does Not exist");
         }
-        for ( int i=0; i < DataSource.Deliverys.Count -1; i++)
+        for (int i = 0; i < DataSource.Deliverys.Count - 1; i++)
         {
             if (DataSource.Deliverys[i].Id == id)
             {
@@ -36,25 +40,34 @@ internal class DeliveryImplementation : IDelivery
             }
         }
     }
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void DeleteAll()
     {
-        for(int i = 0; i < DataSource.Deliverys.Count -1; i++)
+        for (int i = 0; i < DataSource.Deliverys.Count - 1; i++)
         {
             DataSource.Deliverys.RemoveAt(i);
         }
     }
 
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public Delivery? Read(Func<Delivery, bool> filter)
     {
         return DataSource.Deliverys.FirstOrDefault(filter);   // מחזיר את האובייקט הראשון שמחזיר אמת בפונקציית הפילטר<. ואם אין כזה מחזיר נאל
 
     }
+
+
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public Delivery? Read(int id)
     {
 
         return DataSource.Deliverys.FirstOrDefault(o => o.Id == id);
     }
 
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public IEnumerable<Delivery> ReadAll(Func<Delivery, bool>? filter = null) //stage 2
     {
         if (filter == null)
@@ -67,6 +80,7 @@ internal class DeliveryImplementation : IDelivery
         }
     }
 
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void Update(Delivery item)
     {
         bool deliveryExist = DataSource.Deliverys.Any(deliver => deliver.Id == item.Id);
