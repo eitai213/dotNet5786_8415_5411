@@ -34,12 +34,12 @@ public partial class CourierHistoryWindow : Window
     }
 
 
-    private void RefreshHistory(BO.OrderStatus? filter = null)
+    private async void RefreshHistory(BO.OrderStatus? filter = null)
     {
         try
         {
             // קריאה למתודה החדשה ב-BL
-            HistoryList = _bl.Order.GetClosedDeliveries(_courierId, _courierId, SelectedStatusFilterInComboBox);
+            HistoryList = await _bl.Order.GetClosedDeliveries(_courierId, _courierId, SelectedStatusFilterInComboBox);
         }
         catch (Exception ex)
         {

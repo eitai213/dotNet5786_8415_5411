@@ -1,6 +1,7 @@
 ﻿using PL.CourierDashboard;
 using System.Windows;
 using System.Windows.Threading;
+using PL.Helpers;
 
 namespace PL.CourierDashboard // חייב להיות תואם ל-x:Class ב-XAML
 {
@@ -10,6 +11,9 @@ namespace PL.CourierDashboard // חייב להיות תואם ל-x:Class ב-XAML
         private static readonly BlApi.IBl s_bl = BlApi.Factory.Get;
         private readonly int _courierId;
         private readonly int _managerId;
+
+        // Observer mutex to throttle and serialize courier refresh requests
+        private readonly ObserverMutex _courierMutex = new();
 
         #region Dependency Properties
         // תכונת תלות עבור השליח - מאפשרת עדכון אוטומטי של ה-UI
@@ -56,10 +60,22 @@ namespace PL.CourierDashboard // חייב להיות תואם ל-x:Class ב-XAML
         /// <summary>
         /// מתודת ה-Callback שתיקרא על ידי ה-BL בכל פעם שיש עדכון לשליח
         /// </summary>
-        private void CourierObserverAction()
+        private async void CourierObserverAction()
         {
-            // חובה להשתמש ב-Dispatcher כי העדכון מגיע מתהליכון אחר
-            Dispatcher.Invoke(() => refreshCourierData());
+            if (_courierMutex.CheckAndSetLoadInProgressOrRestartRequired()) return;
+
+            await Dispatcher.BeginInvoke(new System.Func<System.Threading.Tasks.Task>(async () =>
+            {
+                try
+                {
+                    refreshCourierData();
+                }
+                finally
+                {
+                    if (await _courierMutex.UnsetLoadInProgressAndCheckRestartRequested())
+                        CourierObserverAction();
+                }
+            })).Task;
         }
 
         /// <summary>
@@ -85,6 +101,12 @@ namespace PL.CourierDashboard // חייב להיות תואם ל-x:Class ב-XAML
         private void OpenSelectOrder_Click(object sender, RoutedEventArgs e)
         {
             // פתיחת חלון בחירת הזמנה חדשה
+
+            if(CurrentCourier.IsActive == false)
+            {
+                MessageBox.Show("Your employment is inactive. You cannot accept new orders.", "Inactive Courier", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
             new SelectOrderWindow(_courierId).Show();
         }
 

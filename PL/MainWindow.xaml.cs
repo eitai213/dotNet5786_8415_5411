@@ -4,12 +4,18 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
 using BO;
+using PL.Helpers;
 
 namespace PL
 {
     public partial class MainWindow : Window
     {
         private readonly BlApi.IBl _bl = BlApi.Factory.Get;
+
+        // Dedicated observer mutexes to keep UI updates thread-safe and throttled
+        private readonly ObserverMutex _clockMutex = new();
+        private readonly ObserverMutex _configMutex = new();
+        private readonly ObserverMutex _orderSummaryMutex = new();
 
         public MainWindow()
         {
@@ -28,6 +34,13 @@ namespace PL
             Configuration = _bl.Admin.GetConfig();
 
             // 3) register observers through Admin interface
+
+
+            // רישום ה-MainWindow כמאזין לעדכונים
+            _bl.Order.AddObserver(orderSummaryObserver);
+
+            // טעינה ראשונית של הנתונים
+            RefreshOrderSummary();
 
             try
             {
@@ -80,7 +93,7 @@ namespace PL
         private void BtnCouriers_Click(object sender, RoutedEventArgs e)
         {
             var win = new Courier.CourierListWindow();
-            win.ShowDialog();
+            win.Show();
         }
 
         private void BtnOrders_Click(object sender, RoutedEventArgs e)
@@ -199,6 +212,34 @@ namespace PL
 
         // --- Reset / Initialize DB handlers ---
 
+
+
+
+        private void BtnSimulator_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (!IsSimulatorRunning)
+                {
+                    // הפעלה
+                    _bl.Admin.startSimulator(Interval);
+                    IsSimulatorRunning = true;
+                }
+                else
+                {
+                    // עצירה
+                    _bl.Admin.stopSimulator();
+                    IsSimulatorRunning = false;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Simulator Error: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                IsSimulatorRunning = false;
+            }
+        }
+
+
         private void BtnResetDB_Click(object sender, RoutedEventArgs e)
         {
 
@@ -278,28 +319,73 @@ namespace PL
             }
         }
 
-        private void clockObserver()
+        private async void orderSummaryObserver()
         {
-            CurrentTime = _bl.Admin.GetClock();
+            if (_orderSummaryMutex.CheckAndSetLoadInProgressOrRestartRequired()) return;
+
+            await Dispatcher.BeginInvoke(new Func<System.Threading.Tasks.Task>(async () =>
+            {
+                try
+                {
+                    RefreshOrderSummary();
+                }
+                finally
+                {
+                    if (await _orderSummaryMutex.UnsetLoadInProgressAndCheckRestartRequested())
+                        orderSummaryObserver();
+                }
+            })).Task;
         }
 
-        private void configObserver()
+        private async void clockObserver()
         {
-            Configuration = _bl.Admin.GetConfig();
+            if (_clockMutex.CheckAndSetLoadInProgressOrRestartRequired()) return;
+
+            await Dispatcher.BeginInvoke(new Func<System.Threading.Tasks.Task>(async () =>
+            {
+                try
+                {
+                    CurrentTime = _bl.Admin.GetClock();
+                }
+                finally
+                {
+                    if (await _clockMutex.UnsetLoadInProgressAndCheckRestartRequested())
+                        clockObserver();
+                }
+            })).Task;
+        }
+
+        private async void configObserver()
+        {
+            if (_configMutex.CheckAndSetLoadInProgressOrRestartRequired()) return;
+
+            await Dispatcher.BeginInvoke(new Func<System.Threading.Tasks.Task>(async () =>
+            {
+                try
+                {
+                    Configuration = _bl.Admin.GetConfig();
+                }
+                finally
+                {
+                    if (await _configMutex.UnsetLoadInProgressAndCheckRestartRequested())
+                        configObserver();
+                }
+            })).Task;
         }
 
         // מתודה זו תופעל ברגע שהמשתמש לוחץ על ה-X או סוגר את החלון
         private void Window_Closed(object sender, EventArgs e)
         {
-            // הסרת הרישום מהשעון - מפסיקים להאזין לשינויי זמן
+            // סגירה מסודרת של הסימולטור אם הוא רץ
+            if (IsSimulatorRunning)
+            {
+                _bl.Admin.stopSimulator();
+            }
+
             _bl.Admin.RemoveClockObserver(clockObserver);
-
-            // הסרת הרישום מהקונפיגורציה - מפסיקים להאזין לשינויי הגדרות
             _bl.Admin.RemoveConfigObserver(configObserver);
+            _bl.Order.RemoveObserver(orderSummaryObserver);
         }
-
-
-
 
 
 
@@ -354,6 +440,38 @@ namespace PL
         public static readonly DependencyProperty CustomerRefusedOrdersProperty =
             DependencyProperty.Register(nameof(CustomerRefusedOrders), typeof(int), typeof(MainWindow));
 
+
+
+        public int LateOrders // Property חדש לסיכום המנהל
+        {
+            get => (int)GetValue(LateOrdersProperty);
+            set => SetValue(LateOrdersProperty, value);
+        }
+        public static readonly DependencyProperty LateOrdersProperty =
+            DependencyProperty.Register(nameof(LateOrders), typeof(int), typeof(MainWindow));
+
+        // קצב התקדמות השעון (בדקות)
+        public int Interval
+        {
+            get { return (int)GetValue(IntervalProperty); }
+            set { SetValue(IntervalProperty, value); }
+        }
+        public static readonly DependencyProperty IntervalProperty =
+            DependencyProperty.Register("Interval", typeof(int), typeof(MainWindow), new PropertyMetadata(1));
+
+        // דגל המסמן אם הסימולטור רץ
+        public bool IsSimulatorRunning
+        {
+            get { return (bool)GetValue(IsSimulatorRunningProperty); }
+            set { SetValue(IsSimulatorRunningProperty, value); }
+        }
+        public static readonly DependencyProperty IsSimulatorRunningProperty =
+            DependencyProperty.Register("IsSimulatorRunning", typeof(bool), typeof(MainWindow), new PropertyMetadata(false));
+
+
+
+
+
         // === פונקציה שמעדכנת את הנתונים ===
         private void RefreshOrderSummary()
         {
@@ -380,6 +498,10 @@ namespace PL
 
     }
 }
+
+
+
+
 
 
 

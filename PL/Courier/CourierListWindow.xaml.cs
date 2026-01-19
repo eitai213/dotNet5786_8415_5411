@@ -6,6 +6,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using PL.Helpers;
 
 namespace PL.Courier
 {
@@ -13,6 +14,9 @@ namespace PL.Courier
     {
         private static readonly IBl s_bl = BlApi.Factory.Get;
         private readonly int _managerId;
+
+        // Observer mutex to throttle and serialize list refresh requests
+        private readonly ObserverMutex _listMutex = new();
 
         public CourierListWindow()
         {
@@ -118,7 +122,23 @@ namespace PL.Courier
 
         // ---------------- Observer ----------------
 
-        private void listObserver() => Dispatcher.Invoke(RefreshList);
+        private async void listObserver()
+        {
+            if (_listMutex.CheckAndSetLoadInProgressOrRestartRequired()) return;
+
+            await Dispatcher.BeginInvoke(new System.Func<System.Threading.Tasks.Task>(async () =>
+            {
+                try
+                {
+                    RefreshList();
+                }
+                finally
+                {
+                    if (await _listMutex.UnsetLoadInProgressAndCheckRestartRequested())
+                        listObserver();
+                }
+            })).Task;
+        }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {

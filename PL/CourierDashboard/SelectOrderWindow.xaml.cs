@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using BO;
+using PL.Helpers;
 
 namespace PL.CourierDashboard
 {
@@ -11,6 +12,9 @@ namespace PL.CourierDashboard
         private static readonly BlApi.IBl s_bl = BlApi.Factory.Get;
         private readonly int _courierId;
         private readonly int _managerId = s_bl.Admin.GetConfig().BossId;
+
+        // Observer mutex to throttle and serialize refresh requests
+        private readonly ObserverMutex _refreshMutex = new();
 
         // תכונת תלות לרשימת ההזמנות הפתוחות
         public IEnumerable<BO.OpenOrderInList> OpenOrdersList
@@ -39,17 +43,32 @@ namespace PL.CourierDashboard
         }
 
         // טעינת ההזמנות שמתאימות לשליח (לפי מרחק וסטטוס OPEN)
-        private void refreshList()
+        private async void refreshList()
         {
-            try
+            if (_refreshMutex.CheckAndSetLoadInProgressOrRestartRequired()) return;
+
+            await Dispatcher.BeginInvoke(new Func<System.Threading.Tasks.Task>(async () =>
             {
-                // קריאה למתודה שמחזירה רק הזמנות פתוחות המתאימות למרחק של השליח
-                OpenOrdersList = s_bl.Order.GetOpenOrders(_courierId, _courierId,OrderStatus.Open,OrderStatus.Open);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message, "Error loading orders", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
+                try
+                {
+                    try
+                    {
+                        // קריאה למתודה שמחזירה רק הזמנות פתוחות המתאימות למרחק של השליח
+                        OpenOrdersList = await s_bl.Order.GetOpenOrders(_courierId, _courierId, OrderStatus.Open, OrderStatus.Open);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(ex.Message, "Error loading orders", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+                finally
+                {
+                    if (await _refreshMutex.UnsetLoadInProgressAndCheckRestartRequested())
+                    {
+                        refreshList();
+                    }
+                }
+            })).Task;
         }
 
         private void CollectOrder_Click(object sender, RoutedEventArgs e)

@@ -19,13 +19,13 @@ public interface IOrder : IObservable //stage 5 הרחבת ממשק
 
     /// <summary>
     /// מחזירה רשימת הזמנות בהתאם לסינון ולמיון המבוקשים.
-    /// בשימוש במסך "ניהול הזמנות".
+    /// בשימוש במסך "ניהול הזמנות".    
     /// </summary>
     /// <param name="requesterId">ת"ז של המשתמש המבקש (מנהל בלבד).</param>
     /// <param name="filterBy">שדה לסינון (nullable).</param>
     /// <param name="filterValue">ערך לסינון (nullable).</param>
     /// <param name="sortBy">שדה למיון (nullable).</param>
-    /// <returns> זה מה ההזמנה מכילהBurgerOrderType.</returns>
+    /// <returns>אוסף של BO.OrderInList.</returns>
     IEnumerable<BO.OrderInList> GetOrders(int requesterId, BO.OrderStatus? filterBy = null, object? filterValue = null, BO.OrderStatus? sortBy = null);
 
     /// <summary>
@@ -41,14 +41,14 @@ public interface IOrder : IObservable //stage 5 הרחבת ממשק
     /// </summary>
     /// <param name="requesterId">ת"ז של המשתמש המבקש.</param>
     /// <param name="order">אובייקט קיים לעדכון מטיפוס BO.Order.</param>
-    void UpdateOrder(int requesterId, BO.Order order);
+    Task UpdateOrder(int requesterId, BO.Order order);
 
     /// <summary>
     /// מוסיפה הזמנה חדשה למערכת.
     /// </summary>
     /// <param name="requesterId">ת"ז של המשתמש המבקש (מנהל בלבד).</param>
     /// <param name="order">אובייקט חדש להוספה מטיפוס BO.Order.</param>
-    void AddOrder(int requesterId, BO.Order order);
+    Task AddOrder(int requesterId, BO.Order order);
 
     /// <summary>
     /// מבטלת הזמנה (על ידי מנהל או שליח בהתאם לסטטוס).
@@ -71,38 +71,34 @@ public interface IOrder : IObservable //stage 5 הרחבת ממשק
     /// <param name="requesterId">ת"ז של המשתמש המבקש.</param>
     /// <param name="courierId">ת"ז של השליח שבוחר לטפל.</param>
     /// <param name="orderId">מזהה ההזמנה הנבחרת.</param>
-    void AssignOrderToCourier(int requesterId, int courierId, int orderId);
+    Task AssignOrderToCourier(int requesterId, int courierId, int orderId);
 
     /// <summary>
-    /// מחזירה רשימת הזמנות סגורות של שליח מסוים.
-    /// בשימוש במסך "היסטוריית משלוחים של שליח".
+    /// מחזירה רשימת הזמנות סגורות של שליח מסוים (אסינכרוני).
+    /// בשימוש במסך "היסטוריית משלוחים של שליח".    
     /// </summary>
     /// <param name="requesterId">ת"ז של המשתמש המבקש.</param>
     /// <param name="courierId">ת"ז של השליח שעבורו רוצים את ההיסטוריה.</param>
     /// <param name="filterBy">סינון לפי סוג הזמנה (nullable).</param>
     /// <param name="sortBy">מיון לפי שדה נבחר (nullable).</param>
     /// <returns>אוסף ממוין של BO.ClosedDeliveryInList.</returns>
-    IEnumerable<BO.ClosedDeliveryInList> GetClosedDeliveries(int requesterId, int courierId, BO.OrderStatus? filterBy = null, BO.OrderStatus? sortBy = null);
+    Task<IEnumerable<BO.ClosedDeliveryInList>> GetClosedDeliveries(int requesterId, int courierId, BO.OrderStatus? filterBy = null, BO.OrderStatus? sortBy = null);
 
     /// <summary>
-    /// מחזירה רשימת הזמנות פתוחות המתאימות לשליח מסוים לבחירה.
-    /// בשימוש במסך "בחירת הזמנה לטיפול".
+    /// מחזירה רשימת הזמנות פתוחות המתאימות לשליח מסוים לבחירה (אסינכרוני).
+    /// בשימוש במסך "בחירת הזמנה לטיפול".    
     /// </summary>
     /// <param name="requesterId">ת"ז של המשתמש המבקש (שליח).</param>
     /// <param name="courierId">ת"ז של השליח שעבורו מחזירים את ההזמנות.</param>
     /// <param name="filterBy">סינון לפי סוג הזמנה (nullable).</param>
     /// <param name="sortBy">מיון לפי שדה נבחר (nullable).</param>
     /// <returns>אוסף של BO.OpenOrderInList – הזמנות פתוחות רלוונטיות לשליח.</returns>
-    IEnumerable<BO.OpenOrderInList> GetOpenOrders(int requesterId, int courierId, BO.OrderStatus? filterBy = null, BO.OrderStatus? sortBy = null);
+    Task<IEnumerable<BO.OpenOrderInList>> GetOpenOrders(int requesterId, int courierId, BO.OrderStatus? filterBy = null, BO.OrderStatus? sortBy = null);
 
     /// <summary>
-    /// מחזירה קואורדינטות גיאוגרפיות מתוך כתובת.
+    /// מחזירה קואורדינטות גיאוגרפיות מתוך כתובת (אסינכרוני).
     /// </summary>
     /// <param name="address">כתובת מלאה.</param>
     /// <returns>קואורדינטות (רוחב, אורך) או null אם לא נמצא.</returns>
-    (double lat, double lon)? GetCoordinatesFromAddress(string address);
-   
-    //Task<(double? lat, double? lon)> GetCoordinatesAsync(string address);
-
-
+    Task<(double lat, double lon)?> GetCoordinatesFromAddressAsync(string address);
 }

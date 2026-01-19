@@ -13,7 +13,9 @@ internal class AdminImplementation : IAdmin
     public Config GetConfig() => AdminManager.GetConfig();
     public void SetConfig(Config config) => AdminManager.SetConfig(config);
 
-  
+    public void startSimulator(int interval) => AdminManager.startSimulator(interval); //stage 7
+
+    public void stopSimulator() => AdminManager.stopSimulator(); //stage 7
 
 
 
@@ -26,5 +28,18 @@ internal class AdminImplementation : IAdmin
     AdminManager.ConfigUpdatedObservers += configObserver;
     public void RemoveConfigObserver(Action configObserver) =>
     AdminManager.ConfigUpdatedObservers -= configObserver;
+
+    // Implement the capitalized methods to avoid NotImplementedException
+    public void StartSimulator(int interval)
+    {
+        // delegate to the working implementation
+        AdminManager.startSimulator(interval);
+    }
+
+    public void StopSimulator()
+    {
+        // delegate to the working implementation
+        AdminManager.stopSimulator();
+    }
     #endregion Stage 5
 }

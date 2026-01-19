@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using BO;
+using System.Threading.Tasks;
 
 namespace PL.Order
 {
@@ -96,7 +97,7 @@ namespace PL.Order
             OrderDeliveries = new List<BO.DeliveryPerOrderInList>();
         }
 
-        private void SaveButton_Click(object sender, RoutedEventArgs e)
+        private async void SaveButton_Click(object sender, RoutedEventArgs e)
         {
             try
             {
@@ -107,13 +108,12 @@ namespace PL.Order
                     return;
                 }
 
-                var coords = _bl.Order.GetCoordinatesFromAddress(DeliveryAddress);
+                var coords = await _bl.Order.GetCoordinatesFromAddressAsync(DeliveryAddress);
                 if (coords == null)
                 {
                     MessageBox.Show("כתובת לא נמצאה", "מפה", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
-
 
                 if (BurgerOrderType == BurgerOrderType.NotChosen)
                 {
@@ -142,8 +142,8 @@ namespace PL.Order
                     CurrentStatus = CurrentStatus
                 };
 
-                if (Id == 0) _bl.Order.AddOrder(_managerId, order);
-                else _bl.Order.UpdateOrder(_managerId, order);
+                if (Id == 0) await _bl.Order.AddOrder(_managerId, order);
+                else await _bl.Order.UpdateOrder(_managerId, order);
 
                 MessageBox.Show("נשמר בהצלחה!");
                 Close();

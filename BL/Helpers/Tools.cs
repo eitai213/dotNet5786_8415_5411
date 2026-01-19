@@ -61,44 +61,67 @@ internal static class Tools
     ///
 
 
-    internal static double? GetActualDistance(double? shopLat, double? shopLon, double? customerLat, double? customerLon, BO.TransportType transportType)
+    // 1. שינוי החתימה ל-async Task והוספת הסיומת Async לשם המתודה [cite: 143-144, 612]
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, double?> _distanceCache = new();
+
+    internal static async Task<double?> GetActualDistanceAsync(double? shopLat, double? shopLon, double? customerLat, double? customerLon, BO.TransportType transportType)
     {
-        // חזרה ל-null אם אין קואורדינטות (כדי שלא יוצג 0 מטעה)
+        // If shop coordinates aren't provided, fetch them from DAL under lock (snapshot).
+        if (shopLat == null || shopLon == null)
+        {
+            var dal = DalApi.Factory.Get;
+            lock (AdminManager.BlMutex)
+            {
+                if (shopLat == null) shopLat = dal.Config.Latitude;
+                if (shopLon == null) shopLon = dal.Config.Longtitude;
+            }
+        }
+
         if (shopLat == null || customerLat == null || customerLat == 0) return null;
 
-        string apiKey = "pk.592b4258472af2d086cfd92082edb4a6";
+        string profile = transportType switch
+        {
+            BO.TransportType.Foot => "walking",
+            _ => "driving"
+        };
 
+        // עיגול ל-6 ספרות אחרי הנקודה - פותר את שגיאת InvalidUrl ומשפר את ה-Cache 
+        double sLat = Math.Round(shopLat.Value, 6);
+        double sLon = Math.Round(shopLon.Value, 6);
+        double cLat = Math.Round(customerLat.Value, 6);
+        double cLon = Math.Round(customerLon.Value, 6);
+
+       // יצירת מפתח למטמון (Cache) 
+        string cacheKey = $"{profile}_{sLat}_{sLon}_{cLat}_{cLon}";
+
+        // המלצה חמה: אם קיים במטמון, החזר מיד ללא פנייה לרשת [cite: 171, 177]
+        if (_distanceCache.TryGetValue(cacheKey, out var cachedDistance))
+            return cachedDistance;
+
+        string apiKey = "pk.592b4258472af2d086cfd92082edb4a6";
+        // בניית URL תקין ללא overview במידת הצורך
+        string url = $"https://us1.locationiq.com/v1/directions/{profile}/{sLon},{sLat};{cLon},{cLat}?key={apiKey}";
         try
         {
-            string profile = transportType switch
-            {
-                BO.TransportType.Foot => "walking",
-                BO.TransportType.Bicycle => "cycling",
-                _ => "driving"
-            };
-
-            string url = $"https://us1.locationiq.com/v1/directions/driving/{shopLon},{shopLat};{customerLon},{customerLat}?key={apiKey}&overview=false";
-
-            // פתרון סופי לבעיית ה-SSL בדיבאגר
-            var handler = new HttpClientHandler()
-            {
-                ServerCertificateCustomValidationCallback = (m, c, ch, e) => true
-            };
-
+            var handler = new HttpClientHandler() { ServerCertificateCustomValidationCallback = (m, c, ch, e) => true };
             using (HttpClient client = new HttpClient(handler))
             {
                 client.DefaultRequestHeaders.Add("User-Agent", "TalBazBurgerApp");
-                var response = Task.Run(() => client.GetAsync(url)).Result;
+                var response = await client.GetAsync(url).ConfigureAwait(false);
 
                 if (response.IsSuccessStatusCode)
                 {
-                    string jsonString = response.Content.ReadAsStringAsync().Result;
+                    string jsonString = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
                     using (JsonDocument doc = JsonDocument.Parse(jsonString))
                     {
                         var routes = doc.RootElement.GetProperty("routes");
                         if (routes.GetArrayLength() > 0)
                         {
-                            return routes[0].GetProperty("distance").GetDouble() / 1000.0;
+                            double distance = routes[0].GetProperty("distance").GetDouble() / 1000.0;
+
+                           // שמירה במטמון למניעת חישוב כפול בעתיד [cite: 177, 178]
+                            _distanceCache.TryAdd(cacheKey, distance);
+                            return distance;
                         }
                     }
                 }
@@ -106,18 +129,10 @@ internal static class Tools
         }
         catch (Exception)
         {
-            // עמידה בכלל מס' 2: הודעה ברורה בשפה אנושית
-            throw new Exception("לא ניתן היה לחשב את המרחק עקב בעיית תקשורת. המרחק בטבלה יישאר ריק.");
+            // חזרה על החריגה כפי שנדרש בפרק 6ג [cite: 468]
+            throw new Exception("שגיאת תקשורת בחישוב המרחק.");
         }
 
-        return null; // אם ה-API נכשל, נחזיר null ולא 0
+        return null;
     }
-
-
-
-
-
-
-
-
 }

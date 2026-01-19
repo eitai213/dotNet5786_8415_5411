@@ -1,11 +1,12 @@
 ﻿namespace Dal;
 
+using DalApi;
+using DO;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Xml.Linq;
-using DalApi;
-using DO;
 
 internal class DeliveryImplementation : IDelivery
 {
@@ -84,6 +85,8 @@ internal class DeliveryImplementation : IDelivery
         SaveRoot(root);
     }
 
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public Delivery? Read(int id)
     {
         var root = LoadRoot();
@@ -95,6 +98,8 @@ internal class DeliveryImplementation : IDelivery
         return null;
     }
 
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public Delivery? Read(Func<Delivery, bool> filter)
     {
         var root = LoadRoot();
@@ -107,6 +112,8 @@ internal class DeliveryImplementation : IDelivery
         return null;
     }
 
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public IEnumerable<Delivery> ReadAll(Func<Delivery, bool>? filter = null)
     {
         var root = LoadRoot();
@@ -118,6 +125,8 @@ internal class DeliveryImplementation : IDelivery
         }
     }
 
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void Update(Delivery item)
     {
         var root = LoadRoot();
@@ -139,6 +148,8 @@ internal class DeliveryImplementation : IDelivery
         SaveRoot(root);
     }
 
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void Delete(int id)
     {
         var root = LoadRoot();
@@ -159,6 +170,8 @@ internal class DeliveryImplementation : IDelivery
         SaveRoot(root);
     }
 
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void DeleteAll()
     {
         SaveRoot(new XElement("ArrayOfDelivery"));

@@ -1,12 +1,15 @@
 ﻿
-
 namespace Dal;
 using DalApi;
 using DO;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 
 internal class OrderImplementation : IOrder
 {
+
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void Create(Order item)
     {
         int newId = Config.NextOrderId;
@@ -25,6 +28,8 @@ internal class OrderImplementation : IOrder
         DataSource.Orders.Add(newOrder);
     }
 
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void Delete(int id)
     {
         Order? OrderAdress = Read(id);
@@ -34,16 +39,22 @@ internal class OrderImplementation : IOrder
            DataSource.Orders.Remove(OrderAdress);
     }
 
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void DeleteAll()
     {
         DataSource.Orders.Clear();
     }
 
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public Order? Read(Func<Order, bool> filter)
     {
         return DataSource.Orders.FirstOrDefault(filter);   // מחזיר את האובייקט הראשון שמחזיר אמת בפונקציית הפילטר<. ואם אין כזה מחזיר נאל
 
     }
+
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public Order? Read(int id)
     {
         Order? foundOrder = DataSource.Orders.FirstOrDefault(Order => Order.Id == id);
@@ -52,6 +63,8 @@ internal class OrderImplementation : IOrder
         return foundOrder;
     }
 
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public IEnumerable<Order> ReadAll(Func<Order, bool>? filter = null)
     {
         if (filter == null)
@@ -66,6 +79,8 @@ internal class OrderImplementation : IOrder
         }
     }
 
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public void Update(Order item)
     {
         int index = DataSource.Orders.FindIndex(order => order.Id == item.Id);

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using BO;
+using PL.Helpers;
 
 namespace PL.Courier
 {
@@ -11,6 +12,9 @@ namespace PL.Courier
         private readonly BlApi.IBl _bl = BlApi.Factory.Get;
         private readonly int _managerId;
         private readonly int? _courierId;
+
+        // Observer mutex to throttle and serialize courier refresh requests
+        private readonly ObserverMutex _courierMutex = new();
 
         public CourierWindow(int? courierId = null)
         {
@@ -226,7 +230,23 @@ namespace PL.Courier
 
         private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
 
-        private void courierObserver() { if (_courierId.HasValue) Dispatcher.Invoke(() => LoadCourier(_courierId.Value)); }
+        private async void courierObserver()
+        {
+            if (_courierId == null || _courierMutex.CheckAndSetLoadInProgressOrRestartRequired()) return;
+
+            await Dispatcher.BeginInvoke(new System.Func<System.Threading.Tasks.Task>(async () =>
+            {
+                try
+                {
+                    LoadCourier(_courierId.Value);
+                }
+                finally
+                {
+                    if (await _courierMutex.UnsetLoadInProgressAndCheckRestartRequested())
+                        courierObserver();
+                }
+            })).Task;
+        }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
