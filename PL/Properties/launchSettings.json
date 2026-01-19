@@ -2,7 +2,12 @@
   "profiles": {
     "Profile 1": {
       "commandName": "Project",
-      "commandLineArgs": "TALBAZ_SMTP_USER = manger2133@gmail.com\n\nTALBAZ_SMTP_PASS = a216216216\r\n\nTALBAZ_SMTP_FROM = manger2133@gmail.com\n\nTALBAZ_COURIER_INBOX = courier2133@gmail.com"
+      "environmentVariables": {
+        "TALBAZ_SMTP_USER": "manger21333@gmail.com",
+        "TALBAZ_SMTP_PASS": "opooebjrofgyokvk",
+        "TALBAZ_SMTP_FROM": "manger21333@gmail.com",
+        "TALBAZ_COURIER_INBOX": "courier2133@gmail.com"
+      }
     }
   }
 }

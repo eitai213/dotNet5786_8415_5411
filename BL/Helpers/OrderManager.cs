@@ -162,7 +162,8 @@ namespace Helpers
                 var created = s_dal.Order.Read(newId);
                 if (created != null)
                 {
-                    EmailService.NotifyNewOrderToNearbyCouriers(s_dal, created);
+                    EmailService.NotifyNewOrderToNearbyCouriers(s_dal, created); /// תוספת
+
                 }
 
             }
@@ -185,6 +186,7 @@ namespace Helpers
         {
             try
             {
+                // הרשאות: רק מנהל
                 if (requesterId != s_dal.Config.bossId)
                     throw new BlInvalidActionException("Only the manager can cancel orders");
 
@@ -195,47 +197,60 @@ namespace Helpers
                 var status = OrderManager.GetOrderStatus(orderId);
 
                 if (status == OrderStatus.Delivered)
-                    throw new BlInvalidActionException("can't cancel Order that already delivered");
-
+                    throw new BlInvalidActionException("can't cancel Order that already deliverd");
+                if (status == OrderStatus.CustomerRefused)
+                    throw new BlInvalidActionException("can't cancel Order that customer refused");
                 if (status == OrderStatus.Cancelled)
                     throw new BlInvalidActionException("Order already canceled");
 
-                // אם ההזמנה באמצע משלוח -> סוגרים את המשלוח הפעיל כ-Cancelled ושולחים מייל לשליח
+                var now = AdminManager.GetClock();
+
+                // אם ההזמנה בטיפול - חייב להיות משלוח פעיל (DeliveryEndTime == null)
                 if (status == OrderStatus.InProgress)
                 {
-                    var active = s_dal.Delivery.ReadAll(d => d.OrderId == orderId && d.DeliveryEndTime == null).FirstOrDefault();
-                    if (active == null)
-                        throw new BlInvalidActionException("Order is in progress but active delivery not found");
+                    var activeDelivery = s_dal.Delivery
+                        .ReadAll(d => d.OrderId == orderId && d.DeliveryEndTime == null)
+                        .FirstOrDefault();
 
-                    // עדכון משלוח פעיל
-                    active.DeliveryFinalState = DO.OrderStatus.Cancelled;
-                    active.DeliveryEndTime = AdminManager.GetClock();
-                    s_dal.Delivery.Update(active);
+                    if (activeDelivery == null)
+                        throw new BlInvalidActionException("Order is InProgress but active delivery not found");
 
-                    // מייל לשליח
-                    EmailService.NotifyCourierOrderCancelled(s_dal, active.CourierId, order);
+                    // סוגרים את המשלוח כ- Cancelled
+                    activeDelivery.DeliveryFinalState = DO.OrderStatus.Cancelled;
+                    activeDelivery.DeliveryEndTime = now;
+                    s_dal.Delivery.Update(activeDelivery);
+
+                    // מייל לשליח על ביטול הזמנה באמצע משלוח
+                    EmailService.NotifyCourierOrderCancelled(s_dal, activeDelivery.CourierId, order);
+
+                    // עדכון UI גם אצל שליח (כי המשלוח שלו נסגר)
+                    BL.CourierManager.Observers.NotifyItemUpdated(activeDelivery.CourierId);
+                    Observers.NotifyItemUpdated(activeDelivery.CourierId);
                 }
                 else
                 {
-                    // אם ההזמנה פתוחה (אין משלוחים) -> ניצור Delivery \"סגירה\" עם Cancelled
+                    // ההזמנה פתוחה (Open) - ייתכן שאין Deliveries בכלל
+                    // כדי שהסטטוס יחושב כ-Cancelled, ניצור Delivery "סוגר"
                     s_dal.Delivery.Create(new DO.Delivery(
                         id: 0,
                         orderId: orderId,
                         courierId: 0,
                         deliveryType: null,
-                        deliveryStartTime: AdminManager.GetClock(),
+                        deliveryStartTime: now,
                         actualDistance: null,
                         deliveryFinalState: DO.OrderStatus.Cancelled,
-                        deliveryEndTime: AdminManager.GetClock()
+                        deliveryEndTime: now
                     ));
                 }
+
+                // עדכון UI להזמנה
+                Observers.NotifyItemUpdated(orderId);
+                Observers.NotifyListUpdated();
             }
             catch (DO.DalDoesNotExistException ex)
             {
                 throw new BlDoesNotExistException("Order not found", ex);
             }
-
-            Observers.NotifyListUpdated();
         }
 
 
@@ -302,6 +317,10 @@ namespace Helpers
                 // Update lists for both managers so list views refresh
                 BL.CourierManager.Observers.NotifyListUpdated();
                 Observers.NotifyListUpdated();
+
+
+                EmailService.NotifyCourierAssignedToOrder(s_dal, courierId, doOrder, distance);///תוספת
+
             }
             catch (DO.DalDoesNotExistException ex)
             {

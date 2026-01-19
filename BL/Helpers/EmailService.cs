@@ -39,7 +39,7 @@ namespace Helpers
             var raw = Env("TALBAZ_NOTIFY_RADIUS_KM");
             if (double.TryParse(raw, NumberStyles.Any, CultureInfo.InvariantCulture, out var km) && km > 0)
                 return km;
-            return 5.0;
+            return 6.0;
         }
 
         // =========================
