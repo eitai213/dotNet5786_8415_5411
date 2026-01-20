@@ -59,6 +59,15 @@
                 SelectedItem="{Binding SelectedTransportType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                 Width="200" Margin="0,0,10,0"/>
 
+            <!-- NEW: Filter by Active status -->
+            <TextBlock Text="Filter by Active:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <ComboBox Width="160" Margin="0,0,10,0"
+                      SelectedValue="{Binding IsActiveFilter, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                      SelectedValuePath="Tag">
+                <ComboBoxItem Tag="{x:Null}">All</ComboBoxItem>
+                <ComboBoxItem Tag="True">Active</ComboBoxItem>
+                <ComboBoxItem Tag="False">Not Active</ComboBoxItem>
+            </ComboBox>
 
             <TextBlock Text="Sort by:" VerticalAlignment="Center" Margin="10,0,10,0"/>
 

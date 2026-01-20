@@ -12,19 +12,13 @@
 
     <Window.Resources>
         <conv:OrderTimeDisplayConverter x:Key="OrderTimeDisplayConverter"/>
+        <conv:LateToColorConverter x:Key="LateToColorConverter"/>
 
         <Style TargetType="DataGridRow">
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding ScheduleStatus}" Value="OnTime">
-                    <Setter Property="Background" Value="#D5F5E3"/>
-                </DataTrigger>
-                <DataTrigger Binding="{Binding ScheduleStatus}" Value="InRisk">
-                    <Setter Property="Background" Value="#FCF3CF"/>
-                </DataTrigger>
-                <DataTrigger Binding="{Binding ScheduleStatus}" Value="Late">
-                    <Setter Property="Background" Value="#FADBD8"/>
-                </DataTrigger>
-            </Style.Triggers>
+            <!-- Use a single Setter that always evaluates the converter.
+                 Binding to ScheduleStatus ensures the row updates when that property changes. -->
+            <Setter Property="Background"
+                    Value="{Binding ScheduleStatus, Converter={StaticResource LateToColorConverter}}"/>
         </Style>
     </Window.Resources>
 
@@ -45,6 +39,11 @@
             <TextBlock Text="Filter by Status:" VerticalAlignment="Center" Margin="0,0,10,0"/>
             <ComboBox ItemsSource="{Binding OrderStatuses}"
                       SelectedItem="{Binding SelectedStatus, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                      Width="200" Margin="0,0,10,0"/>
+
+            <TextBlock Text="Filter by Type:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <ComboBox ItemsSource="{Binding OrderTypeFields}"
+                      SelectedItem="{Binding SelectedOrderType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                       Width="200" Margin="0,0,10,0"/>
 
             <TextBlock Text="Sort by:" VerticalAlignment="Center" Margin="0,0,10,0"/>
@@ -69,7 +68,6 @@
                   ItemsSource="{Binding Orders}"
                   SelectedItem="{Binding SelectedOrder, Mode=TwoWay}"
                   IsReadOnly="True"
-                  AlternatingRowBackground="#F2F6FA"
                   MouseDoubleClick="OpenOrder_Click">
 
             <DataGrid.Columns>

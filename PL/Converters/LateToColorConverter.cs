@@ -13,28 +13,28 @@ namespace PL.Converters
         /// 1) int (late count):
         ///    - default (Background-style): red if >0, Transparent otherwise
         ///    - ConverterParameter="Foreground": red if >0, dark text otherwise
-        /// 2) BO.ScheduleStatus (or string): maps to background colors
+        /// 2) BO.ScheduleStatus (Enum) or its string representation: maps to background colors
         /// 3) bool: true -> red, false -> Transparent (or dark text if Foreground)
+        /// 4) whole object that exposes a ScheduleStatus property: the converter will extract it
         /// </summary>
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             bool isForeground = parameter?.ToString()?.Equals("Foreground", StringComparison.OrdinalIgnoreCase) == true;
 
+            // default brushes
+            var defaultForeground = (Brush)new SolidColorBrush((Color)ColorConverter.ConvertFromString("#223A5E"));
+            var alertForeground = (Brush)new SolidColorBrush((Color)ColorConverter.ConvertFromString("#B93131"));
+
             if (value == null || value == DependencyProperty.UnsetValue)
-                return isForeground ? (Brush)new SolidColorBrush((Color)ColorConverter.ConvertFromString("#223A5E")) : Brushes.Transparent;
+                return isForeground ? defaultForeground : Brushes.Transparent;
 
             // late count (int)
             if (value is int lateCount)
             {
                 if (isForeground)
                 {
-                    // ✅ For text: show normal color for 0, red for >0
-                    return lateCount > 0
-                        ? (Brush)new SolidColorBrush((Color)ColorConverter.ConvertFromString("#B93131"))
-                        : (Brush)new SolidColorBrush((Color)ColorConverter.ConvertFromString("#223A5E"));
+                    return lateCount > 0 ? alertForeground : defaultForeground;
                 }
-
-                // ✅ For background: keep previous behavior
                 return lateCount > 0 ? Brushes.LightCoral : Brushes.Transparent;
             }
 
@@ -43,37 +43,42 @@ namespace PL.Converters
             {
                 if (isForeground)
                 {
-                    return b
-                        ? (Brush)new SolidColorBrush((Color)ColorConverter.ConvertFromString("#B93131"))
-                        : (Brush)new SolidColorBrush((Color)ColorConverter.ConvertFromString("#223A5E"));
+                    return b ? alertForeground : defaultForeground;
                 }
                 return b ? Brushes.LightCoral : Brushes.Transparent;
             }
 
-            // ScheduleStatus enum (BO.ScheduleStatus) or its string representation
+            // If value is a complex object that contains ScheduleStatus, extract it and re-run conversion
+            var valueType = value.GetType();
+            var prop = valueType.GetProperty("ScheduleStatus");
+            if (prop != null)
+            {
+                var propValue = prop.GetValue(value);
+                // avoid infinite recursion if property points to same value
+                if (!ReferenceEquals(propValue, value))
+                    return Convert(propValue, targetType, parameter, culture);
+            }
+
+            // Enum or string representation for ScheduleStatus
             try
             {
-                var name = value.ToString();
+                string name = value.ToString() ?? string.Empty;
 
-                switch (name)
+                switch (name.Trim())
                 {
-                    case "OnTime":
+                    case string s when s.Equals("OnTime", StringComparison.OrdinalIgnoreCase):
                         return (Brush)new SolidColorBrush((Color)ColorConverter.ConvertFromString("#D5F5E3")); // pale green
-                    case "InRisk":
+                    case string s when s.Equals("InRisk", StringComparison.OrdinalIgnoreCase):
                         return (Brush)new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FCF3CF")); // pale yellow
-                    case "Late":
+                    case string s when s.Equals("Late", StringComparison.OrdinalIgnoreCase):
                         return (Brush)new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FADBD8")); // pale red
                     default:
-                        return isForeground
-                            ? (Brush)new SolidColorBrush((Color)ColorConverter.ConvertFromString("#223A5E"))
-                            : Brushes.Transparent;
+                        return isForeground ? defaultForeground : Brushes.Transparent;
                 }
             }
             catch
             {
-                return isForeground
-                    ? (Brush)new SolidColorBrush((Color)ColorConverter.ConvertFromString("#223A5E"))
-                    : Brushes.Transparent;
+                return isForeground ? defaultForeground : Brushes.Transparent;
             }
         }
 
