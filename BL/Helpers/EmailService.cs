@@ -126,17 +126,23 @@ namespace Helpers
             }
         }
 
-        // 2) Courier took an order -> mail to that courier
         internal static void NotifyCourierAssignedToOrder(IDal dal, int courierId, DO.Order order, double? distanceKm)
         {
             var courier = dal.Courier.Read(courierId);
             if (courier == null)
                 return;
 
-            string subject = $"You were assigned to order #{order.Id}";
-            string body = BuildAssignedBody(order, distanceKm);
-            SendEmailToCourierInbox(courier.Name, courier.Id, subject, body);
+            if (string.IsNullOrWhiteSpace(courier.Email))
+                return; // no email to send to
+
+            string subject = $"Order #{order.Id} details";
+            string body =
+                $"Hello {courier.Name} (ID {courier.Id}),\n\n" +
+                BuildAssignedBody(order, distanceKm);
+
+            SendEmail(courier.Email, subject, body);
         }
+
 
         // 3) Cancel in progress -> mail to courier
         internal static void NotifyCourierOrderCancelled(IDal dal, int courierId, DO.Order order)

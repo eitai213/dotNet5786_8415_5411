@@ -69,10 +69,11 @@ namespace PL.Order
             set => SetValue(OrderSortFieldsProperty, value);
         }
         public static readonly DependencyProperty OrderSortFieldsProperty =
-            DependencyProperty.Register(nameof(OrderSortField),
+            DependencyProperty.Register(nameof(OrderSortFields),
                 typeof(List<OrderSortField>),
                 typeof(OrderListWindow),
                 new PropertyMetadata(null));
+
 
         // ✅ Filter (DataBinding מלא)
         public OrderStatus SelectedStatus

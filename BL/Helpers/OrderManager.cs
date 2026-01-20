@@ -433,6 +433,7 @@ namespace Helpers
                     throw new BlInvalidActionException("Order is no longer available for pickup.");
             }
 
+
             // Throw exceptions about courier busy outside lock
             if (isCourierBusy)
                 throw new BlInvalidActionException("Courier already has an active delivery in progress.");
@@ -466,6 +467,10 @@ namespace Helpers
             Observers.NotifyItemUpdated(orderId);
             Observers.NotifyListUpdated();
             BL.CourierManager.Observers.NotifyItemUpdated(courierId);
+
+
+            EmailService.NotifyCourierAssignedToOrder(s_dal, courierId, doOrder, distance); //תוספת
+
         }
 
         internal static async Task<IEnumerable<ClosedDeliveryInList>> GetClosedDeliveriesAsync(int requesterId, int courierId, OrderStatus? filterBy = null, OrderStatus? sortBy = null)
