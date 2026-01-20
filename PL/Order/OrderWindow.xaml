@@ -45,23 +45,54 @@
                 </UniformGrid>
             </Border>
 
-            <TextBlock Grid.Row="2" Text="Delivery History (Past &amp; Present)"
-                       FontSize="20" FontWeight="Bold" Foreground="#223A5E" Margin="0,25,0,10"/>
+            <TextBlock Grid.Row="2"
+           Text="Delivery History (Past &amp; Present)"
+           FontSize="20" FontWeight="Bold"
+           Foreground="#223A5E"
+           Margin="0,25,0,10">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Style.Triggers>
+                            <!-- New order: Id == 0 => hide history title -->
+                            <DataTrigger Binding="{Binding Id}" Value="0">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
 
-            <DataGrid Grid.Row="3" ItemsSource="{Binding OrderDeliveries}"
-                      AutoGenerateColumns="False" IsReadOnly="True" Background="White"
-                      MinHeight="150" MaxHeight="250" AlternatingRowBackground="#F2F6FA">
+            <DataGrid Grid.Row="3"
+          ItemsSource="{Binding OrderDeliveries}"
+          AutoGenerateColumns="False"
+          IsReadOnly="True"
+          Background="White"
+          MinHeight="150"
+          MaxHeight="250"
+          AlternatingRowBackground="#F2F6FA">
+                <DataGrid.Style>
+                    <Style TargetType="DataGrid">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Style.Triggers>
+                            <!-- New order: Id == 0 => hide deliveries table -->
+                            <DataTrigger Binding="{Binding Id}" Value="0">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.Style>
+
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Delivery ID" Binding="{Binding DeliveryId}" Width="100"/>
-   
                     <DataGridTextColumn Header="Courier ID" Binding="{Binding CourierId}" Width="100"/>
                     <DataGridTextColumn Header="Courier Name" Binding="{Binding CourierName}" Width="*"/>
-                    <DataGridTextColumn Header="Delivery Time" Binding="{Binding ProcessingTime}" Width="150"/> 
+                    <DataGridTextColumn Header="Delivery Time" Binding="{Binding ProcessingTime}" Width="150"/>
                     <DataGridTextColumn Header="Transport Type" Binding="{Binding TransportType}" Width="100"/>
-
                     <DataGridTextColumn Header="Ending Status" Binding="{Binding Status}" Width="150"/>
                 </DataGrid.Columns>
             </DataGrid>
+
 
             <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
                 <Button Content="💾 Save" Width="130" Height="40" Background="#223A5E" Foreground="White" Margin="10" Click="SaveButton_Click"/>
