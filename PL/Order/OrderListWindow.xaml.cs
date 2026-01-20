@@ -26,6 +26,7 @@ namespace PL.Order
             // Lists for ComboBoxes (DataBinding)
             OrderStatuses = Enum.GetValues(typeof(OrderStatus)).Cast<OrderStatus>().ToList();
             OrderSortFields = Enum.GetValues(typeof(OrderSortField)).Cast<OrderSortField>().ToList();
+            OrderTypeFields = Enum.GetValues(typeof(BurgerOrderType)).Cast<BurgerOrderType>().ToList();
         }
 
         // ---------------- Dependency Properties ----------------
@@ -41,6 +42,8 @@ namespace PL.Order
                 typeof(OrderListWindow),
                 new PropertyMetadata(null));
 
+
+         
         public OrderInList SelectedOrder
         {
             get => (OrderInList)GetValue(SelectedOrderProperty);
@@ -51,6 +54,7 @@ namespace PL.Order
                 typeof(OrderInList),
                 typeof(OrderListWindow),
                 new PropertyMetadata(null));
+
 
         public List<OrderStatus> OrderStatuses
         {
@@ -74,6 +78,17 @@ namespace PL.Order
                 typeof(OrderListWindow),
                 new PropertyMetadata(null));
 
+        // NEW: Burger order types list (for ComboBox ItemsSource)
+        public List<BurgerOrderType> OrderTypeFields
+        {
+            get => (List<BurgerOrderType>)GetValue(OrderTypeFieldsProperty);
+            set => SetValue(OrderTypeFieldsProperty, value);
+        }
+        public static readonly DependencyProperty OrderTypeFieldsProperty =
+            DependencyProperty.Register(nameof(OrderTypeFields),
+                typeof(List<BurgerOrderType>),
+                typeof(OrderListWindow),
+                new PropertyMetadata(null));
 
         // ✅ Filter (DataBinding מלא)
         public OrderStatus SelectedStatus
@@ -86,6 +101,18 @@ namespace PL.Order
                 typeof(OrderStatus),
                 typeof(OrderListWindow),
                 new PropertyMetadata(OrderStatus.All, OnFiltersChanged));
+
+        // NEW: Selected burger order type (filter)
+        public BurgerOrderType SelectedOrderType
+        {
+            get => (BurgerOrderType)GetValue(SelectedOrderTypeProperty);
+            set => SetValue(SelectedOrderTypeProperty, value);
+        }
+        public static readonly DependencyProperty SelectedOrderTypeProperty =
+            DependencyProperty.Register(nameof(SelectedOrderType),
+                typeof(BurgerOrderType),
+                typeof(OrderListWindow),
+                new PropertyMetadata(BurgerOrderType.NotChosen, OnFiltersChanged));
 
         // ✅ Sort (DataBinding מלא)
         public OrderSortField SelectedOrderSortField
@@ -115,9 +142,13 @@ namespace PL.Order
                 // שליפת הרשימה מה-BL - כאן הלוגיקה של ה-CustomerRefused כבר פועלת
                 var list = _bl.Order.GetOrders(_managerId).ToList();
 
-                // Filter
+                // Filter by status
                 if (SelectedStatus != OrderStatus.All)
                     list = list.Where(o => o.Status == SelectedStatus).ToList();
+
+                // Filter by burger type
+                if (SelectedOrderType != BurgerOrderType.NotChosen)
+                    list = list.Where(o => o.BurgerOrderType == SelectedOrderType).ToList();
 
                 // Sort
                 if (SelectedOrderSortField != OrderSortField.All)
