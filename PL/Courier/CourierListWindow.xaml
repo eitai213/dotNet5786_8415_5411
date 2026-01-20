@@ -99,7 +99,7 @@
                   MouseDoubleClick="OpenCourier_DoubleClick">
 
             <DataGrid.Columns>
-                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60"/>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="100"/>
                 <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="150"/>
 
                 <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="180"/>
