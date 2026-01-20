@@ -71,7 +71,8 @@ namespace PL.CourierDashboard
             })).Task;
         }
 
-        private void CollectOrder_Click(object sender, RoutedEventArgs e)
+        private async void CollectOrder_Click(object sender, RoutedEventArgs e)
+
         {
             // הבדיקה אם נבחר פריט מתבצעת כאן באופן בטוח
             if (SelectedOrder is BO.OpenOrderInList selectedItem)
@@ -79,10 +80,12 @@ namespace PL.CourierDashboard
                 try
                 {
                     // שימוש ב-selectedItem המקומי שנוצר מה-Pattern Matching
-                    s_bl.Order.AssignOrderToCourier(_courierId, _courierId, selectedItem.OrderId);
+                    await s_bl.Order.AssignOrderToCourier(_courierId, _courierId, selectedItem.OrderId);
 
                     MessageBox.Show($"Order {selectedItem.OrderId} collected successfully!",
                                     "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+
+
 
                     this.Close(); // חוק 4: סגירה לאחר הצלחה
                 }

@@ -329,5 +329,15 @@
     <DeliveryType>Car</DeliveryType>
     <DeliveryStartTime>2026-01-20T15:04:15.7533257+02:00</DeliveryStartTime>
     <ActualDistance>19.745099999999997</ActualDistance>
+    <DeliveryFinalState>Delivered</DeliveryFinalState>
+    <DeliveryEndTime>2026-01-20T15:04:15.7533257+02:00</DeliveryEndTime>
+  </Delivery>
+  <Delivery>
+    <Id>10035</Id>
+    <OrderId>1052</OrderId>
+    <CourierId>215948415</CourierId>
+    <DeliveryType>Car</DeliveryType>
+    <DeliveryStartTime>2026-01-20T15:04:15.7533257+02:00</DeliveryStartTime>
+    <ActualDistance>26.3167</ActualDistance>
   </Delivery>
 </ArrayOfDelivery>
