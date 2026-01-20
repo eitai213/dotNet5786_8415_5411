@@ -7,8 +7,8 @@
     <Email>courier0@burgerapp.com</Email>
     <Password></Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>18</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-08-19T21:19:58.1008168+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>32</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-11-20T15:04:15.8961106+02:00</StartTimeOfWork>
     <OrderType>Foot</OrderType>
   </Courier>
   <Courier>
@@ -18,8 +18,8 @@
     <Email>courier1@burgerapp.com</Email>
     <Password></Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>48</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-08-19T21:19:58.1043843+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>27</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-02-20T15:04:15.8993221+02:00</StartTimeOfWork>
     <OrderType>Bicycle</OrderType>
   </Courier>
   <Courier>
@@ -29,8 +29,8 @@
     <Email>courier2@burgerapp.com</Email>
     <Password></Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>47</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-09-19T21:19:58.1232384+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>34</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-12-20T15:04:15.9248752+02:00</StartTimeOfWork>
     <OrderType>Motorcycle</OrderType>
   </Courier>
   <Courier>
@@ -40,8 +40,8 @@
     <Email>courier3@burgerapp.com</Email>
     <Password></Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>45</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-02-19T21:19:58.1397242+02:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>21</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-09-20T15:04:15.946796+03:00</StartTimeOfWork>
     <OrderType>Foot</OrderType>
   </Courier>
   <Courier>
@@ -51,8 +51,8 @@
     <Email>courier4@burgerapp.com</Email>
     <Password></Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>44</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-09-19T21:19:58.1569335+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>16</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-05-20T15:04:15.970425+03:00</StartTimeOfWork>
     <OrderType>Bicycle</OrderType>
   </Courier>
   <Courier>
@@ -62,8 +62,8 @@
     <Email>courier5@burgerapp.com</Email>
     <Password></Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>33</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-08-19T21:19:58.1744793+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>19</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-07-20T15:04:15.9957506+03:00</StartTimeOfWork>
     <OrderType>Motorcycle</OrderType>
   </Courier>
   <Courier>
@@ -73,8 +73,8 @@
     <Email>courier6@burgerapp.com</Email>
     <Password></Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>24</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-05-19T21:19:58.1923353+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>47</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-09-20T15:04:16.0221695+03:00</StartTimeOfWork>
     <OrderType>Foot</OrderType>
   </Courier>
   <Courier>
@@ -84,8 +84,8 @@
     <Email>courier7@burgerapp.com</Email>
     <Password></Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>22</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-06-19T21:19:58.2111835+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>31</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-11-20T15:04:16.0457975+02:00</StartTimeOfWork>
     <OrderType>Bicycle</OrderType>
   </Courier>
   <Courier>
@@ -95,8 +95,8 @@
     <Email>courier8@burgerapp.com</Email>
     <Password></Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>46</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-03-19T21:19:58.2296332+02:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>39</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-08-20T15:04:16.0684627+03:00</StartTimeOfWork>
     <OrderType>Motorcycle</OrderType>
   </Courier>
   <Courier>
@@ -106,8 +106,8 @@
     <Email>courier9@burgerapp.com</Email>
     <Password></Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>47</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-09-19T21:19:58.2496134+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>48</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-04-20T15:04:16.0935411+03:00</StartTimeOfWork>
     <OrderType>Foot</OrderType>
   </Courier>
   <Courier>
@@ -117,8 +117,8 @@
     <Email>courier10@burgerapp.com</Email>
     <Password></Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>14</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-06-19T21:19:58.2674589+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>38</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-03-20T15:04:16.1188354+02:00</StartTimeOfWork>
     <OrderType>Bicycle</OrderType>
   </Courier>
   <Courier>
@@ -128,8 +128,8 @@
     <Email>courier11@burgerapp.com</Email>
     <Password></Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>36</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-12-19T21:19:58.2849142+02:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>47</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-05-20T15:04:16.1472616+03:00</StartTimeOfWork>
     <OrderType>Motorcycle</OrderType>
   </Courier>
   <Courier>
@@ -139,8 +139,8 @@
     <Email>courier12@burgerapp.com</Email>
     <Password></Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>17</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-11-19T21:19:58.3045817+02:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>12</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-03-20T15:04:16.168596+02:00</StartTimeOfWork>
     <OrderType>Foot</OrderType>
   </Courier>
   <Courier>
@@ -150,8 +150,8 @@
     <Email>courier13@burgerapp.com</Email>
     <Password></Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>36</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-05-19T21:19:58.3248489+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>42</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-06-20T15:04:16.1915444+03:00</StartTimeOfWork>
     <OrderType>Bicycle</OrderType>
   </Courier>
   <Courier>
@@ -161,8 +161,8 @@
     <Email>courier14@burgerapp.com</Email>
     <Password></Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>19</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-07-19T21:19:58.3440618+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>10</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-02-20T15:04:16.2135174+02:00</StartTimeOfWork>
     <OrderType>Motorcycle</OrderType>
   </Courier>
   <Courier>
@@ -172,8 +172,8 @@
     <Email>courier15@burgerapp.com</Email>
     <Password></Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>27</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-03-19T21:19:58.3622105+02:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>36</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-08-20T15:04:16.237072+03:00</StartTimeOfWork>
     <OrderType>Foot</OrderType>
   </Courier>
   <Courier>
@@ -184,7 +184,7 @@
     <Password></Password>
     <IsActive>true</IsActive>
     <MaximumDistanceToDelivery>46</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-08-19T21:19:58.3788119+03:00</StartTimeOfWork>
+    <StartTimeOfWork>2025-10-20T15:04:16.2660733+03:00</StartTimeOfWork>
     <OrderType>Bicycle</OrderType>
   </Courier>
   <Courier>
@@ -194,8 +194,8 @@
     <Email>courier17@burgerapp.com</Email>
     <Password></Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>10</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-10-19T21:19:58.3980225+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>17</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-09-20T15:04:16.2859326+03:00</StartTimeOfWork>
     <OrderType>Motorcycle</OrderType>
   </Courier>
   <Courier>
@@ -205,8 +205,8 @@
     <Email>courier18@burgerapp.com</Email>
     <Password></Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>43</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-10-19T21:19:58.4173104+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>15</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-07-20T15:04:16.3095503+03:00</StartTimeOfWork>
     <OrderType>Foot</OrderType>
   </Courier>
   <Courier>
@@ -217,7 +217,18 @@
     <Password></Password>
     <IsActive>true</IsActive>
     <MaximumDistanceToDelivery>17</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-02-19T21:19:58.4368445+02:00</StartTimeOfWork>
+    <StartTimeOfWork>2025-09-20T15:04:16.3334159+03:00</StartTimeOfWork>
     <OrderType>Bicycle</OrderType>
+  </Courier>
+  <Courier>
+    <Id>215948415</Id>
+    <Name>eitai</Name>
+    <PhoneNumber>0507117000</PhoneNumber>
+    <Email>courier2133@gmail.com</Email>
+    <Password>PBKDF2$100000$WjA6Wu5QvCPg7/GwpIokYw==$D8EBvEXiRT4OPw34rL/y7KbYJx2ft35/2Qv0DnYEMzU=</Password>
+    <IsActive>true</IsActive>
+    <MaximumDistanceToDelivery>50</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2026-01-20T15:41:34.9047048+02:00</StartTimeOfWork>
+    <OrderType>Car</OrderType>
   </Courier>
 </ArrayOfCourier>

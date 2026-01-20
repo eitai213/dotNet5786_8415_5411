@@ -154,4 +154,6 @@ namespace PL.Order
         private void ResetButton_Click(object sender, RoutedEventArgs e) => LoadOrder(_orderId ?? 0);
         private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
     }
+
+
 }

@@ -156,7 +156,7 @@ namespace BlTest
         ///////////// CHAMGE CONFIG METHOD///////
         private static BO.Config EditConfigInteractive()
         {
-            // Load current config so pressing Enter keeps existing values
+            // Load current config so pressing Enter keeps current values
             BO.Config conf = s_bl.Admin.GetConfig();
 
             Console.WriteLine("Edit configuration (press Enter to keep current value):");
@@ -671,8 +671,12 @@ namespace BlTest
                 return;
             }
 
-            var list = s_bl.Order.GetOpenOrders(managerId, cid);
-            foreach (var o in list)
+            var listTask1 = s_bl.Order.GetOpenOrders(managerId, cid);
+
+            var list1 = listTask1 is Task<IEnumerable<OpenOrderInList>> task
+                ? task.GetAwaiter().GetResult()
+                : (IEnumerable<OpenOrderInList>)listTask1;
+            foreach (var o in list1)
                 Console.WriteLine(o);
         }
 
@@ -685,9 +689,13 @@ namespace BlTest
                 return;
             }
 
-            var list = s_bl.Order.GetClosedDeliveries(managerId, cid);
-            foreach (var d in list)
-                Console.WriteLine(d);
+            var listTask = s_bl.Order.GetClosedDeliveries(managerId, cid);
+    var list = listTask is Task<IEnumerable<ClosedDeliveryInList>> task
+        ? task.GetAwaiter().GetResult()
+        : (IEnumerable<ClosedDeliveryInList>)listTask;
+
+    foreach (var d in list)
+        Console.WriteLine(d);
         }
 
         // ---------------------------- DEMO SCENARIO ----------------------------

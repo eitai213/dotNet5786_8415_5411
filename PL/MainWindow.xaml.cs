@@ -88,6 +88,20 @@ namespace PL
                 typeof(BO.Config),
                 typeof(MainWindow));
 
+
+
+
+        // Optional: new manager password (empty = keep current password)
+        public string NewBossPassword
+        {
+            get => (string)GetValue(NewBossPasswordProperty);
+            set => SetValue(NewBossPasswordProperty, value);
+        }
+
+        public static readonly DependencyProperty NewBossPasswordProperty =
+            DependencyProperty.Register(nameof(NewBossPassword), typeof(string), typeof(MainWindow), new PropertyMetadata(string.Empty));
+
+
         // ---------------- UI handlers / helpers ----------------
 
         private void BtnCouriers_Click(object sender, RoutedEventArgs e)
@@ -183,11 +197,35 @@ namespace PL
                 if (Configuration == null)
                     throw new InvalidOperationException("Configuration is null.");
 
-                // persist configuration to DAL via BL
-                _bl.Admin.SetConfig(Configuration);
+                // Optional manager password update.
+                // If empty -> keep existing password.
+                if (!string.IsNullOrWhiteSpace(NewBossPassword))
+                {
+                    bool strong =
+                        NewBossPassword.Length >= 8 &&
+                        NewBossPassword.Any(char.IsUpper) &&
+                        NewBossPassword.Any(char.IsLower) &&
+                        NewBossPassword.Any(char.IsDigit) &&
+                        NewBossPassword.Any(ch => !char.IsLetterOrDigit(ch));
 
-                // read back authoritative config from DAL to refresh bindings
+                    if (!strong)
+                    {
+                        MessageBox.Show(
+                            "Manager password must be strong:\n- 8+ characters\n- Uppercase + lowercase\n- At least one digit\n- At least one special character",
+                            "Weak password",
+                            MessageBoxButton.OK,
+                            MessageBoxImage.Warning);
+                        return;
+                    }
+
+                    // BL will hash and store the password.
+                    Configuration.BossPassword = NewBossPassword;
+                }
+
+                _bl.Admin.SetConfig(Configuration);
                 Configuration = _bl.Admin.GetConfig();
+
+                NewBossPassword = string.Empty;
 
                 MessageBox.Show("Configuration updated successfully.", "Configuration", MessageBoxButton.OK, MessageBoxImage.Information);
             }
@@ -196,6 +234,7 @@ namespace PL
                 MessageBox.Show($"Failed to save configuration: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
 
         private void BtnReloadConfig_Click(object sender, RoutedEventArgs e)
         {

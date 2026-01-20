@@ -120,36 +120,82 @@
 
                         <TextBlock Text="System Overview" FontSize="20" FontWeight="Bold" Foreground="#223A5E" Margin="0,0,0,15"/>
 
-                        <UniformGrid Columns="2" Rows="3" Margin="0,0,0,15" IsEnabled="{Binding IsSimulatorRunning, Converter={StaticResource InverseBoolConverter}}">
+                        <UniformGrid Columns="2" Rows="7" Margin="0,0,0,15"
+             IsEnabled="{Binding IsSimulatorRunning, Converter={StaticResource InverseBoolConverter}}">
+
                             <StackPanel Margin="5">
                                 <TextBlock Text="Manager ID:" FontWeight="Bold"/>
                                 <TextBox Text="{Binding Configuration.BossId, UpdateSourceTrigger=PropertyChanged}" FontSize="15" Margin="0,5,10,0"/>
                             </StackPanel>
+
+                            <StackPanel Margin="5">
+                                <TextBlock Text="New Manager Password:" FontWeight="Bold"/>
+                                <PasswordBox FontSize="15" Margin="0,5,0,0"
+                     local:PasswordBoxHelper.BindPassword="True"
+                     local:PasswordBoxHelper.BoundPassword="{Binding NewBossPassword, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+
                             <StackPanel Margin="5">
                                 <TextBlock Text="Company Address:" FontWeight="Bold"/>
                                 <TextBox Text="{Binding Configuration.CompanyAddress, UpdateSourceTrigger=PropertyChanged}" FontSize="15" Margin="0,5,0,0"/>
                             </StackPanel>
+
                             <StackPanel Margin="5">
                                 <TextBlock Text="Latitude:" FontWeight="Bold"/>
                                 <TextBox Text="{Binding Configuration.Latitude, UpdateSourceTrigger=PropertyChanged}" FontSize="15" Margin="0,5,10,0"/>
                             </StackPanel>
+
                             <StackPanel Margin="5">
                                 <TextBlock Text="Longitude:" FontWeight="Bold"/>
                                 <TextBox Text="{Binding Configuration.Longitude, UpdateSourceTrigger=PropertyChanged}" FontSize="15" Margin="0,5,0,0"/>
                             </StackPanel>
+
+                            <StackPanel Margin="5">
+                                <TextBlock Text="Max Air Distance (km):" FontWeight="Bold"/>
+                                <TextBox Text="{Binding Configuration.MaxAirDistance, UpdateSourceTrigger=PropertyChanged}" FontSize="15" Margin="0,5,10,0"/>
+                            </StackPanel>
+
                             <StackPanel Margin="5">
                                 <TextBlock Text="Max Supply Time (min):" FontWeight="Bold"/>
                                 <TextBox Text="{Binding Configuration.MaxTimeSupplyRange, UpdateSourceTrigger=PropertyChanged}" FontSize="15" Margin="0,5,10,0"/>
                             </StackPanel>
+
                             <StackPanel Margin="5">
                                 <TextBlock Text="Risk Time Range (min):" FontWeight="Bold"/>
                                 <TextBox Text="{Binding Configuration.RiskRange, UpdateSourceTrigger=PropertyChanged}" FontSize="15" Margin="0,5,0,0"/>
                             </StackPanel>
+
+                            <StackPanel Margin="5">
+                                <TextBlock Text="Average Car Speed (km/h):" FontWeight="Bold"/>
+                                <TextBox Text="{Binding Configuration.AverageCarSpeed, UpdateSourceTrigger=PropertyChanged}" FontSize="15" Margin="0,5,10,0"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="5">
+                                <TextBlock Text="Average Motorcycle Speed (km/h):" FontWeight="Bold"/>
+                                <TextBox Text="{Binding Configuration.AverageMCSpeed, UpdateSourceTrigger=PropertyChanged}" FontSize="15" Margin="0,5,0,0"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="5">
+                                <TextBlock Text="Average Bicycle Speed (km/h):" FontWeight="Bold"/>
+                                <TextBox Text="{Binding Configuration.AverageBCSpeed, UpdateSourceTrigger=PropertyChanged}" FontSize="15" Margin="0,5,10,0"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="5">
+                                <TextBlock Text="Average Walk Speed (km/h):" FontWeight="Bold"/>
+                                <TextBox Text="{Binding Configuration.AverageWalkSpeed, UpdateSourceTrigger=PropertyChanged}" FontSize="15" Margin="0,5,0,0"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="5">
+                                <TextBlock Text="Courier Inactive Range:" FontWeight="Bold"/>
+                                <TextBox Text="{Binding Configuration.UnActiveTimeRange, UpdateSourceTrigger=PropertyChanged}" FontSize="15" Margin="0,5,10,0"/>
+                            </StackPanel>
+
                         </UniformGrid>
 
+
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" IsEnabled="{Binding IsSimulatorRunning, Converter={StaticResource InverseBoolConverter}}">
-                            <Button Content="Update Configuration" Margin="0,0,10,0" Width="180" Height="30" Click="BtnSaveConfig_Click" Style="{StaticResource NavButtonStyle}" Background="#3498DB"/>
-                            <Button Content="Reload" Width="100" Height="30" Click="BtnReloadConfig_Click" Style="{StaticResource NavButtonStyle}" Background="#95A5A6"/>
+                            <Button Content="Update Configuration" Margin="0,0,10,0" Width="180" Height="40" Click="BtnSaveConfig_Click" Style="{StaticResource NavButtonStyle}" Background="#3498DB"/>
+                            <Button Content="Reload" Width="100" Height="40" Click="BtnReloadConfig_Click" Style="{StaticResource NavButtonStyle}" Background="#95A5A6"/>
                         </StackPanel>
 
                         <Border Background="#F7F9FC" CornerRadius="8" Padding="15" Margin="0,20,0,0" BorderBrush="#E3E8EE" BorderThickness="1">

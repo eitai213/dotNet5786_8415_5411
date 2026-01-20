@@ -5,6 +5,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
+using System.Diagnostics;
+using System.Threading;
 using System.Text.Json;
 using System.Threading.Tasks;
 
@@ -208,7 +210,7 @@ namespace Helpers
                 if (order == null)
                     throw new BlDoesNotExistException("Order not found");
 
-                    deliveries = s_dal.Delivery.ReadAll(d => d.OrderId == orderId).ToList();
+                var status = GetOrderStatus(orderId);
 
                 if (status == OrderStatus.Delivered)
                     throw new BlInvalidActionException("can't cancel Order that already deliverd");
@@ -278,9 +280,6 @@ namespace Helpers
                     ?? throw new BlDoesNotExistException($"Order {orderId} not found");
                 var doCourier = s_dal.Courier.Read(courierId)
                     ?? throw new BlDoesNotExistException($"Courier {courierId} not found");
-
-                        last.DeliveryFinalState = DO.OrderStatus.Cancelled;
-                        last.DeliveryEndTime = AdminManager.GetClock();
 
                 // 3. בדיקת סטטוס השליח
                 if (!doCourier.IsActive)
@@ -582,6 +581,21 @@ namespace Helpers
             // קריאה למתודת הרשת האסינכרונית
             return await Tools.GetActualDistanceAsync(shopLat, shopLon, customerLat, customerLon, transportType);
         }
+
+
+
+        /// <summary>
+        /// מחשב את הנסיעה בפועל מהחברה לכתובת ההזמנה (ההבדל בין המתודה הזו למתודה שמעליה זה שהיא מחזירה double ולא טיפוס אחר)
+        /// </summary>
+        /// <param name="doOrder"></param>
+        /// <param name="transportType"></param>
+        /// <returns></returns>
+        internal static double? CalculateActualDistance(DO.Order doOrder, BO.TransportType transportType) =>
+            CalculateActualDistanceAsync(doOrder, transportType).GetAwaiter().GetResult();
+
+
+
+
 
         /// <summary>
         /// מחזירה את כמות המשלוחים שבוצעו (או משויכים) להזמנה ספציפית

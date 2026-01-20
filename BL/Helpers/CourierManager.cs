@@ -195,7 +195,7 @@ internal static class CourierManager
                 throw new BlInvalidActionException("Only the manager can add a courier");
 
             if (string.IsNullOrWhiteSpace(courier.Password))
-                throw new BlInvalidActionException("Initial courier password is required.");
+              throw new BlInvalidActionException("Initial courier password is required.");
 
             string hashed = Helpers.SecurityAndSalary.HashPassword(courier.Password);
 

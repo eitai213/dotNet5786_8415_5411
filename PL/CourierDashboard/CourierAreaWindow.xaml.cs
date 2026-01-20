@@ -35,7 +35,18 @@ namespace PL.CourierDashboard // חייב להיות תואם ל-x:Class ב-XAML
 
         public static readonly DependencyProperty HasNoActiveOrderProperty =
             DependencyProperty.Register("HasNoActiveOrder", typeof(bool), typeof(CourierAreaWindow), new PropertyMetadata(true));
+
+        // Optional: new password for the courier (empty = keep current password)
+        public string NewPassword
+        {
+            get { return (string)GetValue(NewPasswordProperty); }
+            set { SetValue(NewPasswordProperty, value); }
+        }
+
+        public static readonly DependencyProperty NewPasswordProperty =
+            DependencyProperty.Register(nameof(NewPassword), typeof(string), typeof(CourierAreaWindow), new PropertyMetadata(string.Empty));
         #endregion
+
 
         public CourierAreaWindow(int id)
         {
@@ -114,15 +125,42 @@ namespace PL.CourierDashboard // חייב להיות תואם ל-x:Class ב-XAML
         {
             try
             {
-                s_bl.Courier.UpdateCourier(_courierId, CurrentCourier); //
+                // If user typed a new password, validate strength and send it to BL.
+                if (!string.IsNullOrWhiteSpace(NewPassword))
+                {
+                    bool strong =
+                        NewPassword.Length >= 8 &&
+                        NewPassword.Any(char.IsUpper) &&
+                        NewPassword.Any(char.IsLower) &&
+                        NewPassword.Any(char.IsDigit) &&
+                        NewPassword.Any(ch => !char.IsLetterOrDigit(ch));
+
+                    if (!strong)
+                    {
+                        MessageBox.Show(
+                            "Password must be strong:\n- 8+ characters\n- Uppercase + lowercase\n- At least one digit\n- At least one special character",
+                            "Weak password",
+                            MessageBoxButton.OK,
+                            MessageBoxImage.Warning);
+                        return;
+                    }
+
+                    // BL will hash/store; empty keeps the existing password.
+                    CurrentCourier.Password = NewPassword;
+                }
+
+                s_bl.Courier.UpdateCourier(_courierId, CurrentCourier);
                 MessageBox.Show("Details updated.");
-                // אין צורך לקרוא ל-refresh ידנית אם ה-Update ב-BL מפעיל את ה-Observer
+
+                // Clear the password box after success
+                NewPassword = string.Empty;
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, "Fail", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
+
         #endregion
 
         #region Closing Order Logic
