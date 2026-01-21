@@ -227,8 +227,8 @@
     <Email>courier2133@gmail.com</Email>
     <Password>PBKDF2$100000$0Qw32A2PlvHOzX2cW7U25A==$+PJbu7iYSSuT3fPMn+yURQAXY857pi71aMhZt1f/Am4=</Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>50</MaximumDistanceToDelivery>
+    <MaximumDistanceToDelivery>500</MaximumDistanceToDelivery>
     <StartTimeOfWork>2026-01-21T15:24:56.0568214+02:00</StartTimeOfWork>
-    <OrderType>Car</OrderType>
+    <OrderType>Foot</OrderType>
   </Courier>
 </ArrayOfCourier>

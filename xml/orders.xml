@@ -441,17 +441,6 @@
     <OrderTimeStart>2026-01-21T14:06:23.6030834+02:00</OrderTimeStart>
   </Order>
   <Order>
-    <Id>1040</Id>
-    <OrderType>singlePatty</OrderType>
-    <OrderVerbalDscription>Extra rare, just sear it</OrderVerbalDscription>
-    <address>1 Jaffa Road, Jerusalem, Israel</address>
-    <Latitude>31.738763378492177</Latitude>
-    <Longitude>35.10600240656627</Longitude>
-    <OrdererFullName>Brandon Torres</OrdererFullName>
-    <OrdererPhoneNumber>0552107699</OrdererPhoneNumber>
-    <OrderTimeStart>2026-01-21T14:04:23.6030834+02:00</OrderTimeStart>
-  </Order>
-  <Order>
     <Id>1041</Id>
     <OrderType>doublePatty</OrderType>
     <OrderVerbalDscription>Mayo and mustard mix</OrderVerbalDscription>
@@ -549,5 +538,16 @@
     <OrdererFullName>Rebecca Alvarez</OrdererFullName>
     <OrdererPhoneNumber>0543050980</OrdererPhoneNumber>
     <OrderTimeStart>2026-01-21T14:38:23.6030834+02:00</OrderTimeStart>
+  </Order>
+  <Order>
+    <Id>1040</Id>
+    <OrderType>doublePatty</OrderType>
+    <OrderVerbalDscription>Extra rare, just sear it</OrderVerbalDscription>
+    <address>1 Jaffa Road, Jerusalem, Israel</address>
+    <Latitude>31.769342</Latitude>
+    <Longitude>35.22597</Longitude>
+    <OrdererFullName>Brandon Torres</OrdererFullName>
+    <OrdererPhoneNumber>0552107699</OrdererPhoneNumber>
+    <OrderTimeStart>2026-01-21T15:21:23.6030834+02:00</OrderTimeStart>
   </Order>
 </ArrayOfOrder>

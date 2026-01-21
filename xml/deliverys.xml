@@ -302,4 +302,24 @@
     <DeliveryFinalState>Delivered</DeliveryFinalState>
     <DeliveryEndTime>2026-01-21T15:21:23.6030834+02:00</DeliveryEndTime>
   </Delivery>
+  <Delivery>
+    <Id>10032</Id>
+    <OrderId>1002</OrderId>
+    <CourierId>111111111</CourierId>
+    <DeliveryType>Foot</DeliveryType>
+    <DeliveryStartTime>2026-01-21T15:21:23.6030834+02:00</DeliveryStartTime>
+    <ActualDistance>15.4525</ActualDistance>
+    <DeliveryFinalState>Delivered</DeliveryFinalState>
+    <DeliveryEndTime>2026-01-21T15:21:23.6030834+02:00</DeliveryEndTime>
+  </Delivery>
+  <Delivery>
+    <Id>10033</Id>
+    <OrderId>1011</OrderId>
+    <CourierId>111111111</CourierId>
+    <DeliveryType>Foot</DeliveryType>
+    <DeliveryStartTime>2026-01-21T15:21:23.6030834+02:00</DeliveryStartTime>
+    <ActualDistance>10.968200000000001</ActualDistance>
+    <DeliveryFinalState>CustomerRefused</DeliveryFinalState>
+    <DeliveryEndTime>2026-01-21T15:21:23.6030834+02:00</DeliveryEndTime>
+  </Delivery>
 </ArrayOfDelivery>
