@@ -3,9 +3,9 @@
     "Profile 1": {
       "commandName": "Project",
       "environmentVariables": {
-        "TALBAZ_SMTP_USER": "manger21333@gmail.com",
-        "TALBAZ_SMTP_PASS": "opooebjrofgyokvk",
-        "TALBAZ_SMTP_FROM": "manger21333@gmail.com",
+        "TALBAZ_SMTP_USER": "manger2213@gmail.com",
+        "TALBAZ_SMTP_PASS": "ycloaxrsfbeylrgn",
+        "TALBAZ_SMTP_FROM": "manger2213@gmail.com",
         "TALBAZ_COURIER_INBOX": "courier2133@gmail.com"
       }
     }

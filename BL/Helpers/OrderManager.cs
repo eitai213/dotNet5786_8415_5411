@@ -374,6 +374,7 @@ namespace Helpers
                 }
 
                 // notify observers outside lock
+                OrderManager.Observers.NotifyItemUpdated(doDelivery.OrderId);
                 Observers.NotifyItemUpdated(courierId);
                 Observers.NotifyItemUpdated(doDelivery.OrderId);
                 Observers.NotifyListUpdated();

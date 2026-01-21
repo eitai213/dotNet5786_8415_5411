@@ -166,8 +166,26 @@ internal static class AdminManager
             {
                 ResetDB();
 
-                // --- 1. הוספת 20 שליחים ---
-                List<int> courierIds = new();
+
+            List<int> courierIds = new();
+
+
+            /////הוספת השליח שמופיע בדוח פרויקט
+            int Id = 111111111;
+            courierIds.Add(Id);
+            s_dal.Courier.Create(new DO.Courier(
+                id: Id,
+                name: "שימחה מוצים",
+                phone: "0501234567",
+                email: $"courier2133@gmail.com",
+                password: "Aa!!1234",
+                isActive: true,
+                maxDistance: 50,
+                startTime: DateTime.Now.AddMonths(-rand.Next(1, 12)),
+                OrderTypeVehcile: DO.TransportType.Car));
+
+
+            // --- 1. הוספת 20 שליחים ---
                 for (int i = 0; i < 20; i++)
                 {
                     int cId = 200000001 + i;
@@ -184,19 +202,6 @@ internal static class AdminManager
                         OrderTypeVehcile: (DO.TransportType)(i % 3)
                     ));
                 }
-                /////הוספת השליח שמופיע בדוח פרויקט
-            int Id = 111111111;
-            courierIds.Add(Id);
-            s_dal.Courier.Create(new DO.Courier(
-                id: Id,
-                name: "שימחה מוצים",
-                phone: "0501234567",
-                email: $"courier2133@gmail.com",
-                password: "Aa!!1234",
-                isActive: true,
-                maxDistance: 50,
-                startTime: DateTime.Now.AddMonths(-rand.Next(1, 12)),
-                OrderTypeVehcile: DO.TransportType.Car));
 
 
                 // --- 2. הוספת 50 הזמנות ---

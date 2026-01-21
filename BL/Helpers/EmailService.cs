@@ -16,7 +16,7 @@ namespace Helpers
         // =========================
         // ✳️ שים פה את המיילים כמו שביקשת.
         // ✳️ את הסיסמה אל תשמור ב-Git. עדיף Environment Variables / קובץ שלא נכנס לריפו.
-        private const string DefaultManagerEmail = "manger21333@gmail.com";
+        private const string DefaultManagerEmail = "manger2213@gmail.com";
         private const string DefaultCouriersInbox = "courier2133@gmail.com";
 
         // SMTP for Gmail (default)
