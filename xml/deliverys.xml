@@ -3,323 +3,281 @@
   <Delivery>
     <Id>10000</Id>
     <OrderId>1000</OrderId>
-    <CourierId>200000001</CourierId>
-    <DeliveryType>Foot</DeliveryType>
-    <DeliveryStartTime>2026-01-21T14:18:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>0.4</ActualDistance>
+    <CourierId>200000002</CourierId>
+    <DeliveryType>Motorcycle</DeliveryType>
+    <DeliveryStartTime>2026-01-21T15:34:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>2.85</ActualDistance>
     <DeliveryFinalState>Cancelled</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T14:49:23.6030834+02:00</DeliveryEndTime>
+    <DeliveryEndTime>2026-01-21T16:19:16.2972254+02:00</DeliveryEndTime>
   </Delivery>
   <Delivery>
     <Id>10001</Id>
     <OrderId>1001</OrderId>
-    <CourierId>200000015</CourierId>
-    <DeliveryType>Bicycle</DeliveryType>
-    <DeliveryStartTime>2026-01-21T13:51:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>5.67</ActualDistance>
-    <DeliveryFinalState>Cancelled</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T14:33:23.6030834+02:00</DeliveryEndTime>
+    <CourierId>200000010</CourierId>
+    <DeliveryType>Motorcycle</DeliveryType>
+    <DeliveryStartTime>2026-01-21T15:06:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>3.98</ActualDistance>
+    <DeliveryFinalState>Delivered</DeliveryFinalState>
+    <DeliveryEndTime>2026-01-21T15:46:16.2972254+02:00</DeliveryEndTime>
   </Delivery>
   <Delivery>
     <Id>10002</Id>
     <OrderId>1002</OrderId>
-    <CourierId>200000012</CourierId>
+    <CourierId>200000020</CourierId>
     <DeliveryType>Foot</DeliveryType>
-    <DeliveryStartTime>2026-01-21T13:23:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>4.36</ActualDistance>
-    <DeliveryFinalState>CustomerRefused</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T14:05:23.6030834+02:00</DeliveryEndTime>
+    <DeliveryStartTime>2026-01-21T15:32:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>1.8</ActualDistance>
+    <DeliveryFinalState>Cancelled</DeliveryFinalState>
+    <DeliveryEndTime>2026-01-21T15:55:16.2972254+02:00</DeliveryEndTime>
   </Delivery>
   <Delivery>
     <Id>10003</Id>
     <OrderId>1003</OrderId>
-    <CourierId>200000013</CourierId>
-    <DeliveryType>Motorcycle</DeliveryType>
-    <DeliveryStartTime>2026-01-21T14:27:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>1.98</ActualDistance>
+    <CourierId>200000001</CourierId>
+    <DeliveryType>Bicycle</DeliveryType>
+    <DeliveryStartTime>2026-01-21T15:47:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>11.8</ActualDistance>
     <DeliveryFinalState>Cancelled</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T15:15:23.6030834+02:00</DeliveryEndTime>
+    <DeliveryEndTime>2026-01-21T16:22:16.2972254+02:00</DeliveryEndTime>
   </Delivery>
   <Delivery>
     <Id>10004</Id>
     <OrderId>1004</OrderId>
-    <CourierId>200000013</CourierId>
-    <DeliveryType>Foot</DeliveryType>
-    <DeliveryStartTime>2026-01-21T14:46:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>6.36</ActualDistance>
-    <DeliveryFinalState>Cancelled</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T15:10:23.6030834+02:00</DeliveryEndTime>
+    <CourierId>200000015</CourierId>
+    <DeliveryType>Bicycle</DeliveryType>
+    <DeliveryStartTime>2026-01-21T15:34:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>13.61</ActualDistance>
+    <DeliveryFinalState>CustomerRefused</DeliveryFinalState>
+    <DeliveryEndTime>2026-01-21T16:18:16.2972254+02:00</DeliveryEndTime>
   </Delivery>
   <Delivery>
     <Id>10005</Id>
     <OrderId>1005</OrderId>
-    <CourierId>200000001</CourierId>
-    <DeliveryType>Bicycle</DeliveryType>
-    <DeliveryStartTime>2026-01-21T14:19:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>6.08</ActualDistance>
-    <DeliveryFinalState>CustomerRefused</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T14:45:23.6030834+02:00</DeliveryEndTime>
+    <CourierId>200000006</CourierId>
+    <DeliveryType>Foot</DeliveryType>
+    <DeliveryStartTime>2026-01-21T14:38:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>5.07</ActualDistance>
+    <DeliveryFinalState>Delivered</DeliveryFinalState>
+    <DeliveryEndTime>2026-01-21T15:24:16.2972254+02:00</DeliveryEndTime>
   </Delivery>
   <Delivery>
     <Id>10006</Id>
     <OrderId>1006</OrderId>
-    <CourierId>200000011</CourierId>
-    <DeliveryType>Bicycle</DeliveryType>
-    <DeliveryStartTime>2026-01-21T14:32:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>3.39</ActualDistance>
-    <DeliveryFinalState>Delivered</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T15:18:23.6030834+02:00</DeliveryEndTime>
+    <CourierId>200000016</CourierId>
+    <DeliveryType>Motorcycle</DeliveryType>
+    <DeliveryStartTime>2026-01-21T14:34:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>11.57</ActualDistance>
+    <DeliveryFinalState>Cancelled</DeliveryFinalState>
+    <DeliveryEndTime>2026-01-21T15:20:16.2972254+02:00</DeliveryEndTime>
   </Delivery>
   <Delivery>
     <Id>10007</Id>
     <OrderId>1007</OrderId>
-    <CourierId>200000011</CourierId>
+    <CourierId>200000019</CourierId>
     <DeliveryType>Motorcycle</DeliveryType>
-    <DeliveryStartTime>2026-01-21T13:45:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>6.33</ActualDistance>
-    <DeliveryFinalState>Delivered</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T14:23:23.6030834+02:00</DeliveryEndTime>
+    <DeliveryStartTime>2026-01-21T14:39:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>1.75</ActualDistance>
+    <DeliveryFinalState>Cancelled</DeliveryFinalState>
+    <DeliveryEndTime>2026-01-21T15:05:16.2972254+02:00</DeliveryEndTime>
   </Delivery>
   <Delivery>
     <Id>10008</Id>
     <OrderId>1008</OrderId>
-    <CourierId>200000004</CourierId>
+    <CourierId>200000001</CourierId>
     <DeliveryType>Foot</DeliveryType>
-    <DeliveryStartTime>2026-01-21T14:45:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>4.49</ActualDistance>
-    <DeliveryFinalState>Cancelled</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T15:30:23.6030834+02:00</DeliveryEndTime>
+    <DeliveryStartTime>2026-01-21T15:36:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>10.13</ActualDistance>
+    <DeliveryFinalState>Delivered</DeliveryFinalState>
+    <DeliveryEndTime>2026-01-21T16:13:16.2972254+02:00</DeliveryEndTime>
   </Delivery>
   <Delivery>
     <Id>10009</Id>
     <OrderId>1009</OrderId>
-    <CourierId>200000017</CourierId>
+    <CourierId>200000013</CourierId>
     <DeliveryType>Motorcycle</DeliveryType>
-    <DeliveryStartTime>2026-01-21T13:42:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>13</ActualDistance>
-    <DeliveryFinalState>Cancelled</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T14:11:23.6030834+02:00</DeliveryEndTime>
+    <DeliveryStartTime>2026-01-21T15:19:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>6.9</ActualDistance>
+    <DeliveryFinalState>Delivered</DeliveryFinalState>
+    <DeliveryEndTime>2026-01-21T15:58:16.2972254+02:00</DeliveryEndTime>
   </Delivery>
   <Delivery>
     <Id>10010</Id>
     <OrderId>1010</OrderId>
-    <CourierId>200000001</CourierId>
-    <DeliveryType>Motorcycle</DeliveryType>
-    <DeliveryStartTime>2026-01-21T13:25:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>13.1</ActualDistance>
-    <DeliveryFinalState>CustomerRefused</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T13:55:23.6030834+02:00</DeliveryEndTime>
+    <CourierId>200000019</CourierId>
+    <DeliveryType>Bicycle</DeliveryType>
+    <DeliveryStartTime>2026-01-21T14:33:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>12.7</ActualDistance>
+    <DeliveryFinalState>Cancelled</DeliveryFinalState>
+    <DeliveryEndTime>2026-01-21T15:11:16.2972254+02:00</DeliveryEndTime>
   </Delivery>
   <Delivery>
     <Id>10011</Id>
     <OrderId>1011</OrderId>
     <CourierId>200000006</CourierId>
-    <DeliveryType>Bicycle</DeliveryType>
-    <DeliveryStartTime>2026-01-21T14:31:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>12.37</ActualDistance>
-    <DeliveryFinalState>CustomerRefused</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T15:07:23.6030834+02:00</DeliveryEndTime>
+    <DeliveryType>Motorcycle</DeliveryType>
+    <DeliveryStartTime>2026-01-21T14:43:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>2.51</ActualDistance>
+    <DeliveryFinalState>Cancelled</DeliveryFinalState>
+    <DeliveryEndTime>2026-01-21T15:08:16.2972254+02:00</DeliveryEndTime>
   </Delivery>
   <Delivery>
     <Id>10012</Id>
     <OrderId>1012</OrderId>
-    <CourierId>200000011</CourierId>
-    <DeliveryType>Motorcycle</DeliveryType>
-    <DeliveryStartTime>2026-01-21T13:27:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>9.53</ActualDistance>
-    <DeliveryFinalState>CustomerRefused</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T14:13:23.6030834+02:00</DeliveryEndTime>
+    <CourierId>200000013</CourierId>
+    <DeliveryType>Bicycle</DeliveryType>
+    <DeliveryStartTime>2026-01-21T14:33:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>3.16</ActualDistance>
+    <DeliveryFinalState>Cancelled</DeliveryFinalState>
+    <DeliveryEndTime>2026-01-21T15:06:16.2972254+02:00</DeliveryEndTime>
   </Delivery>
   <Delivery>
     <Id>10013</Id>
     <OrderId>1013</OrderId>
-    <CourierId>200000018</CourierId>
-    <DeliveryType>Motorcycle</DeliveryType>
-    <DeliveryStartTime>2026-01-21T13:23:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>2.28</ActualDistance>
-    <DeliveryFinalState>Cancelled</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T14:10:23.6030834+02:00</DeliveryEndTime>
+    <CourierId>200000012</CourierId>
+    <DeliveryType>Foot</DeliveryType>
+    <DeliveryStartTime>2026-01-21T15:44:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>5.85</ActualDistance>
+    <DeliveryFinalState>Delivered</DeliveryFinalState>
+    <DeliveryEndTime>2026-01-21T16:08:16.2972254+02:00</DeliveryEndTime>
   </Delivery>
   <Delivery>
     <Id>10014</Id>
     <OrderId>1014</OrderId>
-    <CourierId>200000010</CourierId>
-    <DeliveryType>Motorcycle</DeliveryType>
-    <DeliveryStartTime>2026-01-21T14:08:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>3.85</ActualDistance>
-    <DeliveryFinalState>CustomerRefused</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T14:33:23.6030834+02:00</DeliveryEndTime>
+    <CourierId>200000016</CourierId>
+    <DeliveryType>Foot</DeliveryType>
+    <DeliveryStartTime>2026-01-21T14:50:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>12.7</ActualDistance>
+    <DeliveryFinalState>Cancelled</DeliveryFinalState>
+    <DeliveryEndTime>2026-01-21T15:14:16.2972254+02:00</DeliveryEndTime>
   </Delivery>
   <Delivery>
     <Id>10015</Id>
     <OrderId>1015</OrderId>
-    <CourierId>200000017</CourierId>
-    <DeliveryType>Motorcycle</DeliveryType>
-    <DeliveryStartTime>2026-01-21T14:39:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>5</ActualDistance>
-    <DeliveryFinalState>Cancelled</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T14:59:23.6030834+02:00</DeliveryEndTime>
+    <CourierId>200000018</CourierId>
+    <DeliveryType>Foot</DeliveryType>
+    <DeliveryStartTime>2026-01-21T15:38:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>0.97</ActualDistance>
+    <DeliveryFinalState>Delivered</DeliveryFinalState>
+    <DeliveryEndTime>2026-01-21T16:00:16.2972254+02:00</DeliveryEndTime>
   </Delivery>
   <Delivery>
     <Id>10016</Id>
     <OrderId>1016</OrderId>
-    <CourierId>111111111</CourierId>
+    <CourierId>200000009</CourierId>
     <DeliveryType>Foot</DeliveryType>
-    <DeliveryStartTime>2026-01-21T14:26:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>11.42</ActualDistance>
-    <DeliveryFinalState>CustomerRefused</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T14:56:23.6030834+02:00</DeliveryEndTime>
+    <DeliveryStartTime>2026-01-21T15:53:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>13.38</ActualDistance>
+    <DeliveryFinalState>Delivered</DeliveryFinalState>
+    <DeliveryEndTime>2026-01-21T16:18:16.2972254+02:00</DeliveryEndTime>
   </Delivery>
   <Delivery>
     <Id>10017</Id>
     <OrderId>1017</OrderId>
-    <CourierId>200000004</CourierId>
-    <DeliveryType>Foot</DeliveryType>
-    <DeliveryStartTime>2026-01-21T13:29:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>5.78</ActualDistance>
+    <CourierId>200000009</CourierId>
+    <DeliveryType>Motorcycle</DeliveryType>
+    <DeliveryStartTime>2026-01-21T14:52:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>5.31</ActualDistance>
     <DeliveryFinalState>Delivered</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T14:03:23.6030834+02:00</DeliveryEndTime>
+    <DeliveryEndTime>2026-01-21T15:28:16.2972254+02:00</DeliveryEndTime>
   </Delivery>
   <Delivery>
     <Id>10018</Id>
     <OrderId>1018</OrderId>
-    <CourierId>200000005</CourierId>
+    <CourierId>200000009</CourierId>
     <DeliveryType>Bicycle</DeliveryType>
-    <DeliveryStartTime>2026-01-21T14:11:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>10.96</ActualDistance>
-    <DeliveryFinalState>CustomerRefused</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T14:44:23.6030834+02:00</DeliveryEndTime>
+    <DeliveryStartTime>2026-01-21T14:29:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>11.84</ActualDistance>
+    <DeliveryFinalState>Delivered</DeliveryFinalState>
+    <DeliveryEndTime>2026-01-21T14:57:16.2972254+02:00</DeliveryEndTime>
   </Delivery>
   <Delivery>
     <Id>10019</Id>
     <OrderId>1019</OrderId>
     <CourierId>200000012</CourierId>
-    <DeliveryType>Foot</DeliveryType>
-    <DeliveryStartTime>2026-01-21T14:07:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>2.38</ActualDistance>
-    <DeliveryFinalState>Cancelled</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T14:53:23.6030834+02:00</DeliveryEndTime>
-  </Delivery>
-  <Delivery>
-    <Id>10021</Id>
-    <OrderId>1021</OrderId>
-    <CourierId>200000011</CourierId>
-    <DeliveryType>Bicycle</DeliveryType>
-    <DeliveryStartTime>2026-01-21T13:45:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>1.44</ActualDistance>
-  </Delivery>
-  <Delivery>
-    <Id>10022</Id>
-    <OrderId>1022</OrderId>
-    <CourierId>200000010</CourierId>
     <DeliveryType>Motorcycle</DeliveryType>
-    <DeliveryStartTime>2026-01-21T14:48:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>14.31</ActualDistance>
-  </Delivery>
-  <Delivery>
-    <Id>10023</Id>
-    <OrderId>1023</OrderId>
-    <CourierId>200000004</CourierId>
-    <DeliveryType>Bicycle</DeliveryType>
-    <DeliveryStartTime>2026-01-21T13:56:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>0.84</ActualDistance>
-  </Delivery>
-  <Delivery>
-    <Id>10024</Id>
-    <OrderId>1024</OrderId>
-    <CourierId>200000006</CourierId>
-    <DeliveryType>Foot</DeliveryType>
-    <DeliveryStartTime>2026-01-21T14:10:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>3.93</ActualDistance>
-  </Delivery>
-  <Delivery>
-    <Id>10025</Id>
-    <OrderId>1025</OrderId>
-    <CourierId>200000015</CourierId>
-    <DeliveryType>Foot</DeliveryType>
-    <DeliveryStartTime>2026-01-21T14:34:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>0.46</ActualDistance>
-  </Delivery>
-  <Delivery>
-    <Id>10026</Id>
-    <OrderId>1026</OrderId>
-    <CourierId>200000008</CourierId>
-    <DeliveryType>Motorcycle</DeliveryType>
-    <DeliveryStartTime>2026-01-21T13:27:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>10.65</ActualDistance>
-  </Delivery>
-  <Delivery>
-    <Id>10027</Id>
-    <OrderId>1027</OrderId>
-    <CourierId>200000012</CourierId>
-    <DeliveryType>Foot</DeliveryType>
-    <DeliveryStartTime>2026-01-21T14:10:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>8.9</ActualDistance>
-  </Delivery>
-  <Delivery>
-    <Id>10028</Id>
-    <OrderId>1028</OrderId>
-    <CourierId>200000020</CourierId>
-    <DeliveryType>Foot</DeliveryType>
-    <DeliveryStartTime>2026-01-21T14:25:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>3.78</ActualDistance>
-  </Delivery>
-  <Delivery>
-    <Id>10029</Id>
-    <OrderId>1029</OrderId>
-    <CourierId>200000003</CourierId>
-    <DeliveryType>Bicycle</DeliveryType>
-    <DeliveryStartTime>2026-01-21T13:39:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>9.88</ActualDistance>
+    <DeliveryStartTime>2026-01-21T14:26:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>9.72</ActualDistance>
+    <DeliveryFinalState>Delivered</DeliveryFinalState>
+    <DeliveryEndTime>2026-01-21T14:58:16.2972254+02:00</DeliveryEndTime>
   </Delivery>
   <Delivery>
     <Id>10020</Id>
     <OrderId>1020</OrderId>
-    <CourierId>111111111</CourierId>
+    <CourierId>200000011</CourierId>
+    <DeliveryType>Motorcycle</DeliveryType>
+    <DeliveryStartTime>2026-01-21T14:47:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>3.3</ActualDistance>
+  </Delivery>
+  <Delivery>
+    <Id>10021</Id>
+    <OrderId>1021</OrderId>
+    <CourierId>200000009</CourierId>
     <DeliveryType>Foot</DeliveryType>
-    <DeliveryStartTime>2026-01-21T14:00:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>14.56</ActualDistance>
-    <DeliveryFinalState>Cancelled</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T15:21:23.6030834+02:00</DeliveryEndTime>
+    <DeliveryStartTime>2026-01-21T14:44:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>14.25</ActualDistance>
   </Delivery>
   <Delivery>
-    <Id>10030</Id>
-    <OrderId>1005</OrderId>
-    <CourierId>111111111</CourierId>
-    <DeliveryType>Car</DeliveryType>
-    <DeliveryStartTime>2026-01-21T15:21:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>15.8613</ActualDistance>
-    <DeliveryFinalState>Delivered</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T15:21:23.6030834+02:00</DeliveryEndTime>
+    <Id>10022</Id>
+    <OrderId>1022</OrderId>
+    <CourierId>200000005</CourierId>
+    <DeliveryType>Bicycle</DeliveryType>
+    <DeliveryStartTime>2026-01-21T14:35:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>9.89</ActualDistance>
   </Delivery>
   <Delivery>
-    <Id>10031</Id>
-    <OrderId>1010</OrderId>
-    <CourierId>111111111</CourierId>
-    <DeliveryType>Car</DeliveryType>
-    <DeliveryStartTime>2026-01-21T15:21:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>18.0679</ActualDistance>
-    <DeliveryFinalState>Delivered</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T15:21:23.6030834+02:00</DeliveryEndTime>
-  </Delivery>
-  <Delivery>
-    <Id>10032</Id>
-    <OrderId>1002</OrderId>
-    <CourierId>111111111</CourierId>
+    <Id>10023</Id>
+    <OrderId>1023</OrderId>
+    <CourierId>200000012</CourierId>
     <DeliveryType>Foot</DeliveryType>
-    <DeliveryStartTime>2026-01-21T15:21:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>15.4525</ActualDistance>
-    <DeliveryFinalState>Delivered</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T15:21:23.6030834+02:00</DeliveryEndTime>
+    <DeliveryStartTime>2026-01-21T15:15:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>9.34</ActualDistance>
   </Delivery>
   <Delivery>
-    <Id>10033</Id>
-    <OrderId>1011</OrderId>
+    <Id>10024</Id>
+    <OrderId>1024</OrderId>
+    <CourierId>200000003</CourierId>
+    <DeliveryType>Bicycle</DeliveryType>
+    <DeliveryStartTime>2026-01-21T15:37:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>3.55</ActualDistance>
+  </Delivery>
+  <Delivery>
+    <Id>10025</Id>
+    <OrderId>1025</OrderId>
+    <CourierId>200000020</CourierId>
+    <DeliveryType>Motorcycle</DeliveryType>
+    <DeliveryStartTime>2026-01-21T15:09:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>3.13</ActualDistance>
+  </Delivery>
+  <Delivery>
+    <Id>10026</Id>
+    <OrderId>1026</OrderId>
+    <CourierId>200000002</CourierId>
+    <DeliveryType>Bicycle</DeliveryType>
+    <DeliveryStartTime>2026-01-21T14:48:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>9.62</ActualDistance>
+  </Delivery>
+  <Delivery>
+    <Id>10027</Id>
+    <OrderId>1027</OrderId>
     <CourierId>111111111</CourierId>
+    <DeliveryType>Bicycle</DeliveryType>
+    <DeliveryStartTime>2026-01-21T15:09:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>8.48</ActualDistance>
+  </Delivery>
+  <Delivery>
+    <Id>10028</Id>
+    <OrderId>1028</OrderId>
+    <CourierId>200000013</CourierId>
     <DeliveryType>Foot</DeliveryType>
-    <DeliveryStartTime>2026-01-21T15:21:23.6030834+02:00</DeliveryStartTime>
-    <ActualDistance>10.968200000000001</ActualDistance>
-    <DeliveryFinalState>CustomerRefused</DeliveryFinalState>
-    <DeliveryEndTime>2026-01-21T15:21:23.6030834+02:00</DeliveryEndTime>
+    <DeliveryStartTime>2026-01-21T15:30:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>9.25</ActualDistance>
+  </Delivery>
+  <Delivery>
+    <Id>10029</Id>
+    <OrderId>1029</OrderId>
+    <CourierId>200000010</CourierId>
+    <DeliveryType>Foot</DeliveryType>
+    <DeliveryStartTime>2026-01-21T15:12:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>2.64</ActualDistance>
   </Delivery>
 </ArrayOfDelivery>
