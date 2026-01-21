@@ -166,26 +166,6 @@
                             </StackPanel>
 
                             <StackPanel Margin="5">
-                                <TextBlock Text="Average Car Speed (km/h):" FontWeight="Bold"/>
-                                <TextBox Text="{Binding Configuration.AverageCarSpeed, UpdateSourceTrigger=PropertyChanged}" FontSize="15" Margin="0,5,10,0"/>
-                            </StackPanel>
-
-                            <StackPanel Margin="5">
-                                <TextBlock Text="Average Motorcycle Speed (km/h):" FontWeight="Bold"/>
-                                <TextBox Text="{Binding Configuration.AverageMCSpeed, UpdateSourceTrigger=PropertyChanged}" FontSize="15" Margin="0,5,0,0"/>
-                            </StackPanel>
-
-                            <StackPanel Margin="5">
-                                <TextBlock Text="Average Bicycle Speed (km/h):" FontWeight="Bold"/>
-                                <TextBox Text="{Binding Configuration.AverageBCSpeed, UpdateSourceTrigger=PropertyChanged}" FontSize="15" Margin="0,5,10,0"/>
-                            </StackPanel>
-
-                            <StackPanel Margin="5">
-                                <TextBlock Text="Average Walk Speed (km/h):" FontWeight="Bold"/>
-                                <TextBox Text="{Binding Configuration.AverageWalkSpeed, UpdateSourceTrigger=PropertyChanged}" FontSize="15" Margin="0,5,0,0"/>
-                            </StackPanel>
-
-                            <StackPanel Margin="5">
                                 <TextBlock Text="Courier Inactive Range:" FontWeight="Bold"/>
                                 <TextBox Text="{Binding Configuration.UnActiveTimeRange, UpdateSourceTrigger=PropertyChanged}" FontSize="15" Margin="0,5,10,0"/>
                             </StackPanel>

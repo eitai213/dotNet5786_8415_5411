@@ -7,8 +7,8 @@
     <Email>courier0@gmail.com</Email>
     <Password>PBKDF2$100000$R9Syr/gWEVT2f+Iq6yY45w==$DIwoMCIyOOic2ZHlzt5EcU7q3sg7CvBQPRj/ugpzc0k=</Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>47</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-03-21T16:25:16.412092+02:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>23</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-11-21T16:12:19.9306382+02:00</StartTimeOfWork>
     <OrderType>Foot</OrderType>
   </Courier>
   <Courier>
@@ -18,8 +18,8 @@
     <Email>courier1@gmail.com</Email>
     <Password>PBKDF2$100000$zbQDJVEZQEP+hW5E7QVk6A==$pKuPCpsX6jU1n7W5s9Dx0MI/HWmRzhCaus4GTagjaJE=</Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>23</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-11-21T16:25:16.4293309+02:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>13</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-12-21T16:12:19.9524694+02:00</StartTimeOfWork>
     <OrderType>Bicycle</OrderType>
   </Courier>
   <Courier>
@@ -30,7 +30,7 @@
     <Password>PBKDF2$100000$PnEBJ/4RSPVp3RCoybj2Fw==$1vb/6s8nYeeCJSf3Au8EjNF8GMVYnqyt9ZU0i0yc3lw=</Password>
     <IsActive>true</IsActive>
     <MaximumDistanceToDelivery>38</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-04-21T16:25:16.4448888+03:00</StartTimeOfWork>
+    <StartTimeOfWork>2025-02-21T16:12:19.9658417+02:00</StartTimeOfWork>
     <OrderType>Motorcycle</OrderType>
   </Courier>
   <Courier>
@@ -40,8 +40,8 @@
     <Email>courier3@gmail.com</Email>
     <Password>PBKDF2$100000$fdmtTUKZwOePbE/x6XPQQg==$oSSHNs6p4iPdEdVoqymXBLjnG9oTmvGGngk4qF/BNVU=</Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>26</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-03-21T16:25:16.4608728+02:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>27</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-10-21T16:12:19.9839572+03:00</StartTimeOfWork>
     <OrderType>Foot</OrderType>
   </Courier>
   <Courier>
@@ -51,8 +51,8 @@
     <Email>courier4@gmail.com</Email>
     <Password>PBKDF2$100000$16w7imLgl2pKy/+z3Dx5cw==$70LyVeFXLnsizw/57dZ1VSosB+GDTCOKLUI5nW5jex0=</Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>14</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-11-21T16:25:16.4766269+02:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>37</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-06-21T16:12:20.0032607+03:00</StartTimeOfWork>
     <OrderType>Bicycle</OrderType>
   </Courier>
   <Courier>
@@ -62,8 +62,8 @@
     <Email>courier5@gmail.com</Email>
     <Password>PBKDF2$100000$qB7CG+1qDJbVTHhAIZPnzw==$CT57dcv8oog4OkoXpsRhaozs2MwizjCo5Q/4vOFuMes=</Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>10</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-08-21T16:25:16.4920837+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>37</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-11-21T16:12:20.0159437+02:00</StartTimeOfWork>
     <OrderType>Motorcycle</OrderType>
   </Courier>
   <Courier>
@@ -71,10 +71,10 @@
     <Name>Kevin Young</Name>
     <PhoneNumber>0529940521</PhoneNumber>
     <Email>courier6@gmail.com</Email>
-    <Password>PBKDF2$100000$ukpmNyUPC7QPNrTFtg8o0Q==$Rm3sOWiXVNaRN6109fIn8wNPjml99f8e9aBHfY83nqY=</Password>
+    <Password>Aa!!1234</Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>12</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-10-21T16:25:16.5076688+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>16</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-07-21T16:12:20.0275961+03:00</StartTimeOfWork>
     <OrderType>Foot</OrderType>
   </Courier>
   <Courier>
@@ -84,8 +84,8 @@
     <Email>courier7@gmail.com</Email>
     <Password>PBKDF2$100000$p0Sp6COsHCxSzIfX+I/K+A==$sJ2HVyDlH2CTUxKkyF/C8cSQ5aYwdqaB8Srggne1kzM=</Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>35</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-09-21T16:25:16.5233946+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>38</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-07-21T16:12:20.0398037+03:00</StartTimeOfWork>
     <OrderType>Bicycle</OrderType>
   </Courier>
   <Courier>
@@ -95,8 +95,8 @@
     <Email>courier8@gmail.com</Email>
     <Password>PBKDF2$100000$La1KA2NSN8XJoGAaeUsRaA==$KlSYyrhaQ1z3YyA1LXh8VQ4jvJj8d7ajwLZTsX0naII=</Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>29</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-02-21T16:25:16.5392889+02:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>15</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-03-21T16:12:20.0530659+02:00</StartTimeOfWork>
     <OrderType>Motorcycle</OrderType>
   </Courier>
   <Courier>
@@ -106,8 +106,8 @@
     <Email>courier9@gmail.com</Email>
     <Password>PBKDF2$100000$W9sxE3X+4H9gVMvHz5LCUQ==$XKY8PChk2aKxy7k5mtMsIjcDtvRBBjvt5zuEw+uDqvk=</Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>41</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-09-21T16:25:16.554849+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>49</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-06-21T16:12:20.065842+03:00</StartTimeOfWork>
     <OrderType>Foot</OrderType>
   </Courier>
   <Courier>
@@ -117,8 +117,8 @@
     <Email>courier10@gmail.com</Email>
     <Password>PBKDF2$100000$PBNKNlzJyzKSUIGHxBaXlg==$skkPgb5F58NemmQGLT+raZMiQaSkj5bP21R5P9yUyd0=</Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>25</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-06-21T16:25:16.57017+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>29</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-10-21T16:12:20.0781633+03:00</StartTimeOfWork>
     <OrderType>Bicycle</OrderType>
   </Courier>
   <Courier>
@@ -128,8 +128,8 @@
     <Email>courier11@gmail.com</Email>
     <Password>PBKDF2$100000$PnPf/aeBkC8fv6RJR/V+fA==$oYTw/rvpwxwzOr3L1pcCKTot5RdhLmCuWHVsbiGZAk4=</Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>20</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-06-21T16:25:16.5856489+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>45</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-03-21T16:12:20.0907396+02:00</StartTimeOfWork>
     <OrderType>Motorcycle</OrderType>
   </Courier>
   <Courier>
@@ -139,8 +139,8 @@
     <Email>courier12@gmail.com</Email>
     <Password>PBKDF2$100000$9HWgY3OatJwgy294JhE8LA==$009MWysLNk04igRsnH/JYgRPY21pWnZDdsdXv0RSUnA=</Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>42</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-04-21T16:25:16.6020699+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>32</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-04-21T16:12:20.1036436+03:00</StartTimeOfWork>
     <OrderType>Foot</OrderType>
   </Courier>
   <Courier>
@@ -150,8 +150,8 @@
     <Email>courier13@gmail.com</Email>
     <Password>PBKDF2$100000$xUEhHozJHkfy8eQWnxlQbA==$3DpBxUqHmo4hCZw3T44+4N86Cglzj6koPIxiOQUJQLI=</Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>25</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-06-21T16:25:16.620437+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>10</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-08-21T16:12:20.115909+03:00</StartTimeOfWork>
     <OrderType>Bicycle</OrderType>
   </Courier>
   <Courier>
@@ -161,8 +161,8 @@
     <Email>courier14@gmail.com</Email>
     <Password>PBKDF2$100000$LxepWy/Tae5u8MhrxS+JZA==$M0xhtGpjtEhYnpDjHk/Pekzheq56tVxHBpRdhw8rUks=</Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>17</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-03-21T16:25:16.6351441+02:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>15</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-06-21T16:12:20.12786+03:00</StartTimeOfWork>
     <OrderType>Motorcycle</OrderType>
   </Courier>
   <Courier>
@@ -172,8 +172,8 @@
     <Email>courier15@gmail.com</Email>
     <Password>PBKDF2$100000$R1f+sNbjBp9nijM5SD5JGg==$QNTbcfBxlCqmeE+4kWV6aY+MIbObSTuGrmp9UlBWLNQ=</Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>45</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-08-21T16:25:16.6500599+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>28</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-12-21T16:12:20.1403653+02:00</StartTimeOfWork>
     <OrderType>Foot</OrderType>
   </Courier>
   <Courier>
@@ -183,8 +183,8 @@
     <Email>courier16@gmail.com</Email>
     <Password>PBKDF2$100000$NxNb9Qx46Ham0Vpds229wQ==$iG1SwQHOyWPMGV0zLQaK4OWIP+k0MGzo0bXMOjLeb1U=</Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>13</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-05-21T16:25:16.6652711+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>11</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-09-21T16:12:20.1527919+03:00</StartTimeOfWork>
     <OrderType>Bicycle</OrderType>
   </Courier>
   <Courier>
@@ -194,8 +194,8 @@
     <Email>courier17@gmail.com</Email>
     <Password>PBKDF2$100000$rExUy/Vg+5eeWOupbzfO8Q==$8bWPRwRCX+O9AN+mezaTXK19tULI+7tWfoCBSuubsYE=</Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>42</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-05-21T16:25:16.6808673+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>19</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-07-21T16:12:20.1649996+03:00</StartTimeOfWork>
     <OrderType>Motorcycle</OrderType>
   </Courier>
   <Courier>
@@ -205,8 +205,8 @@
     <Email>courier18@gmail.com</Email>
     <Password>PBKDF2$100000$8VeDGNHewnOLUrFDc5oMWg==$SIfUR3vUkicIdX5oIHoS36JvE2M8d1k3VFC0Wr1ST8g=</Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>14</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-09-21T16:25:16.696124+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>15</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-12-21T16:12:20.1768694+02:00</StartTimeOfWork>
     <OrderType>Foot</OrderType>
   </Courier>
   <Courier>
@@ -216,8 +216,8 @@
     <Email>courier19@gmail.com</Email>
     <Password>PBKDF2$100000$iCM/tE5aQTtzkxDFTHHXlA==$xtWeRT3AsfwK0oivQMYoNPAAcHDP5GpsnzMq8q5QJqk=</Password>
     <IsActive>true</IsActive>
-    <MaximumDistanceToDelivery>42</MaximumDistanceToDelivery>
-    <StartTimeOfWork>2025-05-21T16:25:16.7112306+03:00</StartTimeOfWork>
+    <MaximumDistanceToDelivery>40</MaximumDistanceToDelivery>
+    <StartTimeOfWork>2025-11-21T16:12:20.1894996+02:00</StartTimeOfWork>
     <OrderType>Bicycle</OrderType>
   </Courier>
   <Courier>
