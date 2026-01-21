@@ -336,10 +336,11 @@ namespace PL
 
                 // close all other windows except main
                 var others = Application.Current.Windows.Cast<Window>().Where(w => w != this).ToList();
-                foreach (var w in others)
-                    w.Close();
+                //foreach (var w in others)
+                  //  w.Close();
 
                 // call BL initialize
+
                 _bl.Admin.InitializeDB();
 
                 // refresh UI state

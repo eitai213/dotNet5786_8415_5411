@@ -161,8 +161,8 @@ internal static class Config
         Clock = DateTime.Now;
 
         // פרטי מנהל
-        bossId = 1234;
-        bossPassword = "111";
+        bossId = 123456789;
+        bossPassword = "1234aA!!";
 
         // כתובת/מיקום חברה
         companyAdress = "המרכז האקדמי לב";

@@ -176,17 +176,31 @@ internal static class AdminManager
                         id: cId,
                         name: OrdererFullNames[i],
                         phone: OrdererPhoneNumbers[i],
-                        email: $"courier{i}@burgerapp.com",
-                        password: "",
+                        email: $"courier{i}@gmail.com",
+                        password: "Aa!!1234",
                         isActive: true,
                         maxDistance: rand.Next(10, 50),
                         startTime: DateTime.Now.AddMonths(-rand.Next(1, 12)),
                         OrderTypeVehcile: (DO.TransportType)(i % 3)
                     ));
                 }
+                /////הוספת השליח שמופיע בדוח פרויקט
+            int Id = 111111111;
+            courierIds.Add(Id);
+            s_dal.Courier.Create(new DO.Courier(
+                id: Id,
+                name: "שימחה מוצים",
+                phone: "0501234567",
+                email: $"courier2133@gmail.com",
+                password: "Aa!!1234",
+                isActive: true,
+                maxDistance: 50,
+                startTime: DateTime.Now.AddMonths(-rand.Next(1, 12)),
+                OrderTypeVehcile: DO.TransportType.Car));
+
 
                 // --- 2. הוספת 50 הזמנות ---
-                List<int> orderIds = new();
+        List<int> orderIds = new();
                 for (int j = 0; j < 50; j++)
                 {
                     s_dal.Order.Create(new DO.Order(
@@ -259,7 +273,9 @@ internal static class AdminManager
             {
                 throw new BlInvalidActionException($"שגיאת אתחול: {ex.Message}", ex);
             }
-        
+        OrderManager.Observers.NotifyListUpdated();
+
+
     }
 
     internal static DateTime GetClock() => s_dal.Config.Clock;
