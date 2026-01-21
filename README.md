@@ -1,69 +1,91 @@
-﻿# README – מימוש תוספות (כולל Enter ב-Login)
+﻿# README – תוספות לפי הטבלה (מעודכן)
 
-הקישורים הם בסגנון `path#Lx-Ly` ומתאימים להצגה ב-GitHub/IDE שמזהה לינקים כאלה.
+> פורמט:  
+> **קובץ** = רק שם קובץ (ללא נתיב) • **פונקציה** = שם הפונקציה שמממשת את התוספת • **(שימושים)** = באילו קבצים/פונקציות משתמשים בתוספת.
 
-## תוספות לפי הטבלה
+---
 
-### 1) סיסמה ראשונית למנהל + שינוי סיסמה
+## 1) סיסמא ראשונית על ידי המנהל לשליח
+- **SecurityAndSalary.cs** – `HashPassword(string plain)`  
+  (משתמשים בזה ב־**CourierManager.cs** → `AddCourier(int requesterId, Courier courier)` כדי לשמור את הסיסמה הראשונית של השליח כ־Hash)
+- **CourierManager.cs** – `AddCourier(int requesterId, Courier courier)`  
+  (הסיסמה הראשונית נדרשת שם: אם `courier.Password` ריק → נזרקת שגיאה)
 
-- מימוש: [BL/Helpers/SecurityAndSalary.cs#L23-L29](BL/Helpers/SecurityAndSalary.cs#L23-L29) (קבוע)
+---
 
-- מימוש: [BL/Helpers/SecurityAndSalary.cs#L116-L122](BL/Helpers/SecurityAndSalary.cs#L116-L122) (יצירה/מיגרציה של סיסמה ראשונית)
+## 2) בדיקה שהסיסמא חזקה (שליח וגם מנהל)
+- **SecurityAndSalary.cs** – `EnsureStrongPasswordOrThrow(string? password)`  
+  (משתמשים בזה בתוך **SecurityAndSalary.cs** → `HashPassword(string plain)`)
+- **SecurityAndSalary.cs** – `HashPassword(string plain)`  
+  (משתמשים בזה ב־**AdminManager.cs** → `SetConfig(BO.Config configuration)` וגם ב־**CourierManager.cs** → `AddCourier(...)` / `ChangePassword(...)`)
 
-- שימושים: [BL/Helpers/AdminManager.cs#L303-L309](BL/Helpers/AdminManager.cs#L303-L309), [BL/Helpers/AdminManager.cs#L343-L349](BL/Helpers/AdminManager.cs#L343-L349)
+---
 
+## 3) הצפנה/האשטת הסיסמא (שליח וגם מנהל)
+- **SecurityAndSalary.cs** – `HashPassword(string plain)`  
+  (משתמשים בזה ב־**AdminManager.cs** → `SetConfig(...)` וגם ב־**CourierManager.cs** → `AddCourier(...)` / `ChangePassword(...)`)
+- **SecurityAndSalary.cs** – `VerifyPassword(string plain, string stored)`  
+  (משתמשים בזה ב־**CourierManager.cs** → `Login(int id, string password, bool isManager)` וגם ב־`ChangePassword(...)`)
 
-### 2) בדיקת חוזק סיסמה
+---
 
-- מימוש: [BL/Helpers/SecurityAndSalary.cs#L35-L66](BL/Helpers/SecurityAndSalary.cs#L35-L66)
+## 4) חישוב שכר של שליח
+- **SecurityAndSalary.cs** – `CalculateCourierSalary(IDal dal, int courierId)`  
+  (משתמשים בזה ב־**CourierManager.cs** → `GetCourier(int requesterId, int courierId)` וגם בתוך `GetCourierList(...)`)
 
-- שימושים: [BL/Helpers/SecurityAndSalary.cs#L58-L64](BL/Helpers/SecurityAndSalary.cs#L58-L64) (נכנס כחלק מההאשטה), [BL/Helpers/CourierManager.cs#L485-L491](BL/Helpers/CourierManager.cs#L485-L491) (דרך HashPassword), [BL/Helpers/AdminManager.cs#L343-L349](BL/Helpers/AdminManager.cs#L343-L349)
+---
 
+## 5) שליחת אימייל (מהמנהל לשליחים)
+- **EmailService.cs** – `NotifyNewOrderToNearbyCouriers(BO.Order order)`  
+  (משתמשים בזה ב־**OrderManager.cs** → `AddOrder(int requesterId, BO.Order order)`)
+- **EmailService.cs** – `NotifyCourierAssignedToOrder(BO.Order order, BO.Courier courier)`  
+  (משתמשים בזה ב־**OrderManager.cs** → `AssignOrderToCourier(...)` / `AssignOrderToCourierAsync(...)`)
+- **EmailService.cs** – `NotifyCourierOrderCancelled(BO.Order order, BO.Courier courier)`  
+  (משתמשים בזה ב־**OrderManager.cs** → `CancelOrder(int requesterId, int orderId)`)
 
-### 3) האשטת סיסמה (PBKDF2 + salt) + אימות
+---
 
-- מימוש: [BL/Helpers/SecurityAndSalary.cs#L58-L64](BL/Helpers/SecurityAndSalary.cs#L58-L64), [BL/Helpers/SecurityAndSalary.cs#L69-L75](BL/Helpers/SecurityAndSalary.cs#L69-L75)
+## 6) עיצובים (צד שלישי)
+לא נמצאה ספריית UI צד-שלישי (NuGet) בפרויקט. העיצוב נעשה באמצעות Styles/Resources ב-XAML.
+- **LoginWindow.xaml** – *(אין פונקציה; Style Keys לדוגמה: `ModernTextBoxStyle`, `ModernPasswordBoxStyle`, `PrimaryButtonStyle`)*
+- **App.xaml** – *(אם קיים אצלך Styles גלובלי; בפרויקט הזה רוב העיצוב מרוכז ב־LoginWindow.xaml)*
 
-- שימושים: [BL/Helpers/CourierManager.cs#L318-L324](BL/Helpers/CourierManager.cs#L318-L324), [BL/Helpers/CourierManager.cs#L485-L491](BL/Helpers/CourierManager.cs#L485-L491), [BL/Helpers/AdminManager.cs#L343-L349](BL/Helpers/AdminManager.cs#L343-L349)
+---
 
+## 7) תכנות סיסמא (גם מנהל וגם שליחים)
+- **CourierManager.cs** – `ChangePassword(int courierId, string oldPassword, string newPassword)`  
+  (נקרא דרך **CourierImplementation.cs** → `ChangePassword(...)`; בצד UI יש מסך/פעולה שמפעילה את זה לפי הממשק)
+- **AdminManager.cs** – `SetConfig(BO.Config configuration)`  
+  (משתמשים בזה ב־**MainWindow.xaml.cs** → `Update_Click(...)` לאחר שמכניסים `NewBossPassword`)
 
-### 4) חישוב שכר שליח
+---
 
-- מימוש: [BL/Helpers/SecurityAndSalary.cs#L174-L180](BL/Helpers/SecurityAndSalary.cs#L174-L180)
+## 8) מלא Data Binding
+- **OrderListWindow.xaml.cs** – `OnFiltersChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)`  
+  (משתמשים בזה דרך DependencyProperties של פילטרים: `SelectedStatus`, `SelectedOrderType`, `SelectedOrderSortField`)
+- **OrderListWindow.xaml.cs** – `RefreshList()`  
+  (משתמשים בזה מתוך `OnFiltersChanged(...)` וגם מתוך `listObserver()`)
+- **OrderListWindow.xaml** – *(אין פונקציה; Binding ב-XAML ל־`Orders`, `SelectedOrder`, `OrderStatuses` וכו׳)*
 
-- שימושים: [BL/Helpers/CourierManager.cs#L14-L65](BL/Helpers/CourierManager.cs#L14-L65) (ממלא Salary)
+---
 
+## 9) הזנת סיסמא מופיע כוכביות ולא הסיסמא עצמה
+- **LoginWindow.xaml** – *(אין פונקציה; שימוש ב־`PasswordBox` שברירת המחדל שלו מציגה כוכביות)*
+- **AdminManager.cs** – `GetConfig()`  
+  (מחזיר `BossPassword = ""` כדי לא לחשוף את הסיסמה)
+- **CourierManager.cs** – `GetCourier(int requesterId, int courierId)`  
+  (מחזיר `Password = ""` כדי לא לחשוף את הסיסמה)
 
-### 5) שליחת אימייל
+---
 
-- מימוש (שירות): [BL/Helpers/EmailService.cs#L102-L108](BL/Helpers/EmailService.cs#L102-L108), [BL/Helpers/EmailService.cs#L126-L132](BL/Helpers/EmailService.cs#L126-L132), [BL/Helpers/EmailService.cs#L145-L151](BL/Helpers/EmailService.cs#L145-L151)
+## 10) מקש ENTER ב-Log In
+ב־WPF הדרך הכי פשוטה היא להגדיר **כפתור ברירת מחדל**:
+- **LoginWindow.xaml** – על כפתור ההתחברות:
+  - *(אין פונקציה; Property)* `IsDefault="True"`
 
-- שימושים (נקודות קריאה): [BL/Helpers/OrderManager.cs#L151-L157](BL/Helpers/OrderManager.cs#L151-L157), [BL/Helpers/OrderManager.cs#L271-L390](BL/Helpers/OrderManager.cs#L271-L390), [BL/Helpers/OrderManager.cs#L195-L201](BL/Helpers/OrderManager.cs#L195-L201)
+בפרויקט שלך זה כבר מופיע על כפתור ה־Log in, ולכן **ENTER אמור לעבוד** כל עוד הפוקוס בתוך החלון (למשל TextBox/PasswordBox).
 
+אם בכל זאת תרצה פתרון “חד-משמעי” גם במקרים חריגים:
+- להוסיף ב־**LoginWindow.xaml**: `PreviewKeyDown="LoginWindow_PreviewKeyDown"`
+- ולהוסיף ב־**LoginWindow.xaml.cs** פונקציה `LoginWindow_PreviewKeyDown(...)` שמפעילה `Login_Click(...)` כשמזהים `Key.Enter`.
 
-### 6) תבניות סיסמה (PasswordBox + Binding)
-
-- מימוש (Attached DP): [PL/PasswordBoxHelper.cs#L5-L33](PL/PasswordBoxHelper.cs#L5-L33)
-
-- שימושים ב-XAML: `LoginWindow.xaml`, `MainWindow.xaml`, `CourierAreaWindow.xaml`, `CourierWindow.xaml`
-
-
-### 7) Data Binding מלא (רשימת הזמנות)
-
-- מימוש Binding ב-XAML: [PL/Order/OrderListWindow.xaml#L37-L71](PL/Order/OrderListWindow.xaml#L37-L71)
-
-- מימוש לוגיקה/DPs: [PL/Order/OrderListWindow.xaml.cs#L130-L264](PL/Order/OrderListWindow.xaml.cs#L130-L264)
-
-
-### 8) לא לחשוף סיסמא (רק כוכביות / מחרוזת ריקה)
-
-- מימוש: [BL/Helpers/AdminManager.cs#L303-L309](BL/Helpers/AdminManager.cs#L303-L309) (מחזיר BossPassword="")
-
-- מימוש: [BL/Helpers/CourierManager.cs#L14-L65](BL/Helpers/CourierManager.cs#L14-L65) (מחזיר Password="")
-
-
-### 9) Enter ב-Login
-
-- מימוש: [PL/LoginWindow.xaml#L8-L14](PL/LoginWindow.xaml#L8-L14) + [PL/LoginWindow.xaml.cs#L68-L74](PL/LoginWindow.xaml.cs#L68-L74)
-
-- מה זה עושה: לחיצה על Enter מכל מקום בחלון מפעילה את `Login_Click`.
