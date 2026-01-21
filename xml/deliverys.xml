@@ -257,14 +257,6 @@
     <ActualDistance>9.62</ActualDistance>
   </Delivery>
   <Delivery>
-    <Id>10027</Id>
-    <OrderId>1027</OrderId>
-    <CourierId>111111111</CourierId>
-    <DeliveryType>Bicycle</DeliveryType>
-    <DeliveryStartTime>2026-01-21T15:09:16.2972254+02:00</DeliveryStartTime>
-    <ActualDistance>8.48</ActualDistance>
-  </Delivery>
-  <Delivery>
     <Id>10028</Id>
     <OrderId>1028</OrderId>
     <CourierId>200000013</CourierId>
@@ -279,5 +271,23 @@
     <DeliveryType>Foot</DeliveryType>
     <DeliveryStartTime>2026-01-21T15:12:16.2972254+02:00</DeliveryStartTime>
     <ActualDistance>2.64</ActualDistance>
+  </Delivery>
+  <Delivery>
+    <Id>10027</Id>
+    <OrderId>1027</OrderId>
+    <CourierId>111111111</CourierId>
+    <DeliveryType>Bicycle</DeliveryType>
+    <DeliveryStartTime>2026-01-21T15:09:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>8.48</ActualDistance>
+    <DeliveryFinalState>Delivered</DeliveryFinalState>
+    <DeliveryEndTime>2026-01-21T16:25:16.2972254+02:00</DeliveryEndTime>
+  </Delivery>
+  <Delivery>
+    <Id>10030</Id>
+    <OrderId>1034</OrderId>
+    <CourierId>111111111</CourierId>
+    <DeliveryType>Car</DeliveryType>
+    <DeliveryStartTime>2026-01-21T16:25:16.2972254+02:00</DeliveryStartTime>
+    <ActualDistance>20.5686</ActualDistance>
   </Delivery>
 </ArrayOfDelivery>
